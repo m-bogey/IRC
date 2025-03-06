@@ -1,0 +1,141 @@
+Un socket est un point de connexion de communication (noeud final) que vous pouvez nommer et utiliser dans un réseau
+
+La fonction socket demande au système d’exploitation de créer un socket. En gros, ça :
+
+    Alloue des ressources pour gérer la communication réseau.
+    Retourne un descripteur de fichier (un int) qui représente ce socket.
+    Si ça foire, retourne -1 (et tu pleures).
+
+Et après, server_fd sert à quoi ?
+
+T’as créé ton socket, mais il sert encore à rien. Maintenant, tu dois enchaîner avec ces étapes :
+
+    bind(server_fd, ...) → Associe le socket à une adresse IP et un port.
+    listen(server_fd, SOMAXCONN) → Met le socket en mode écoute (pour un serveur).
+    accept(server_fd, ...) → Attend une connexion d’un client et retourne un nouveau socket pour parler avec lui.
+    read / write ou recv / send → Envoie et reçoit des données.
+    close(server_fd) → Ferme le socket quand t’as fini (sinon t’as des fuites comme un amateur).
+
+Bref, server_fd c’est juste un handle pour manipuler ton socket. Si tu fais pas les étapes derrière, il sert à que dalle.
+
+// 1. Création du socket
+	AF_INET = utilise IPV4
+	SOCK_STREAM = socket TCP (connexion fiable, orientee flux)
+	0 = on prend protocole par defaut
+
+// 2. Configurer l adresse du serveur
+Déjà, pourquoi struct sockaddr_in ?
+
+Parce que quand tu veux dire à ton socket où il doit écouter ou envoyer des trucs, tu dois lui filer une adresse bien formatée. C’est là que sockaddr_in entre en jeu.
+
+struct sockaddr_in server_addr, client_addr;
+    server_addr → C’est pour l’adresse du serveur.
+    client_addr → C’est pour stocker l’adresse d’un client qui se connecte.
+
+1️⃣ server_addr.sin_family = AF_INET;
+    sin_family → Ça dit quel type d’adresse on utilise.
+    AF_INET → Ça veut dire qu’on est en IPv4 (si t’étais en IPv6, t’aurais mis AF_INET6).
+
+2️⃣ server_addr.sin_addr.s_addr = INADDR_ANY;
+    sin_addr → Ça stocke l’adresse IP du serveur.
+    s_addr → C’est la version binaire de l’adresse IP (car le système bosse en binaire, pas en texte).
+    INADDR_ANY → Ça veut dire "écoute sur toutes les interfaces réseau" (0.0.0.0).
+        Si t’avais mis une IP genre inet_addr("192.168.1.10"), ton serveur aurait écouté que sur cette IP.
+        Là, avec INADDR_ANY, ton serveur écoute sur toutes les IPs dispo sur la machine (localhost, IP LAN, IP publique…).
+
+3️⃣ server_addr.sin_port = htons(PORT);
+    sin_port → C’est le port sur lequel le serveur va écouter.
+    htons(PORT) → Convertit le port en big-endian (ordre réseau).
+        Les CPU peuvent stocker les nombres en little-endian ou big-endian.
+        Sur le réseau, tout est en big-endian.
+        htons() (Host TO Network Short) s’assure que le port est au bon format.
+
+Récap’ rapide :
+    sockaddr_in → Stocke une adresse IPv4 et un port.
+    .sin_family = AF_INET → Indique qu’on utilise IPv4.
+    .sin_addr.s_addr = INADDR_ANY → Écoute sur toutes les interfaces.
+    .sin_port = htons(PORT) → Convertit le port en format réseau.
+
+Sans ça, ton socket il sait pas où écouter et il fait que dalle.
+
+
+// 3. Bind (lier le socket à un port)
+"Ce socket server_fd, il va écouter sur telle adresse IP et tel port."
+bind(server_fd, (struct sockaddr*)&server_addr, sizeof(server_addr))
+	1️⃣ server_fd → Le descripteur de fichier du socket que t’as créé avec socket().
+	2️⃣ (struct sockaddr*)&server_addr →
+    -server_addr est de type sockaddr_in, mais bind() attend un sockaddr* (type générique pour toutes les adresses).
+    -(struct sockaddr*) → On fait un cast pour convertir sockaddr_in* en sockaddr*.
+    -C’est parce que bind() peut aussi gérer d’autres types d’adresses (IPv6, UNIX sockets…).
+	3️⃣ sizeof(server_addr) → La taille de la structure sockaddr_in, pour que bind() sache combien de mémoire lire.
+
+Si bind() renvoie -1, c’est que ça a échoué. Les raisons possibles :
+❌ Port déjà utilisé → Un autre programme tourne sur ce port.
+❌ Pas les permissions → T’essayes d’ouvrir un port < 1024 sans être root.
+❌ Adresse invalide → Mauvaise config de sockaddr_in.
+
+// 4. Écoute des connexions entrantes
+listen() => attends que des clients se connectent.
+
+listen(server_fd, BACKLOG)
+
+1️⃣ server_fd → C’est ton socket déjà configuré avec bind().
+2️⃣ BACKLOG → C’est le nombre max de connexions en attente dans la queue.
+
+    Quand un client veut se connecter, il va dans une file d’attente.
+    Si la file est pleine, les connexions suivantes sont rejetées.
+    BACKLOG définit la taille de cette file.
+
+📌 Exemple :
+Si BACKLOG = 5, ça veut dire que ton serveur peut gérer 5 connexions en attente max avant de commencer à en refuser.
+
+⚠️ Attention ! BACKLOG est une limite théorique. Le système peut l’ajuster à une valeur plus basse si c’est trop gourmand.
+Pourquoi on check < 0 ?
+
+Si listen() renvoie -1, c’est que ça a échoué.
+
+❌ Le socket n’est pas bind() → Faut toujours bind() avant listen().
+❌ Problème système → Ressources réseau limitées, permissions manquantes...
+
+// 5. Accepter une connexion client
+👉 accept(), c’est la fonction qui attend qu’un client se connecte et retourne un nouveau socket pour gérer cette connexion.
+accept(server_fd, (struct sockaddr*)&client_addr, &addr_size)
+
+1️⃣ server_fd → C’est ton socket serveur qui est déjà en mode écoute (listen()).
+
+    accept() va attendre qu’un client tente de se connecter sur ce socket.
+
+2️⃣ (struct sockaddr*)&client_addr →
+
+    C’est une structure où accept() va stocker l’adresse IP du client.
+    Comme bind(), il faut caster en sockaddr*.
+
+3️⃣ &addr_size →
+
+    C’est la taille de la structure client_addr.
+    accept() va la modifier pour indiquer la vraie taille utilisée.
+    Avant accept(), faut l’initialiser :
+
+    socklen_t addr_size = sizeof(client_addr);
+
+Comment ça fonctionne ?
+
+    Le programme est bloqué ici tant qu’aucun client ne se connecte.
+    Dès qu’un client se connecte, accept() débloque et retourne un nouveau socket (new_socket).
+    Ce nouveau socket sert uniquement pour parler avec CE client spécifique.
+
+⚠️ Attention !
+
+    server_fd reste actif pour accepter d’autres connexions.
+    new_socket sert uniquement pour UNE connexion client.
+
+Pourquoi on check < 0 ?
+
+Si accept() retourne -1, ça veut dire qu’il y a une erreur.
+
+❌ Le serveur a été fermé ou un signal a interrompu accept().
+❌ Problème réseau.
+❌ Trop de connexions simultanées, la file d’attente (BACKLOG) est pleine.
+
+✅ listen() prépare le terrain, ne bloque pas.
+✅ accept() attend un client, bloque tant qu’il n’y en a pas.
