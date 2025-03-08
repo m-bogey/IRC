@@ -30,6 +30,7 @@ class	Server
 
 		//method
 		int	acceptClientConnexion(struct sockaddr *client);
+		int checkPassword(int socketClient);
 };
 
 #endif
