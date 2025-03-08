@@ -12,10 +12,10 @@ int main(int ac, char **av)
 	{
 		Server	test;
 		struct	sockaddr_in	addrClient;
-		int		SocketClient;
+		int		fdClient;
 
-		SocketClient = test.acceptClientConnexion((struct sockaddr*)&addrClient);
-		if (SocketClient == -1)
+		fdClient = test.createSocketClientServer((struct sockaddr*)&addrClient);
+		if (fdClient == -1)
 		{
 			std::cerr << "Error : Client socket cant be created" << std::endl;
 			return (-1);
