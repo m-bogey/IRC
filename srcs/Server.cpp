@@ -71,14 +71,13 @@ Server	&Server::operator=(const Server &other)
 int	Server::createSocketClientServer(struct sockaddr *client)
 {
 	socklen_t client_len = sizeof(client);
-	int	socketClient = accept(_fdServer, client, &client_len);
+	int	fdClient = accept(_fdServer, client, &client_len);
 	std::cout << "Connexion établie" << std::endl;
-
 	char message[18] = "Bonjour jeune ami";
-	if (send(socketClient, message, strlen(message), 0) == -1)
+	if (send(fdClient, message, strlen(message), 0) == -1)
 	{
 		std::cerr << "message can't be send" << std::endl;
 		return (-1);
 	}
-	return (socketClient);
+	return (fdClient);
 }
