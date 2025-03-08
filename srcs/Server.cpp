@@ -29,8 +29,8 @@ Server::Server(int port, const std::string &password): _port(port) , _password(p
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
 	_addrServer.sin_port = htons(_port); // port personnaliser;
-	_socketServer = socket(AF_INET, SOCK_STREAM, 0);
-	if (_socketServer == -1)
+	_fdServer = socket(AF_INET, SOCK_STREAM, 0);
+	if (_fdServer == -1)
 	{
 		close(_fdServer);
 		throw std::runtime_error("Error : creation socket failed");
@@ -100,18 +100,20 @@ int Server::checkPassword(int socketClient)
 
 int	Server::createSocketClientServer(struct sockaddr *client)
 {
-	std::cout << "NTM" << std::endl;
 	socklen_t client_len = sizeof(client);
-	int	socketClient = accept(_socketServer, client, &client_len); // A Proteger ?
-	std::cout << "Connexion établie" << std::endl;
+	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
+	std::cout << "Login attempt by a user..." << std::endl;
 
-	if (checkPassword(socketClient) == -1)
+	if (checkPassword(fdClient) == -1)
+	{
+		std::cout << "Login failed." << std::endl;
 		return (-1);
-
-	char message[18] = "Bonjour jeune ami";
+	}
+	std::cout << "Login established." << std::endl;
+	char message[19] = "Hello new friend !";
 	if (send(fdClient, message, strlen(message), 0) == -1)
 	{
-		std::cerr << "message can't be send" << std::endl;
+		std::cerr << "Message can't be send" << std::endl;
 		return (-1);
 	}
 	return (fdClient);
