@@ -15,18 +15,19 @@ int main(int ac, char **av)
 {
 	try
 	{		
-		std::string	input;
-    Server	test(atol(av[1]), av[2]);
-    
-    if (parsing(ac, av) == -1)
+		if (parsing(ac, av) == -1)
 			return (-1);
+		std::string	input;
+		Server	server(atol(av[1]), av[2]);
+
 		while (true)
 		{
-		/*	std::cin >> input;
-			if (input == "EXIT") //leak de fd si je le met la ?
+			/*	std::cin >> input;
+				if (input == "EXIT") //leak de fd si je le met la ?
 				break ;*/
 			if (connectClientToServer(server) == -1)
 				return (1);
+		}
 	}
 	catch (std::exception &ref)
 	{
@@ -36,7 +37,7 @@ int main(int ac, char **av)
 	return (0);
 }
 
-https://github.com/m-bogey/IRC/pull/5/conflict?name=srcs%252FServer.cpp&ancestor_oid=84d43ff7ccdcfc56fae43c3d61738cf92ce9fd2b&base_oid=a4132a14766610d451579a0a122e7ce15f25ea06&head_oid=3da805e83377f5e04b8a5d2ab9397804aa9dfed8int	connectClientToServer(Server &server)
+int	connectClientToServer(Server &server)
 {
 	struct sockaddr_in	addrClient; // va permettre d'avoir l'adresse ip pas besoin de stocker a long terme
 	int					fdClient;
@@ -61,7 +62,7 @@ int parsing(int ac, char** av)
 	}
 	if (validePort(av[1]) == -1)
 		return (-1);
-	
+
 	return (0);
 }
 
