@@ -15,10 +15,10 @@ class	Server
 {
 	private : 
 		struct sockaddr_in	_addrServer;
-	//	struct sockaddr_in	_client_addr; // a envoyer 
-		int					_socketServer;
+
+		int					_fdServer;
 		int					_port;
-		std::string			_password;
+		std::string	_password;
 
 	public :
 
@@ -29,8 +29,10 @@ class	Server
 		~Server();
 
 		//method
-		int	acceptClientConnexion(struct sockaddr *client);
+
+		int	createSocketClientServer(struct sockaddr *client);
 		int checkPassword(int socketClient);
+
 };
 
 #endif

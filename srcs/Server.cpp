@@ -5,20 +5,20 @@ Server::Server() : _password("default")
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
 	_addrServer.sin_port = htons(8080); // port par default;
-	_socketServer = socket(AF_INET, SOCK_STREAM, 0);
-	if (_socketServer == -1)
+	_fdServer = socket(AF_INET, SOCK_STREAM, 0);
+	if (_fdServer == -1)
 	{
-		close(_socketServer);
+		close(_fdServer);
 		throw std::runtime_error("Error : creation socket failed");
 	}
-	if (bind(_socketServer, (struct sockaddr *)&_addrServer, sizeof(_addrServer)) == -1)
+	if (bind(_fdServer, (struct sockaddr *)&_addrServer, sizeof(_addrServer)) == -1)
 	{
-		close(_socketServer);
+		close(_fdServer);
 		throw std::runtime_error("Error : socket can't be bind with server address");
 	}
-	if (listen(_socketServer, BACKLOG) == -1)
+	if (listen(_fdServer, BACKLOG) == -1)
 	{
-		close(_socketServer);
+		close(_fdServer);
 		throw std::runtime_error("Error : socket can't be in listen mode");
 	}
 	std::cout << "Listening on port : " << 8080 << std::endl;
@@ -32,17 +32,17 @@ Server::Server(int port, const std::string &password): _port(port) , _password(p
 	_socketServer = socket(AF_INET, SOCK_STREAM, 0);
 	if (_socketServer == -1)
 	{
-		close(_socketServer);
+		close(_fdServer);
 		throw std::runtime_error("Error : creation socket failed");
 	}
-	if (bind(_socketServer, (struct sockaddr *)&_addrServer, sizeof(_addrServer)) == -1)
+	if (bind(_fdServer, (struct sockaddr *)&_addrServer, sizeof(_addrServer)) == -1)
 	{
-		close(_socketServer);
+		close(_fdServer);
 		throw std::runtime_error("Error : socket can't be bind with server address");
 	}
-	if (listen(_socketServer, BACKLOG) == -1)
+	if (listen(_fdServer, BACKLOG) == -1)
 	{
-		close(_socketServer);
+		close(_fdServer);
 		throw std::runtime_error("Error : socket can't be in listen mode");
 	}
 	std::cout << "Listening on port : " << _port << std::endl;
@@ -50,7 +50,7 @@ Server::Server(int port, const std::string &password): _port(port) , _password(p
 
 Server::~Server()
 {
-	close(_socketServer);
+	close(_fdServer);
 }
 
 Server::Server(const Server &other)
@@ -98,8 +98,9 @@ int Server::checkPassword(int socketClient)
 	return (0);
 }
 
-int	Server::acceptClientConnexion(struct sockaddr *client)
+int	Server::createSocketClientServer(struct sockaddr *client)
 {
+	std::cout << "NTM" << std::endl;
 	socklen_t client_len = sizeof(client);
 	int	socketClient = accept(_socketServer, client, &client_len); // A Proteger ?
 	std::cout << "Connexion établie" << std::endl;
@@ -108,10 +109,10 @@ int	Server::acceptClientConnexion(struct sockaddr *client)
 		return (-1);
 
 	char message[18] = "Bonjour jeune ami";
-	if (send(socketClient, message, strlen(message), 0) == -1)
+	if (send(fdClient, message, strlen(message), 0) == -1)
 	{
 		std::cerr << "message can't be send" << std::endl;
 		return (-1);
 	}
-	return (socketClient);
+	return (fdClient);
 }
