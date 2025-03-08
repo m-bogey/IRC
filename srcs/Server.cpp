@@ -70,6 +70,7 @@ Server	&Server::operator=(const Server &other)
 
 int	Server::createSocketClientServer(struct sockaddr *client)
 {
+	std::cout << "NTM" << std::endl;
 	socklen_t client_len = sizeof(client);
 	int	fdClient = accept(_fdServer, client, &client_len);
 	std::cout << "Connexion établie" << std::endl;

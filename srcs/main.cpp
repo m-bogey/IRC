@@ -30,9 +30,9 @@ int main(int ac, char **av)
 		std::string	input;
 		while (true)
 		{
-			std::cin >> input;
+		/*	std::cin >> input;
 			if (input == "EXIT") //leak de fd si je le met la ?
-				break ;
+				break ;*/
 			if (connectClientToServer(server) == -1)
 				return (1);
 		}
