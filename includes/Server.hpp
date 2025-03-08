@@ -7,7 +7,7 @@
 # include <unistd.h>
 # include <netinet/in.h>
 # include <arpa/inet.h>
-#include <cstring> // ?
+#include <cstring> // strlen
 
 # define BACKLOG 5 //noombre de connexions en attentes
 
@@ -15,8 +15,10 @@ class	Server
 {
 	private : 
 		struct sockaddr_in	_addrServer;
+
 		int					_fdServer;
-		std::string			_password;
+		int					_port;
+		std::string	_password;
 
 	public :
 
@@ -27,7 +29,10 @@ class	Server
 		~Server();
 
 		//method
+
 		int	createSocketClientServer(struct sockaddr *client);
+		int checkPassword(int socketClient);
+
 };
 
 #endif
