@@ -24,11 +24,11 @@ Server::Server() : _password("default")
 	std::cout << "Listening on port : " << 8080 << std::endl;
 }
 
-Server::Server(int port, const std::string &password): _password(password)
+Server::Server(int port, const std::string &password): _port(port) , _password(password)
 {
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
-	_addrServer.sin_port = htons(port); // port personnaliser;
+	_addrServer.sin_port = htons(_port); // port personnaliser;
 	_socketServer = socket(AF_INET, SOCK_STREAM, 0);
 	if (_socketServer == -1)
 	{
@@ -45,7 +45,7 @@ Server::Server(int port, const std::string &password): _password(password)
 		close(_socketServer);
 		throw std::runtime_error("Error : socket can't be in listen mode");
 	}
-	std::cout << "Listening on port : " << port << std::endl;
+	std::cout << "Listening on port : " << _port << std::endl;
 }
 
 Server::~Server()
@@ -66,13 +66,46 @@ Server	&Server::operator=(const Server &other)
 	//lancer le serveur aussi ??
 }
 
-#include <cstring>
+int Server::checkPassword(int socketClient)
+{
+	const char *askPassword = "Password : ";
+	if (send(socketClient, askPassword, strlen(askPassword), 0) == -1)
+	{
+		std::cerr << "Impossible d'envoyer la demande de mot de passe" << std::endl;
+        close(socketClient);
+        return (-1);
+    }
+
+	char buffer[256] = {0}; // stock reponse
+	int bytesReceived = recv(socketClient, buffer, sizeof(buffer) - 1, 0);
+	if (bytesReceived <= 0)
+	{
+        std::cerr << "Erreur lors de la réception du mot de passe" << std::endl;
+        close(socketClient);
+        return (-1);
+    }
+
+	buffer[bytesReceived - 1] = '\0';
+
+	if (strcmp(buffer, _password.c_str()) != 0)
+	{
+		std::cerr << "Bad password" << std::endl;
+		const char *errMsg = "Acces refused.";
+		send(socketClient, errMsg, strlen(errMsg), 0);
+		close(socketClient);
+		return (-1);
+	}
+	return (0);
+}
 
 int	Server::acceptClientConnexion(struct sockaddr *client)
 {
 	socklen_t client_len = sizeof(client);
-	int	socketClient = accept(_socketServer, client, &client_len);
+	int	socketClient = accept(_socketServer, client, &client_len); // A Proteger ?
 	std::cout << "Connexion établie" << std::endl;
+
+	if (checkPassword(socketClient) == -1)
+		return (-1);
 
 	char message[18] = "Bonjour jeune ami";
 	if (send(socketClient, message, strlen(message), 0) == -1)
