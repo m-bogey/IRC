@@ -1,0 +1,36 @@
+name: Build & Test
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Compile le projet
+        run: |
+          make clean
+          make
+
+      - name: Run tests (si t’en as)
+        run: |
+          if [ -f "tests/test_exec" ]; then
+            ./tests/test_exec
+          else
+            echo "Pas de tests, bouffon."
+          fi
+
