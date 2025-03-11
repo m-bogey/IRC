@@ -58,6 +58,11 @@ Server::Server(const Server &other)
 	*this = other;
 }
 
+int	Server::getFdServer(void)
+{
+	return (_fdServer);
+}
+
 Server	&Server::operator=(const Server &other)
 {
 	(void)other;
