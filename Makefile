@@ -6,6 +6,8 @@ CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98
 
 SRCS = main.cpp \
 	   Server.cpp \
+	   parsing.cpp \
+	   handlingMultipleConnections.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 
