@@ -48,7 +48,7 @@ int	connectClientToServer(Server &server)
 		//creer client et ajouter au serveur
 	}
 	//creer client et ajouter au container
-	server._vecClient.push_back(createNewClient(fdClient));
+	server.addClient(fdClient);
 	server.printVecClient();
 
 	close(fdClient); //pas close dans irc, stocker

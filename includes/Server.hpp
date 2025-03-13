@@ -24,9 +24,9 @@ class	Server
 		int					_fdServer;
 		int					_port;
 		std::string			_password;
-		
-	public :
 		std::vector<Client>	_vecClient;
+
+	public :
 
 		Server();
 		Server(int port, const std::string &password);
@@ -39,6 +39,7 @@ class	Server
 		int	createSocketClientServer(struct sockaddr *client);
 		int checkPassword(int socketClient);
 
+		void addClient(int fdClient);
 		void printVecClient();
 };
 

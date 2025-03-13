@@ -124,6 +124,11 @@ int	Server::createSocketClientServer(struct sockaddr *client)
 	return (fdClient);
 }
 
+void Server::addClient(int fdClient)
+{
+	_vecClient.push_back(createNewClient(fdClient));
+}
+
 void Server::printVecClient()
 {
 	for(size_t i = 0; i < _vecClient.size(); i++)
