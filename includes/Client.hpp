@@ -1,10 +1,15 @@
 #ifndef	CLIENT_HPP
 # define CLIENT_HPP
 
+#include <netinet/in.h>
+#include <string>
+#include <iostream>
+#include <cstring>
+
 class	Client
 {
 	private :
-		struct sockaddr_in	_addrClient;
+		//struct sockaddr_in	_addrClient; //voir si besoin
 		int					_fdClient;
 		std::string			_username;
 		std::string			_nickname;
@@ -12,10 +17,18 @@ class	Client
 	
 	public :
 		Client();
-		Client(const std::string &username, )
+		Client(int fdClient, std::string nickname, std::string username);
 		~Client();
 		Client(const Client &other);
-		Client	operator=(const Client &other);
+		Client&	operator=(const Client &other);
+
+		int&			getFdClient();
+		std::string&	getUsername();
+		std::string&	getNickname();
+		bool&			getIsOperator();
+		void			printInfoClient();
+
 };
+Client createNewClient(int socketClient);
 
 #endif

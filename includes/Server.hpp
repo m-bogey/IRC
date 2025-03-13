@@ -10,6 +10,8 @@
 #include <cstring> // strlen
 #include <cstdlib>
 #include <poll.h>
+#include <vector>
+#include "Client.hpp"
 
 int parsing(int ac, char** av);
 
@@ -22,8 +24,9 @@ class	Server
 		int					_fdServer;
 		int					_port;
 		std::string			_password;
-
+		
 	public :
+		std::vector<Client>	_vecClient;
 
 		Server();
 		Server(int port, const std::string &password);
@@ -35,6 +38,8 @@ class	Server
 		int	getFdServer(void);
 		int	createSocketClientServer(struct sockaddr *client);
 		int checkPassword(int socketClient);
+
+		void printVecClient();
 };
 
 int	handlingMultipleConnections(Server &server);

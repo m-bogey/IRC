@@ -115,11 +115,19 @@ int	Server::createSocketClientServer(struct sockaddr *client)
 		return (-1);
 	}
 	std::cout << "Login established." << std::endl;
-	char message[19] = "Hello new friend !";
+	char message[20] = "Hello new friend !\n";
 	if (send(fdClient, message, strlen(message), 0) == -1)
 	{
 		std::cerr << "Message can't be send" << std::endl;
 		return (-1);
 	}
 	return (fdClient);
+}
+
+void Server::printVecClient()
+{
+	for(size_t i = 0; i < _vecClient.size(); i++)
+	{
+		_vecClient[i].printInfoClient();
+	}
 }
