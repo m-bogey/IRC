@@ -117,7 +117,6 @@ int	Server::createSocketClientServer(struct sockaddr *client)
 	socklen_t client_len = sizeof(client);
 	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
 	std::cout << "Login attempt by a user..." << std::endl;
-
 	// if (checkPassword(fdClient) == -1)
 	// {
 	// 	std::cout << "Login failed." << std::endl;

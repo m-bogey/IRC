@@ -1,53 +1,94 @@
 #include "Server.hpp"
 
+#include <stdio.h>
+
 int	connectClientToServer(Server &server);
 
-int	handlingMultipleConnections(Server &server)
+#include <iostream>
+#include <vector>
+#include <poll.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+int handlingMultipleConnections(Server &server)
 {
-	std::string	input;
-	struct pollfd	fds[2];
+    std::vector<pollfd> fds;
 
-	fds[0].fd = STDIN_FILENO;
-	fds[0].events = POLLIN;
-	fds[0].revents = 0;
+    // Ajouter stdin (entrée utilisateur)
+    pollfd stdinPoll;
+    stdinPoll.fd = STDIN_FILENO;
+    stdinPoll.events = POLLIN;
+    fds.push_back(stdinPoll);
 
-	fds[1].fd = server.getFdServer();
-	fds[1].events = POLLIN;
-	fds[1].revents = 0;
+    // Ajouter le socket serveur
+    pollfd serverPoll;
+    serverPoll.fd = server.getFdServer();
+    serverPoll.events = POLLIN;
+    fds.push_back(serverPoll);
 
-	
-	while (true)
-	{
-		poll(fds, 2, -1); // a protéger ?
-		if (fds[0].revents & POLLIN) 
-		{
-			std::string input;
-			std::getline(std::cin, input);
-			if (input == "EXIT")
-				break;
-			if (input == "PRVMSG")
-			{
-				send(4, "hello", 5, 0);
-			}
-		}
-		if (fds[1].revents & POLLIN)
-		{
+    while (true)
+    {
+        if (poll(fds.data(), fds.size(), -1) < 0)
+        {
+            perror("poll");
+            return -1;
+        }
 
-				if (connectClientToServer(server) == -1)
-					return (-1);
-			else
-				send(4, "poe2", 4, 0);
-		}
-		// std::getline(std::cin, input);
-		// 	if (input == "EXIT")
-		// 		break;
-		char buffer[1024];
-		int bytesRead = recv(4, buffer, sizeof(buffer) - 1, 0);
-		buffer[bytesRead] = '\0';
-		std::cout << "message: " << buffer << std::endl;
-	}
-	return (0);
+        // Vérifier si l'utilisateur tape une commande
+        if (fds[0].revents & POLLIN)
+        {
+            std::string input;
+            std::getline(std::cin, input);
+            if (input == "EXIT")
+                break;
+        }
+
+        // Vérifier si une nouvelle connexion arrive
+        if (fds[1].revents & POLLIN)
+        {
+            int newClient = accept(server.getFdServer(), 0, 0);
+            if (newClient < 0)
+            {
+                perror("accept");
+                continue;
+            }
+
+            std::cout << "Nouveau client connecté: " << newClient << std::endl;
+            
+            pollfd clientPoll;
+            clientPoll.fd = newClient;
+            clientPoll.events = POLLIN;
+            fds.push_back(clientPoll);
+        }
+
+        // Vérifier les clients connectés
+        for (size_t i = 2; i < fds.size(); i++)
+        {
+            if (fds[i].revents & POLLIN)
+            {
+                char buffer[1024];
+                int bytesRead = recv(fds[i].fd, buffer, sizeof(buffer) - 1, 0);
+
+                if (bytesRead > 0)
+                {
+                    buffer[bytesRead] = '\0';
+                    std::cout << "Client " << fds[i].fd << " dit: " << buffer << std::endl;
+                }
+                else
+                {
+                    std::cout << "Client " << fds[i].fd << " déconnecté." << std::endl;
+                    close(fds[i].fd);
+                    fds.erase(fds.begin() + i);
+                    i--; // Ajuster l’index après suppression
+                }
+            }
+        }
+    }
+
+    return 0;
 }
+
+
 
 int	connectClientToServer(Server &server)
 {
