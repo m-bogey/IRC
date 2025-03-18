@@ -15,10 +15,10 @@ int	handlingMultipleConnections(Server &server)
 	fds[1].events = POLLIN;
 	fds[1].revents = 0;
 
+	
 	while (true)
 	{
 		poll(fds, 2, -1); // a protéger ?
-
 		if (fds[0].revents & POLLIN) 
 		{
 			std::string input;
@@ -29,14 +29,15 @@ int	handlingMultipleConnections(Server &server)
 			{
 				send(4, "hello", 5, 0);
 			}
-			std::cout << "ca marche " << std::endl;
 		}
 		if (fds[1].revents & POLLIN)
 		{
-			if (connectClientToServer(server) == -1)
-				return (-1);
+
+				if (connectClientToServer(server) == -1)
+					return (-1);
+			else
+				send(4, "poe2", 4, 0);
 		}
-		
 		// std::getline(std::cin, input);
 		// 	if (input == "EXIT")
 		// 		break;

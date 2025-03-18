@@ -13,6 +13,7 @@
 #include <vector>
 #include "Client.hpp"
 #include "Channel.hpp"
+#include <fcntl.h>
 
 int parsing(int ac, char** av);
 
