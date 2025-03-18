@@ -12,6 +12,7 @@
 #include <poll.h>
 #include <vector>
 #include "Client.hpp"
+#include "fcntl.h"
 
 int parsing(int ac, char** av);
 

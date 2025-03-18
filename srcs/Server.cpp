@@ -35,6 +35,15 @@ Server::Server(int port, const std::string &password): _port(port) , _password(p
 		close(_fdServer);
 		throw std::runtime_error("Error : creation socket failed");
 	}
+	int opt = 1;
+	if (setsockopt(_fdServer, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0)
+	{
+		;
+	}
+	if (fcntl(_fdServer, F_SETFL, O_NONBLOCK) < 0)
+	{
+		;
+	}
 	if (bind(_fdServer, (struct sockaddr *)&_addrServer, sizeof(_addrServer)) == -1)
 	{
 		close(_fdServer);
