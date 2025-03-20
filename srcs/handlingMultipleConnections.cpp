@@ -38,19 +38,20 @@ int	handlingMultipleConnections(Server &server)
 int	connectClientToServer(Server &server)
 {
 	struct sockaddr_in	addrClient; // va permettre d'avoir l'adresse ip pas besoin de stocker a long terme
-	int					fdClient;
+	Client				*client;
 
-	fdClient = server.createSocketClientServer((struct sockaddr*)&addrClient);
-	if (fdClient == -1)
+	client = server.createClientServer((struct sockaddr*)&addrClient);
+	if (client == NULL)
 	{
 		std::cerr << "Error : Client socket cant be created" << std::endl;
 		return (-1);
 		//creer client et ajouter au serveur
 	}
+	std::cout << "PAR LA " << std::endl;
 	//creer client et ajouter au container
-	server.addClient(fdClient);
+	server.addClient(*client);
 	server.printVecClient();
 
-	close(fdClient); //pas close dans irc, stocker
+//	close(fdClient); //pas close dans irc, stocker
 	return (0);
 }

@@ -11,9 +11,19 @@
 #include <cstdlib>
 #include <poll.h>
 #include <vector>
+#include <cstdio>
+#include <string>
 #include "Client.hpp"
 
 int parsing(int ac, char** av);
+
+typedef struct	
+{
+	std::string PASS;
+	std::string	NICK;
+	std::string	USER;
+}Info;
+
 
 # define BACKLOG 5 //noombre de connexions en attentes
 
@@ -35,12 +45,13 @@ class	Server
 		~Server();
 
 		//method
-		int	getFdServer(void);
-		int	createSocketClientServer(struct sockaddr *client);
-		int checkPassword(int socketClient);
-
-		void addClient(int fdClient);
-		void printVecClient();
+		int			getFdServer(void);
+		Client		*createClientServer(struct sockaddr *client);
+		int			fillClientInformations(int fdClient, Info &clientInfo);
+		std::string	getInfo(const std::string &message, const std::string &str);
+		int			checkPassword(int socketClient);
+		void		addClient(Client &client);
+		void		printVecClient();
 };
 
 int	handlingMultipleConnections(Server &server);

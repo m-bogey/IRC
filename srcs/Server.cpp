@@ -35,6 +35,15 @@ Server::Server(int port, const std::string &password): _port(port) , _password(p
 		close(_fdServer);
 		throw std::runtime_error("Error : creation socket failed");
 	}
+
+	//rendre le socker reutilisable sans delai
+	int opt = 1;
+	if (setsockopt(_fdServer, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) != 0)
+	{
+		close(_fdServer);
+		throw std::runtime_error("Error : setsockopt(SO_REUSEADDR) failed");
+	}
+
 	if (bind(_fdServer, (struct sockaddr *)&_addrServer, sizeof(_addrServer)) == -1)
 	{
 		close(_fdServer);
@@ -71,62 +80,94 @@ Server	&Server::operator=(const Server &other)
 	//lancer le serveur aussi ??
 }
 
-int Server::checkPassword(int socketClient)
+std::string	Server::getInfo(const std::string &message, const std::string &str)
 {
-	const char *askPassword = "Password : ";
-	if (send(socketClient, askPassword, strlen(askPassword), 0) == -1)
-	{
-		std::cerr << "Impossible d'envoyer la demande de mot de passe" << std::endl;
-        close(socketClient);
-        return (-1);
-    }
+	std::string	info;
+	int pos;
 
-	char buffer[256] = {0}; // stock reponse
-	int bytesReceived = recv(socketClient, buffer, sizeof(buffer) - 1, 0);
-	if (bytesReceived <= 0)
+	if (message.find(str) != std::string::npos)
 	{
-        std::cerr << "Erreur lors de la réception du mot de passe" << std::endl;
-        close(socketClient);
-        return (-1);
-    }
-
-	buffer[bytesReceived - 1] = '\0';
-
-	if (strcmp(buffer, _password.c_str()) != 0)
-	{
-		std::cerr << "Bad password" << std::endl;
-		const char *errMsg = "Acces refused.";
-		send(socketClient, errMsg, strlen(errMsg), 0);
-		close(socketClient);
-		return (-1);
+		pos = message.find(str);
+		pos += 5;
+		info = message.substr(pos, message.find('\r', pos) - pos);
 	}
-	return (0);
+	return (info);
 }
 
-int	Server::createSocketClientServer(struct sockaddr *client)
+Client	*Server::createClientServer(struct sockaddr *client)
 {
+	
+	Client	*newClient;
+	Info	clientInfo;	
+	
 	socklen_t client_len = sizeof(client);
 	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
 	std::cout << "Login attempt by a user..." << std::endl;
 
-	if (checkPassword(fdClient) == -1)
+	this->fillClientInformations(fdClient, clientInfo);
+	if (clientInfo.PASS != _password)
+	{
+		std::cout << "Error : Wrong password" << std::endl;
+		return (NULL);
+	}
+	newClient = new Client(fdClient, clientInfo.NICK, clientInfo.USER);
+
+/*	if (checkPassword(fdClient) == -1)
 	{
 		std::cout << "Login failed." << std::endl;
 		return (-1);
-	}
+	}*/
 	std::cout << "Login established." << std::endl;
 	char message[20] = "Hello new friend !\n";
 	if (send(fdClient, message, strlen(message), 0) == -1)
 	{
 		std::cerr << "Message can't be send" << std::endl;
-		return (-1);
+		return (NULL);
 	}
-	return (fdClient);
+	return (newClient);
 }
 
-void Server::addClient(int fdClient)
+int Server::fillClientInformations(int fdClient, Info &clientInfo)
 {
-	_vecClient.push_back(createNewClient(fdClient));
+	char		str[256];
+	bool		pass = false;
+	bool		nick = false;
+	bool		user = false;
+
+	while (true)
+	{
+		if (pass == true && nick == true && user == true)
+			break ;
+		memset(str, 0, sizeof(str));
+		if (recv(fdClient, str, sizeof(str), 0) == -1)
+		{
+			std::cout << "Error : recv" << std::endl;
+			return (-1);
+		}
+		std::string	clientMessage(str);
+		std::cout << "str = " << clientMessage << " *END*"<< std::endl;
+		if (pass == false)
+		{
+			clientInfo.PASS = getInfo(clientMessage, "PASS");
+			pass = true;
+		}
+		if (nick == false)
+		{
+			clientInfo.NICK = getInfo(clientMessage, "NICK");
+			nick = true;
+		}
+		if (user == false)
+		{
+			clientInfo.USER = getInfo(clientMessage, "USER");
+			user = true;
+		}
+	}
+	return (0);
+}
+
+void Server::addClient(Client &client)
+{
+	_vecClient.push_back(client);
 }
 
 void Server::printVecClient()
