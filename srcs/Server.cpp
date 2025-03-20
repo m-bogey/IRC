@@ -145,7 +145,6 @@ int Server::fillClientInformations(int fdClient, Info &clientInfo)
 			return (-1);
 		}
 		std::string	clientMessage(str);
-		std::cout << "str = " << clientMessage << " *END*"<< std::endl;
 		if (pass == false)
 		{
 			clientInfo.PASS = getInfo(clientMessage, "PASS");
