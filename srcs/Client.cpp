@@ -56,7 +56,7 @@ void Client::printInfoClient()
     << "]" << std::endl;
 }
 
-Client createNewClient(int socketClient)
+Client createNewClient(int socketClient) //plus besoin, client deja creer 
 {
     //----------------------- Nickname -------------------------------
     const char *askNickname = "Nickname : ";
