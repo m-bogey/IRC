@@ -51,6 +51,7 @@ class	Server
 		std::string	getInfo(const std::string &message, const std::string &str, bool &status);
 		int			checkPassword(int socketClient);
 		void		addClient(Client &client);
+		void		deleteClient(int fdclient);
 		void		printVecClient();
 };
 

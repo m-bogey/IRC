@@ -1,7 +1,7 @@
 #include "Server.hpp"
 
 int	connectClientToServer(Server &server);
-int	parseUsersInput(std::vector<pollfd> &fds);
+int	parseUsersInput(Server &server, std::vector<pollfd> &fds);
 
 int	handlingMultipleConnections(Server &server)
 {
@@ -47,10 +47,9 @@ int	handlingMultipleConnections(Server &server)
 			clientPoll.fd = fdNewClient;
 			clientPoll.events = POLLIN;
 			fds.push_back(clientPoll); //ajout du fd client a poll
-
 			std::cout << "New client connected" << std::endl;
 		}
-		if (parseUsersInput(fds) == -1)
+		if (parseUsersInput(server, fds) == -1)
 			return (-1);
 	}
 	return (0);
@@ -71,12 +70,10 @@ int	connectClientToServer(Server &server)
 	//creer client et ajouter au container du serveur
 	server.addClient(*client);
 	server.printVecClient();
-
-	//	close(fdClient); //pas close dans irc, stocker
 	return (client->getFdClient());
 }
 
-int	parseUsersInput(std::vector<pollfd> &fds)
+int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 {
 	int	bytesRead;
 
@@ -96,11 +93,12 @@ int	parseUsersInput(std::vector<pollfd> &fds)
 				std::cout << "Client disconnected" << std::endl;
 				close(fds[i].fd);
 				fds.erase(fds.begin() + i);
+				server.deleteClient(fds[i].fd);
+				server.printVecClient();
 				//supprimer le client dans le serveur;
 				--i; //ajuster l'index apres suppression, pourquoi ?
 			}
 			std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
-
 		}
 	}
 	return (0);
