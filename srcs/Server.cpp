@@ -162,10 +162,18 @@ std::string	Server::getInfo(const std::string &message, const std::string &str, 
 }
 
 
-
 void Server::addClient(Client &client)
 {
 	_vecClient.push_back(client);
+}
+
+void Server::deleteClient(int fdClient)
+{
+	for (size_t i = 0; i < _vecClient.size(); ++i)
+	{
+		if (_vecClient[i].getFdClient() == fdClient)
+			_vecClient.erase(_vecClient.begin() + i); //efface le client du fd passer en parametre
+	}
 }
 
 void Server::printVecClient()

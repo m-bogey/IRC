@@ -1,7 +1,7 @@
 #include "Server.hpp"
 
 int	connectClientToServer(Server &server);
-int	parseUsersInput(std::vector<pollfd> &fds);
+int	parseUsersInput(Server &server, std::vector<pollfd> &fds);
 
 int	handlingMultipleConnections(Server &server)
 {
@@ -46,11 +46,10 @@ int	handlingMultipleConnections(Server &server)
 			pollfd clientPoll;
 			clientPoll.fd = fdNewClient;
 			clientPoll.events = POLLIN;
-			fds.push_back(clientPoll); //ajout du fd client a poll
-			
+			fds.push_back(clientPoll); //ajout du fd client a poll	
 			std::cout << "New client connected" << std::endl;
 		}
-		if (parseUsersInput(fds) == -1)
+		if (parseUsersInput(server, fds) == -1)
 			return (-1);
 	}
 	return (0);
@@ -71,12 +70,10 @@ int	connectClientToServer(Server &server)
 	//creer client et ajouter au container du serveur
 	server.addClient(*client);
 	server.printVecClient();
-
-//	close(fdClient); //pas close dans irc, stocker
 	return (client->getFdClient());
 }
 
-int	parseUsersInput(std::vector<pollfd> &fds)
+int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 {
 	int	bytesRead;
 
@@ -93,9 +90,10 @@ int	parseUsersInput(std::vector<pollfd> &fds)
 		{
 			std::cout << "Client disconnected" << std::endl;
 			close(fds[i].fd);
-			fds.erase(fds.begin() + i);
-			//supprimer le client dans le serveur;
+		//	server.deleteClient(fds[i].fd); //supprimer le client dans le serveur
+			fds.erase(fds.begin() + i); //supprimer le fd du client dans poll
 			--i; //ajuster l'index apres suppression, pourquoi ?
+			server.printVecClient();
 		}
 		std::cout << "User said : " << clientInput << std::endl;
 	}
