@@ -82,6 +82,7 @@ int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 		if (fds[i].revents & POLLIN)
 		{
 			char	clientInput[1024];
+			memset(clientInput, 0, sizeof(clientInput));
 			bytesRead = recv(fds[i].fd, clientInput, sizeof(clientInput), 0);
 			if (bytesRead == -1)
 			{
@@ -98,7 +99,8 @@ int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 				//supprimer le client dans le serveur;
 				--i; //ajuster l'index apres suppression, pourquoi ?
 			}
-			std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
+		//	if (bytesRead > 0) //PROBLEME ICI
+				std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
 		}
 	}
 	return (0);
