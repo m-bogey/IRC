@@ -80,23 +80,8 @@ Server	&Server::operator=(const Server &other)
 	//lancer le serveur aussi ??
 }
 
-std::string	Server::getInfo(const std::string &message, const std::string &str)
-{
-	std::string	info;
-	int pos;
-
-	if (message.find(str) != std::string::npos)
-	{
-		pos = message.find(str);
-		pos += 5;
-		info = message.substr(pos, message.find('\r', pos) - pos);
-	}
-	return (info);
-}
-
 Client	*Server::createClientServer(struct sockaddr *client)
 {
-	
 	Client	*newClient;
 	Info	clientInfo;	
 	
@@ -105,6 +90,8 @@ Client	*Server::createClientServer(struct sockaddr *client)
 	std::cout << "Login attempt by a user..." << std::endl;
 
 	this->fillClientInformations(fdClient, clientInfo);
+	std::cout << "mdp entre par client :_" << clientInfo.PASS << "_" << std::endl;
+	std::cout << "mdp du serveur :_" << _password << "_" << std::endl;
 	if (clientInfo.PASS != _password)
 	{
 		std::cout << "Error : Wrong password" << std::endl;
@@ -147,26 +134,51 @@ int Server::fillClientInformations(int fdClient, Info &clientInfo)
 		std::string	clientMessage(str);
 		if (pass == false)
 		{
-			clientInfo.PASS = getInfo(clientMessage, "PASS");
-			pass = true;
+			clientInfo.PASS = getInfo(clientMessage, "PASS", pass);
 		}
 		if (nick == false)
 		{
-			clientInfo.NICK = getInfo(clientMessage, "NICK");
-			nick = true;
+			clientInfo.NICK = getInfo(clientMessage, "NICK", nick);
 		}
 		if (user == false)
 		{
-			clientInfo.USER = getInfo(clientMessage, "USER");
-			user = true;
+			clientInfo.USER = getInfo(clientMessage, "USER", user);
 		}
 	}
 	return (0);
 }
 
+std::string	Server::getInfo(const std::string &message, const std::string &str, bool &status)
+{
+	std::string	info;
+	int pos;
+
+	if (message.find(str) != std::string::npos)
+	{
+		pos = message.find(str);
+		pos += 5;
+		if (message.find("\r") != std::string::npos)
+			info = message.substr(pos, message.find('\r', pos) - pos); //hexchat
+		else
+			info = message.substr(pos, message.find('\n', pos) - pos); //nc
+		status = true;
+	}
+	return (info);
+}
+
+
 void Server::addClient(Client &client)
 {
 	_vecClient.push_back(client);
+}
+
+void Server::deleteClient(int fdClient)
+{
+	for (size_t i = 0; i < _vecClient.size(); ++i)
+	{
+		if (_vecClient[i].getFdClient() == fdClient)
+			_vecClient.erase(_vecClient.begin() + i); //efface le client du fd passer en parametre
+	}
 }
 
 void Server::printVecClient()

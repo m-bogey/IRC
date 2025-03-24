@@ -48,9 +48,10 @@ class	Server
 		int			getFdServer(void);
 		Client		*createClientServer(struct sockaddr *client);
 		int			fillClientInformations(int fdClient, Info &clientInfo);
-		std::string	getInfo(const std::string &message, const std::string &str);
+		std::string	getInfo(const std::string &message, const std::string &str, bool &status);
 		int			checkPassword(int socketClient);
 		void		addClient(Client &client);
+		void		deleteClient(int fdclient);
 		void		printVecClient();
 };
 
