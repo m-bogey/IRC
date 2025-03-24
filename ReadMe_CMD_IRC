@@ -1,0 +1,7 @@
+envoyer un message sur IRC :
+
+input = ": PRIVMSG 1 : salut\r\n";
+for (size_t i = 2; i < fds.size(); i++) // Envoi aux clients
+				{
+					send(fds[i].fd, input.c_str(), input.length(), 0);
+				}

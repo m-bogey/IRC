@@ -134,6 +134,7 @@ int Server::fillClientInformations(int fdClient, Info &clientInfo)
 	bool		nick = false;
 	bool		user = false;
 
+// nc a gerer 
 	while (true)
 	{
 		if (pass == true && nick == true && user == true)

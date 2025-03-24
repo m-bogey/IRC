@@ -29,6 +29,5 @@ class	Client
 		void			printInfoClient();
 
 };
-Client createNewClient(int socketClient);
 
 #endif
