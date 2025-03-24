@@ -80,23 +80,8 @@ Server	&Server::operator=(const Server &other)
 	//lancer le serveur aussi ??
 }
 
-std::string	Server::getInfo(const std::string &message, const std::string &str)
-{
-	std::string	info;
-	int pos;
-
-	if (message.find(str) != std::string::npos)
-	{
-		pos = message.find(str);
-		pos += 5;
-		info = message.substr(pos, message.find('\r', pos) - pos);
-	}
-	return (info);
-}
-
 Client	*Server::createClientServer(struct sockaddr *client)
 {
-	
 	Client	*newClient;
 	Info	clientInfo;	
 	
@@ -147,22 +132,36 @@ int Server::fillClientInformations(int fdClient, Info &clientInfo)
 		std::string	clientMessage(str);
 		if (pass == false)
 		{
-			clientInfo.PASS = getInfo(clientMessage, "PASS");
-			pass = true;
+			clientInfo.PASS = getInfo(clientMessage, "PASS", pass);
 		}
 		if (nick == false)
 		{
-			clientInfo.NICK = getInfo(clientMessage, "NICK");
-			nick = true;
+			clientInfo.NICK = getInfo(clientMessage, "NICK", nick);
 		}
 		if (user == false)
 		{
-			clientInfo.USER = getInfo(clientMessage, "USER");
-			user = true;
+			clientInfo.USER = getInfo(clientMessage, "USER", user);
 		}
 	}
 	return (0);
 }
+
+std::string	Server::getInfo(const std::string &message, const std::string &str, bool &status)
+{
+	std::string	info;
+	int pos;
+
+	if (message.find(str) != std::string::npos)
+	{
+		pos = message.find(str);
+		pos += 5;
+		info = message.substr(pos, message.find('\r', pos) - pos);
+		status = true;
+	}
+	return (info);
+}
+
+
 
 void Server::addClient(Client &client)
 {

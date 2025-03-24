@@ -1,36 +1,57 @@
 #include "Server.hpp"
 
 int	connectClientToServer(Server &server);
+int	parseUsersInput(std::vector<pollfd> &fds);
 
 int	handlingMultipleConnections(Server &server)
 {
 	std::string	input;
-	struct pollfd	fds[2];
+	std::vector<pollfd>	fds;
 
-	fds[0].fd = STDIN_FILENO;
-	fds[0].events = POLLIN;
-	fds[0].revents = 0;
+	//Ajouter entree standard pour EXIT
+	pollfd stdinPoll;
+    stdinPoll.fd = STDIN_FILENO;
+    stdinPoll.events = POLLIN;
+    fds.push_back(stdinPoll);
 
-	fds[1].fd = server.getFdServer();
-	fds[1].events = POLLIN;
-	fds[1].revents = 0;
+    // Ajouter le socket serveur pour les connexions clients
+    pollfd serverPoll;
+    serverPoll.fd = server.getFdServer();
+    serverPoll.events = POLLIN;
+    fds.push_back(serverPoll);
 
 	while (true)
 	{
-		poll(fds, 2, -1); // a protéger ?
+		poll(fds.data(), fds.size(), -1); // a protéger ?
 
 		if (fds[0].revents & POLLIN) 
 		{
-			std::string input;
 			std::getline(std::cin, input);
 			if (input == "EXIT")
 				break;
+			else
+			{
+				for (size_t i = 2; i < fds.size(); ++i)
+				{
+					send(fds[i].fd, input.c_str(), input.length(), 0);
+				}
+			}	
 		}
 		if (fds[1].revents & POLLIN)
 		{
-			if (connectClientToServer(server) == -1)
+			int fdNewClient = connectClientToServer(server);
+			if (fdNewClient == -1)
 				return (-1);
+
+			pollfd clientPoll;
+			clientPoll.fd = fdNewClient;
+			clientPoll.events = POLLIN;
+			fds.push_back(clientPoll); //ajout du fd client a poll
+			
+			std::cout << "New client connected" << std::endl;
 		}
+		if (parseUsersInput(fds) == -1)
+			return (-1);
 	}
 	return (0);
 }
@@ -47,11 +68,36 @@ int	connectClientToServer(Server &server)
 		return (-1);
 		//creer client et ajouter au serveur
 	}
-	std::cout << "PAR LA " << std::endl;
-	//creer client et ajouter au container
+	//creer client et ajouter au container du serveur
 	server.addClient(*client);
 	server.printVecClient();
 
 //	close(fdClient); //pas close dans irc, stocker
+	return (client->getFdClient());
+}
+
+int	parseUsersInput(std::vector<pollfd> &fds)
+{
+	int	bytesRead;
+
+	for (size_t i = 2; i < fds.size(); ++i)
+	{
+		char	clientInput[1024];
+		bytesRead = recv(fds[i].fd, clientInput, sizeof(clientInput), 0);
+		if (bytesRead == -1)
+		{
+			std::cerr << "Error : recv" << std::endl;
+			return (-1);
+		}
+		if (bytesRead == 0)
+		{
+			std::cout << "Client disconnected" << std::endl;
+			close(fds[i].fd);
+			fds.erase(fds.begin() + i);
+			//supprimer le client dans le serveur;
+			--i; //ajuster l'index apres suppression, pourquoi ?
+		}
+		std::cout << "User said : " << clientInput << std::endl;
+	}
 	return (0);
 }
