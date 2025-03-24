@@ -10,15 +10,15 @@ int	handlingMultipleConnections(Server &server)
 
 	//Ajouter entree standard pour EXIT
 	pollfd stdinPoll;
-    stdinPoll.fd = STDIN_FILENO;
-    stdinPoll.events = POLLIN;
-    fds.push_back(stdinPoll);
+	stdinPoll.fd = STDIN_FILENO;
+	stdinPoll.events = POLLIN;
+	fds.push_back(stdinPoll);
 
-    // Ajouter le socket serveur pour les connexions clients
-    pollfd serverPoll;
-    serverPoll.fd = server.getFdServer();
-    serverPoll.events = POLLIN;
-    fds.push_back(serverPoll);
+	// Ajouter le socket serveur pour les connexions clients
+	pollfd serverPoll;
+	serverPoll.fd = server.getFdServer();
+	serverPoll.events = POLLIN;
+	fds.push_back(serverPoll);
 
 	while (true)
 	{
@@ -47,7 +47,7 @@ int	handlingMultipleConnections(Server &server)
 			clientPoll.fd = fdNewClient;
 			clientPoll.events = POLLIN;
 			fds.push_back(clientPoll); //ajout du fd client a poll
-			
+
 			std::cout << "New client connected" << std::endl;
 		}
 		if (parseUsersInput(fds) == -1)
@@ -72,7 +72,7 @@ int	connectClientToServer(Server &server)
 	server.addClient(*client);
 	server.printVecClient();
 
-//	close(fdClient); //pas close dans irc, stocker
+	//	close(fdClient); //pas close dans irc, stocker
 	return (client->getFdClient());
 }
 
@@ -82,22 +82,26 @@ int	parseUsersInput(std::vector<pollfd> &fds)
 
 	for (size_t i = 2; i < fds.size(); ++i)
 	{
-		char	clientInput[1024];
-		bytesRead = recv(fds[i].fd, clientInput, sizeof(clientInput), 0);
-		if (bytesRead == -1)
+		if (fds[i].revents & POLLIN)
 		{
-			std::cerr << "Error : recv" << std::endl;
-			return (-1);
+			char	clientInput[1024];
+			bytesRead = recv(fds[i].fd, clientInput, sizeof(clientInput), 0);
+			if (bytesRead == -1)
+			{
+				std::cerr << "Error : recv" << std::endl;
+				return (-1);
+			}
+			if (bytesRead == 0)
+			{
+				std::cout << "Client disconnected" << std::endl;
+				close(fds[i].fd);
+				fds.erase(fds.begin() + i);
+				//supprimer le client dans le serveur;
+				--i; //ajuster l'index apres suppression, pourquoi ?
+			}
+			std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
+
 		}
-		if (bytesRead == 0)
-		{
-			std::cout << "Client disconnected" << std::endl;
-			close(fds[i].fd);
-			fds.erase(fds.begin() + i);
-			//supprimer le client dans le serveur;
-			--i; //ajuster l'index apres suppression, pourquoi ?
-		}
-		std::cout << "User said : " << clientInput << std::endl;
 	}
 	return (0);
 }

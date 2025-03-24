@@ -90,6 +90,8 @@ Client	*Server::createClientServer(struct sockaddr *client)
 	std::cout << "Login attempt by a user..." << std::endl;
 
 	this->fillClientInformations(fdClient, clientInfo);
+	std::cout << "mdp entre par client :_" << clientInfo.PASS << "_" << std::endl;
+	std::cout << "mdp du serveur :_" << _password << "_" << std::endl;
 	if (clientInfo.PASS != _password)
 	{
 		std::cout << "Error : Wrong password" << std::endl;
@@ -155,7 +157,10 @@ std::string	Server::getInfo(const std::string &message, const std::string &str, 
 	{
 		pos = message.find(str);
 		pos += 5;
-		info = message.substr(pos, message.find('\r', pos) - pos);
+		if (message.find("\r") != std::string::npos)
+			info = message.substr(pos, message.find('\r', pos) - pos); //hexchat
+		else
+			info = message.substr(pos, message.find('\n', pos) - pos); //nc
 		status = true;
 	}
 	return (info);
