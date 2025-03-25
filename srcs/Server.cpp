@@ -87,9 +87,9 @@ Client	*Server::createClientServer(struct sockaddr *client)
 	
 	socklen_t client_len = sizeof(client);
 	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
-	std::cout << "Login attempt by a user..." << std::endl;
+	std::cout << "New user connected" << std::endl;
 
-	this->fillClientInformations(fdClient, clientInfo);
+/*	this->fillClientInformations(fdClient, clientInfo);
 	std::cout << "mdp entre par client :_" << clientInfo.PASS << "_" << std::endl;
 	std::cout << "mdp du serveur :_" << _password << "_" << std::endl;
 	if (clientInfo.PASS != _password)
@@ -97,14 +97,13 @@ Client	*Server::createClientServer(struct sockaddr *client)
 		std::cout << "Error : Wrong password" << std::endl;
 		return (NULL);
 	}
-	newClient = new Client(fdClient, clientInfo.NICK, clientInfo.USER);
 
 /*	if (checkPassword(fdClient) == -1)
 	{
 		std::cout << "Login failed." << std::endl;
 		return (-1);
 	}*/
-	std::cout << "Login established." << std::endl;
+	newClient = new Client(fdClient);
 	char message[20] = "Hello new friend !\n";
 	if (send(fdClient, message, strlen(message), 0) == -1)
 	{

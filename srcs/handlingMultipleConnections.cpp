@@ -1,7 +1,7 @@
 #include "Server.hpp"
 
 int	connectClientToServer(Server &server);
-int	parseUsersInput(Server &server, std::vector<pollfd> &fds);
+int	getUsersInput(Server &server, std::vector<pollfd> &fds);
 
 int	handlingMultipleConnections(Server &server)
 {
@@ -49,7 +49,7 @@ int	handlingMultipleConnections(Server &server)
 			fds.push_back(clientPoll); //ajout du fd client a poll
 			std::cout << "New client connected" << std::endl;
 		}
-		if (parseUsersInput(server, fds) == -1)
+		if (getUsersInput(server, fds) == -1)
 			return (-1);
 	}
 	return (0);
@@ -73,7 +73,7 @@ int	connectClientToServer(Server &server)
 	return (client->getFdClient());
 }
 
-int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
+int	getUsersInput(Server &server, std::vector<pollfd> &fds)
 {
 	int	bytesRead;
 
@@ -99,8 +99,10 @@ int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 				//supprimer le client dans le serveur;
 				--i; //ajuster l'index apres suppression, pourquoi ?
 			}
-		//	if (bytesRead > 0) //PROBLEME ICI
-				std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
+			//	if (bytesRead > 0) //PROBLEME ICI
+			std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
+			if (parseUsersInput(server, clientInput, fds[i].fd) == -1)
+				return (-1);
 		}
 	}
 	return (0);

@@ -2,23 +2,16 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient, std::string nickname, std::string username)
-{
-    //this->_addrClient = addrClient;
-    this->_fdClient = fdClient;
-    this->_nickname = nickname;
-    this->_username = username;
-    this->_isOperator = false;
-}
+Client::Client(int fdClient) : _fdClient(fdClient) {}
 
 Client::~Client() {}
 
-Client::Client(const Client &other)
+/*Client::Client(const Client &other)
 {
     *this = other;
 }
 
-Client &Client::operator=(const Client &other)
+Client &Client::operator=(const Client &other) // a revoir
 {
     if (this != &other) {
         //this->_addrClient = other._addrClient;
@@ -28,7 +21,7 @@ Client &Client::operator=(const Client &other)
         this->_isOperator = other._isOperator;
     }
     return *this;
-}
+}*/
 
 int& Client::getFdClient()
 {
@@ -56,7 +49,7 @@ void Client::printInfoClient()
     << "]" << std::endl;
 }
 
-Client createNewClient(int socketClient) //plus besoin, client deja creer 
+/*Client createNewClient(int socketClient) //plus besoin, client deja creer 
 {
     //----------------------- Nickname -------------------------------
     const char *askNickname = "Nickname : ";
@@ -98,4 +91,4 @@ Client createNewClient(int socketClient) //plus besoin, client deja creer
 
     
     return (Client(socketClient, bufferNickname, bufferUsername));
-}
+}*/

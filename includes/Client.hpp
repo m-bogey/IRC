@@ -14,6 +14,9 @@ class	Client
 		std::string			_username;
 		std::string			_nickname;
 		bool				_isOperator;
+		bool				_isPass;
+		bool				_isNick;
+		bool				_isUser;
 	
 	public :
 		Client();
@@ -29,6 +32,6 @@ class	Client
 		void			printInfoClient();
 
 };
-Client createNewClient(int socketClient);
+//Client createNewClient(int socketClient);
 
 #endif
