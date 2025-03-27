@@ -89,14 +89,14 @@ Client	*Server::createClientServer(struct sockaddr *client)
 	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
 	std::cout << "Login attempt by a user..." << std::endl;
 
-	this->fillClientInformations(fdClient, clientInfo);
-	std::cout << "mdp entre par client :_" << clientInfo.PASS << "_" << std::endl;
-	std::cout << "mdp du serveur :_" << _password << "_" << std::endl;
-	if (clientInfo.PASS != _password)
-	{
-		std::cout << "Error : Wrong password" << std::endl;
-		return (NULL);
-	}
+	// this->fillClientInformations(fdClient, clientInfo);
+	// std::cout << "mdp entre par client :_" << clientInfo.PASS << "_" << std::endl;
+	// std::cout << "mdp du serveur :_" << _password << "_" << std::endl;
+	// if (clientInfo.PASS != _password)
+	// {
+	// 	std::cout << "Error : Wrong password" << std::endl;
+	// 	return (NULL);
+	// }
 	newClient = new Client(fdClient, clientInfo.NICK, clientInfo.USER);
 
 /*	if (checkPassword(fdClient) == -1)
@@ -132,19 +132,24 @@ int Server::fillClientInformations(int fdClient, Info &clientInfo)
 			return (-1);
 		}
 		std::string	clientMessage(str);
+		std::cout << clientMessage << "\n";
 		if (pass == false)
 		{
 			clientInfo.PASS = getInfo(clientMessage, "PASS", pass);
+			std::cout << "pass = " << pass << std::endl;
 		}
 		if (nick == false)
 		{
 			clientInfo.NICK = getInfo(clientMessage, "NICK", nick);
+			std::cout << "nick = " << nick << std::endl;
 		}
 		if (user == false)
 		{
 			clientInfo.USER = getInfo(clientMessage, "USER", user);
+			std::cout << "user = " << user << std::endl;
 		}
 	}
+std::cout << "hello" << "\n";
 	return (0);
 }
 
@@ -187,4 +192,14 @@ void Server::printVecClient()
 	{
 		_vecClient[i].printInfoClient();
 	}
+}
+
+std::string& Server::getMessage()
+{
+	return (_message);
+}
+
+void	Server::setMessage(std::string str)
+{
+	_message = str;
 }

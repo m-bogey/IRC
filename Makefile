@@ -8,7 +8,9 @@ SRCS = main.cpp \
 	   Server.cpp \
 	   parsing.cpp \
 	   handlingMultipleConnections.cpp \
-	   Client.cpp
+	   Client.cpp \
+	   tousLesPrint.cpp \
+	   commande/ft_join.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 
@@ -21,11 +23,14 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) -o $(NAME) $(OBJS)
 
-.build/%.o: srcs/%.cpp | .build
+.build/%.o: srcs/%.cpp | .build .build/commande
 	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 .build:
 	mkdir -p .build
+
+.build/commande:
+	mkdir -p .build/commande
 
 -include $(DEPS)
 
