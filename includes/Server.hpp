@@ -38,10 +38,9 @@ class	Server
 		int						_port;
 		std::string				_password;
 		std::vector<Client>		_vecClient;
-		std::string				_message;
+		std::map<std::string, channel>	_mapChannel;
 
 	public :
-		std::map<std::string, channel>	_mapChannel;
 		Server();
 		Server(int port, const std::string &password);
 		Server(const Server &other);
@@ -58,8 +57,8 @@ class	Server
 		void		deleteClient(int fdclient);
 		void		printVecClient();
 
-		std::string&	getMessage();
-		void			setMessage(std::string str);
+		std::vector<Client>&	getVecClient();
+		std::map<std::string, channel>&	getMapChannel();
 };
 
 int	handlingMultipleConnections(Server &server);

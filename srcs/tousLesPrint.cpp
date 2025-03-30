@@ -5,7 +5,7 @@
 
 void printChannels(Server& server)
 {
-    if (server._mapChannel.empty())
+    if (server.getMapChannel().empty())
 	{
         std::cout << BROWN << "Aucun channel existant." << RESET << std::endl;
         return;
@@ -13,8 +13,8 @@ void printChannels(Server& server)
 
     std::cout << BROWN << "Liste des channels :" << RESET << std::endl;
 
-    for (std::map<std::string, channel>::iterator it = server._mapChannel.begin();
-         it != server._mapChannel.end(); ++it)
+    for (std::map<std::string, channel>::iterator it = server.getMapChannel().begin();
+         it != server.getMapChannel().end(); ++it)
 		 { 
         std::cout << BROWN << "-------- " << it->first << " --------" << RESET << std::endl;
 

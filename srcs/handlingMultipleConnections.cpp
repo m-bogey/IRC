@@ -2,7 +2,7 @@
 
 int	connectClientToServer(Server &server);
 int	parseUsersInput(Server &server, std::vector<pollfd> &fds);
-void	read_client(Server &server, std::vector<pollfd> &fds, char *commande, int clientSpeak, int bytesRead);
+void	read_client(Server &server, char *commande, int clientSpeak);
 
 int	handlingMultipleConnections(Server &server)
 {
@@ -103,12 +103,12 @@ int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 			//	if (bytesRead > 0) //PROBLEME ICI
 			int clientSpeak = fds[i].fd;
 			std::cout << "fdclient = " << fds[i].fd << " said : " << clientInput << std::endl;
-			read_client(server, fds, clientInput, clientSpeak, bytesRead);
+			read_client(server, clientInput, clientSpeak);
 		}
 	}
 	return (0);
 }
-void read_client(Server &server, std::vector<pollfd> &fds, char	*clientInput, int clientSpeak, int bytesRead)
+void read_client(Server &server, char *clientInput, int clientSpeak)
 {
 	(void)clientInput;
 	//parser ici la ligne envoyer par le client ?
@@ -118,19 +118,9 @@ void read_client(Server &server, std::vector<pollfd> &fds, char	*clientInput, in
 	if (strcmp(commande, "JOIN") == 0)
 		ft_join(server, arg1, clientSpeak);
 	// Envoie le message à tous sauf celui qui a parlé
-	for (size_t j = 2; j < fds.size(); j++)
+	for (size_t j = 0; j < server.getVecClient().size(); j++)
 	{
-		if (fds[j].fd != clientSpeak)  
-			send(fds[j].fd, commande, bytesRead, 0); // On envoie que ce qui a été lu
-	}
-	// Si le serveur a un message à envoyer, même logique
-	if (!server.getMessage().empty())  
-	{
-		std::cout << server.getMessage() << std::endl;
-		for (size_t j = 2; j < fds.size(); ++j)  
-		{
-			if (fds[j].fd != clientSpeak)
-				send(fds[j].fd, server.getMessage().c_str(), server.getMessage().length(), 0);
-		}
+		if (server.getVecClient()[j].getFdClient() != clientSpeak)  
+			send(server.getVecClient()[j].getFdClient(), commande, sizeof(commande), 0); // On envoie que ce qui a été lu
 	}
 }

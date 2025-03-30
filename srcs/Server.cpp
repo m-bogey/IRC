@@ -194,12 +194,12 @@ void Server::printVecClient()
 	}
 }
 
-std::string& Server::getMessage()
+std::vector<Client>& Server::getVecClient()
 {
-	return (_message);
+	return (_vecClient);
 }
 
-void	Server::setMessage(std::string str)
+std::map<std::string, channel>&	Server::getMapChannel()
 {
-	_message = str;
+	return (_mapChannel);
 }
