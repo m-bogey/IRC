@@ -2,6 +2,7 @@
 
 int	connectClientToServer(Server &server);
 int	parseUsersInput(Server &server, std::vector<pollfd> &fds);
+void	read_client(Server &server, char *commande, int clientSpeak);
 
 int	handlingMultipleConnections(Server &server)
 {
@@ -76,12 +77,12 @@ int	connectClientToServer(Server &server)
 int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 {
 	int	bytesRead;
+	char	clientInput[1024];
 
 	for (size_t i = 2; i < fds.size(); ++i)
 	{
 		if (fds[i].revents & POLLIN)
 		{
-			char	clientInput[1024];
 			memset(clientInput, 0, sizeof(clientInput));
 			bytesRead = recv(fds[i].fd, clientInput, sizeof(clientInput), 0);
 			if (bytesRead == -1)
@@ -99,9 +100,27 @@ int	parseUsersInput(Server &server, std::vector<pollfd> &fds)
 				//supprimer le client dans le serveur;
 				--i; //ajuster l'index apres suppression, pourquoi ?
 			}
-		//	if (bytesRead > 0) //PROBLEME ICI
-				std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
+			//	if (bytesRead > 0) //PROBLEME ICI
+			int clientSpeak = fds[i].fd;
+			std::cout << "fdclient = " << fds[i].fd << " said : " << clientInput << std::endl;
+			read_client(server, clientInput, clientSpeak);
 		}
 	}
 	return (0);
+}
+void read_client(Server &server, char *clientInput, int clientSpeak)
+{
+	(void)clientInput;
+	//parser ici la ligne envoyer par le client ?
+
+	const char *commande = "JOIN";
+	const char *arg1 = "new channel";
+	if (strcmp(commande, "JOIN") == 0)
+		ft_join(server, arg1, clientSpeak);
+	// Envoie le message à tous sauf celui qui a parlé
+	for (size_t j = 0; j < server.getVecClient().size(); j++)
+	{
+		if (server.getVecClient()[j].getFdClient() != clientSpeak)  
+			send(server.getVecClient()[j].getFdClient(), commande, sizeof(commande), 0); // On envoie que ce qui a été lu
+	}
 }
