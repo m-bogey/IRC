@@ -2,15 +2,17 @@ NAME = ircserv
 
 CXX = c++
 
-CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98
+CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98 -g3
 
 SRCS = main.cpp \
 	   Server.cpp \
 	   parsing.cpp \
-	   handlingMultipleConnections.cpp \
 	   Client.cpp \
+	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
 	   commande/ft_join.cpp \
+	   readClient.cpp \
+	   #readclient
 	
 SRC = $(addprefix srcs/, $(SRCS))
 

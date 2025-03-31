@@ -72,6 +72,16 @@ int	Server::getFdServer(void)
 	return (_fdServer);
 }
 
+std::vector<Client>& Server::getVecClient()
+{
+	return (_vecClient);
+}
+
+std::map<std::string, channel>&	Server::getMapChannel()
+{
+	return (_mapChannel);
+}
+
 Server	&Server::operator=(const Server &other)
 {
 	(void)other;
@@ -87,25 +97,10 @@ Client	*Server::createClientServer(struct sockaddr *client)
 	
 	socklen_t client_len = sizeof(client);
 	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
-	std::cout << "Login attempt by a user..." << std::endl;
+	std::cout << "New user connected" << std::endl;
 
-	// this->fillClientInformations(fdClient, clientInfo);
-	// std::cout << "mdp entre par client :_" << clientInfo.PASS << "_" << std::endl;
-	// std::cout << "mdp du serveur :_" << _password << "_" << std::endl;
-	// if (clientInfo.PASS != _password)
-	// {
-	// 	std::cout << "Error : Wrong password" << std::endl;
-	// 	return (NULL);
-	// }
-	newClient = new Client(fdClient, clientInfo.NICK, clientInfo.USER);
-
-/*	if (checkPassword(fdClient) == -1)
-	{
-		std::cout << "Login failed." << std::endl;
-		return (-1);
-	}*/
-	std::cout << "Login established." << std::endl;
-	char message[20] = "Hello new friend !\n";
+	newClient = new Client(fdClient);
+	char message[20] = "Hello new friend !\n"; // a enlever
 	if (send(fdClient, message, strlen(message), 0) == -1)
 	{
 		std::cerr << "Message can't be send" << std::endl;
@@ -113,64 +108,6 @@ Client	*Server::createClientServer(struct sockaddr *client)
 	}
 	return (newClient);
 }
-
-int Server::fillClientInformations(int fdClient, Info &clientInfo)
-{
-	char		str[256];
-	bool		pass = false;
-	bool		nick = false;
-	bool		user = false;
-
-	while (true)
-	{
-		if (pass == true && nick == true && user == true)
-			break ;
-		memset(str, 0, sizeof(str));
-		if (recv(fdClient, str, sizeof(str), 0) == -1)
-		{
-			std::cout << "Error : recv" << std::endl;
-			return (-1);
-		}
-		std::string	clientMessage(str);
-		std::cout << clientMessage << "\n";
-		if (pass == false)
-		{
-			clientInfo.PASS = getInfo(clientMessage, "PASS", pass);
-			std::cout << "pass = " << pass << std::endl;
-		}
-		if (nick == false)
-		{
-			clientInfo.NICK = getInfo(clientMessage, "NICK", nick);
-			std::cout << "nick = " << nick << std::endl;
-		}
-		if (user == false)
-		{
-			clientInfo.USER = getInfo(clientMessage, "USER", user);
-			std::cout << "user = " << user << std::endl;
-		}
-	}
-std::cout << "hello" << "\n";
-	return (0);
-}
-
-std::string	Server::getInfo(const std::string &message, const std::string &str, bool &status)
-{
-	std::string	info;
-	int pos;
-
-	if (message.find(str) != std::string::npos)
-	{
-		pos = message.find(str);
-		pos += 5;
-		if (message.find("\r") != std::string::npos)
-			info = message.substr(pos, message.find('\r', pos) - pos); //hexchat
-		else
-			info = message.substr(pos, message.find('\n', pos) - pos); //nc
-		status = true;
-	}
-	return (info);
-}
-
 
 void Server::addClient(Client &client)
 {
@@ -186,20 +123,10 @@ void Server::deleteClient(int fdClient)
 	}
 }
 
-void Server::printVecClient()
+void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA DECONNEXIOON
 {
 	for(size_t i = 0; i < _vecClient.size(); i++)
 	{
 		_vecClient[i].printInfoClient();
 	}
-}
-
-std::vector<Client>& Server::getVecClient()
-{
-	return (_vecClient);
-}
-
-std::map<std::string, channel>&	Server::getMapChannel()
-{
-	return (_mapChannel);
 }
