@@ -2,14 +2,7 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient, std::string nickname, std::string username)
-{
-    //this->_addrClient = addrClient;
-    this->_fdClient = fdClient;
-    this->_nickname = nickname;
-    this->_username = username;
-    this->_isOperator = false;
-}
+Client::Client(int fdClient) : _fdClient(fdClient) {}
 
 Client::~Client() {}
 
@@ -18,7 +11,7 @@ Client::Client(const Client &other)
     *this = other;
 }
 
-Client &Client::operator=(const Client &other)
+Client &Client::operator=(const Client &other) // a revoir
 {
     if (this != &other) {
         //this->_addrClient = other._addrClient;
@@ -30,7 +23,7 @@ Client &Client::operator=(const Client &other)
     return *this;
 }
 
-int& Client::getFdClient()
+int Client::getFdClient()
 {
     return (_fdClient);
 }
@@ -43,7 +36,7 @@ std::string&	Client::getNickname()
 {
     return (_nickname);
 }
-bool&	Client::getIsOperator()
+bool	Client::getIsOperator()
 {
     return (_isOperator);
 }
@@ -54,48 +47,4 @@ void Client::printInfoClient()
     << "] nickname = [" << getNickname()
     << "] operator ? = [" << getIsOperator()
     << "]" << std::endl;
-}
-
-Client createNewClient(int socketClient) //plus besoin, client deja creer 
-{
-    //----------------------- Nickname -------------------------------
-    const char *askNickname = "Nickname : ";
-    if (send(socketClient, askNickname, strlen(askNickname), 0) == -1)
-	{
-		std::cerr << "Impossible d'envoyer la demande nickname" << std::endl;
-        //TODO: gestion derreur
-    }
-
-    char bufferNickname[256] = {0}; // stock reponse
-	int bytesReceived = recv(socketClient, bufferNickname, sizeof(bufferNickname) - 1, 0);
-	if (bytesReceived <= 0)
-	{
-        std::cerr << "Erreur lors de la réception du nickname" << std::endl;
-        //TODO: gestion derreur
-    }
-    bufferNickname[bytesReceived - 1] = '\0';
-    std::cout << "Le nickname du socketClient " << socketClient << " est " << bufferNickname << std::endl;
-    //-------------------- Fin Nickname -------------------------------
-    
-    //----------------------- Username -------------------------------
-    const char *askUsername = "Username : ";
-    if (send(socketClient, askUsername, strlen(askUsername), 0) == -1)
-	{
-		std::cerr << "Impossible d'envoyer la demande username" << std::endl;
-        //TODO: gestion derreur
-    }
-
-    char bufferUsername[256] = {0}; // stock reponse
-	int bytesReceived2 = recv(socketClient, bufferUsername, sizeof(bufferUsername) - 1, 0);
-	if (bytesReceived2 <= 0)
-	{
-        std::cerr << "Erreur lors de la réception du username" << std::endl;
-        //TODO: gestion derreur
-    }
-    bufferUsername[bytesReceived2 - 1] = '\0';
-    std::cout << "Le username du socketClient " << socketClient << " est " << bufferUsername << std::endl;
-    //-------------------- Fin Username -------------------------------
-
-    
-    return (Client(socketClient, bufferNickname, bufferUsername));
 }

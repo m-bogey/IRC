@@ -14,13 +14,15 @@
 #include <map>
 #include <cstdio>
 #include <string>
+#include <cctype>
+#include <sstream>
 #include "Client.hpp"
 #include "channel.hpp"
 #include "commande.hpp"
 
 int parsing(int ac, char** av);
 
-typedef struct	
+typedef struct // inutile ?	
 {
 	std::string PASS;
 	std::string	NICK;
@@ -62,6 +64,7 @@ class	Server
 };
 
 int	handlingMultipleConnections(Server &server);
+int read_client(Server &server, std::string input, int fdClient);
 
 //-------- les print -------
 void printChannels(Server& server);
