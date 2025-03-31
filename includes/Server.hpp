@@ -13,11 +13,13 @@
 #include <vector>
 #include <cstdio>
 #include <string>
+#include <cctype>
+#include <sstream>
 #include "Client.hpp"
 
 int parsing(int ac, char** av);
 
-typedef struct	
+typedef struct // inutile ?	
 {
 	std::string PASS;
 	std::string	NICK;
@@ -56,5 +58,6 @@ class	Server
 };
 
 int	handlingMultipleConnections(Server &server);
+int	parseUsersInput(Server &server, std::string &input, int fdClient);
 
 #endif

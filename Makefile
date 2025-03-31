@@ -8,6 +8,7 @@ SRCS = main.cpp \
 	   Server.cpp \
 	   parsing.cpp \
 	   handlingMultipleConnections.cpp \
+	   parseUsersInput.cpp \
 	   Client.cpp
 	
 SRC = $(addprefix srcs/, $(SRCS))

@@ -101,7 +101,8 @@ int	getUsersInput(Server &server, std::vector<pollfd> &fds)
 			}
 			//	if (bytesRead > 0) //PROBLEME ICI
 			std::cout << "fdclient = "<< fds[i].fd << " said : " << clientInput << std::endl;
-			if (parseUsersInput(server, clientInput, fds[i].fd) == -1)
+			std::string input(clientInput);
+			if (parseUsersInput(server, input, fds[i].fd) == -1)
 				return (-1);
 		}
 	}

@@ -98,7 +98,7 @@ Client	*Server::createClientServer(struct sockaddr *client)
 		return (NULL);
 	}
 
-/*	if (checkPassword(fdClient) == -1)
+	if (checkPassword(fdClient) == -1)
 	{
 		std::cout << "Login failed." << std::endl;
 		return (-1);

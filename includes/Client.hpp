@@ -20,7 +20,7 @@ class	Client
 	
 	public :
 		Client();
-		Client(int fdClient, std::string nickname, std::string username);
+		Client(int fdClient);
 		~Client();
 		Client(const Client &other);
 		Client&	operator=(const Client &other);

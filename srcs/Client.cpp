@@ -6,7 +6,7 @@ Client::Client(int fdClient) : _fdClient(fdClient) {}
 
 Client::~Client() {}
 
-/*Client::Client(const Client &other)
+Client::Client(const Client &other)
 {
     *this = other;
 }
@@ -21,7 +21,7 @@ Client &Client::operator=(const Client &other) // a revoir
         this->_isOperator = other._isOperator;
     }
     return *this;
-}*/
+}
 
 int& Client::getFdClient()
 {
