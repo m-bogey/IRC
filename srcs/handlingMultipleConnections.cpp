@@ -112,15 +112,22 @@ void read_client(Server &server, char *clientInput, int clientSpeak)
 {
 	(void)clientInput;
 	//parser ici la ligne envoyer par le client ?
+	std::string commande = "JOIN";
+	std::string arg1 = "newchannel";
 
-	const char *commande = "JOIN";
-	const char *arg1 = "new channel";
-	if (strcmp(commande, "JOIN") == 0)
+	if (strcmp(commande.c_str(), "JOIN") == 0)
 		ft_join(server, arg1, clientSpeak);
+
+	commande = "PRIVMSG";
+	arg1 = "#newchannel: coucou les loulou !";
+
+	if (strcmp(commande.c_str(), "PRIVMSG") == 0)
+		ft_privmsg(server, arg1, clientSpeak);
+	
 	// Envoie le message à tous sauf celui qui a parlé
-	for (size_t j = 0; j < server.getVecClient().size(); j++)
-	{
-		if (server.getVecClient()[j].getFdClient() != clientSpeak)  
-			send(server.getVecClient()[j].getFdClient(), commande, sizeof(commande), 0); // On envoie que ce qui a été lu
-	}
+	// for (size_t j = 0; j < server.getVecClient().size(); j++)
+	// {
+	// 	if (server.getVecClient()[j].getFdClient() != clientSpeak)  
+	// 		send(server.getVecClient()[j].getFdClient(), commande.c_str(), sizeof(commande), 0); // On envoie que ce qui a été lu
+	// }
 }
