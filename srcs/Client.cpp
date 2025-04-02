@@ -40,11 +40,20 @@ bool	Client::getIsOperator()
 {
     return (_isOperator);
 }
-void Client::printInfoClient()
+void    Client::printInfoClient()
 {
     std::cout << "fd client = [" << getFdClient()
     << "] username = [" << getUsername()
     << "] nickname = [" << getNickname()
     << "] operator ? = [" << getIsOperator()
     << "]" << std::endl;
+}
+int&    Client::getNbChannel()
+{
+     return (_nbChannel);
+}
+
+void    Client::setNbChannel(int nb)
+{
+    _nbChannel = nb;
 }

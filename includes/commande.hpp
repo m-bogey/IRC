@@ -5,6 +5,7 @@
 
 class Server;
 
-void ft_join(Server &server, std::string channelName, int clientSpeak);
+void ft_join(Server &server, std::vector<std::string>& cmd, int clientSpeak);
+void ft_privmsg(Server &server, std::vector<std::string>& cmd, int clientSpeak);
 
 #endif

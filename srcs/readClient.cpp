@@ -18,13 +18,17 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 	}
 	if ((*cmd)[0] == "JOIN")
 	{
-		ft_join(server, (*cmd)[1], fdClient);
-	}
+		ft_join(server, *cmd, fdClient);
+	}	
 /*	for (size_t j = 0; j < server.getVecClient().size(); j++)
 	{
 		if (server.getVecClient()[j].getFdClient() != fdClient)  
 			send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
 	}*/
+	if ((*cmd)[0] == "PRIVMSG")
+	{
+		ft_privmsg(server, *cmd, fdClient);
+	}
 	return (0);
 }
 
