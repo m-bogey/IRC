@@ -12,6 +12,7 @@ SRCS = main.cpp \
 	   tousLesPrint.cpp \
 	   commande/ft_join.cpp \
 	   readClient.cpp \
+	   parseCommand.cpp \
 	   #readclient
 	
 SRC = $(addprefix srcs/, $(SRCS))
