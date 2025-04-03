@@ -18,9 +18,7 @@ std::vector<std::string>	*parseCommand(std::string &input)
 	
 	std::vector<std::string>	*cmd = new std::vector<std::string>(); //malloc avec taille ?
 	std::string					word;
-	size_t pos;
 
-	pos = 0;
 	for (size_t i = 0; i < input.size(); ++i)
 	{
 		if (input[i] != ' ' && input[i] != '\n' && isspace(input[i]) && word[0] != ':') //\n et word empty
@@ -39,6 +37,8 @@ std::vector<std::string>	*parseCommand(std::string &input)
 	}
 	if (word.empty() == false)
 	{
+		if (word[0] != ':')
+			word.resize(word.size() - 1); //enleve le /n si pas : dans le denier parametre
 		cmd->push_back(word);
 		word.clear();
 	}

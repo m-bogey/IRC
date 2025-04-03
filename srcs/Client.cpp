@@ -40,6 +40,17 @@ bool	Client::getIsOperator()
 {
     return (_isOperator);
 }
+
+bool Client::getPass()
+{
+    return (_isPass);
+}
+
+void Client::setPass()
+{
+	_isPass = true;
+}
+
 void Client::printInfoClient()
 {
     std::cout << "fd client = [" << getFdClient()

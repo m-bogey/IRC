@@ -35,6 +35,7 @@ typedef struct // inutile ?
 class	Server
 {
 	private : 
+		std::string				_name;
 		struct sockaddr_in		_addrServer;
 		int						_fdServer;
 		int						_port;
@@ -56,7 +57,10 @@ class	Server
 		std::string	getInfo(const std::string &message, const std::string &str, bool &status);
 		int			checkPassword(int socketClient);
 		void		addClient(Client &client);
+		Client		&getClient(int fdClient);
 		void		deleteClient(int fdclient);
+		int			sendClientError(Client &client, const std::string &error, const std::string &message);
+		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();

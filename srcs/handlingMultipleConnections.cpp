@@ -95,7 +95,7 @@ int	getUsersInput(Server &server, std::vector<pollfd> &fds)
 			if (bytesRead == 0)
 			{
 				std::cout << "Client disconnected" << std::endl;
-				close(fds[i].fd);
+				close(fds[i].fd); //--> A rajouter dans delete client
 				fds.erase(fds.begin() + i);
 				server.deleteClient(fds[i].fd);
 //				server.printVecClient();

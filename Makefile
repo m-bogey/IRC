@@ -6,14 +6,15 @@ CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98 -g3
 
 SRCS = main.cpp \
 	   Server.cpp \
-	   parsing.cpp \
+	   parsing/parsing.cpp \
 	   Client.cpp \
 	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
-	   commande/ft_join.cpp \
+	   commands/ft_join.cpp \
 	   readClient.cpp \
-	   parseCommand.cpp \
-	   #readclient
+	   parsing/parseCommand.cpp \
+	   commands/server.fillClientPass.cpp \
+	   commands/server.fillClientNick.cpp
 	
 SRC = $(addprefix srcs/, $(SRCS))
 
