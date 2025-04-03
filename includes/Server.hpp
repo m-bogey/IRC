@@ -61,6 +61,7 @@ class	Server
 		void		deleteClient(int fdclient);
 		int			sendClientError(Client &client, const std::string &error, const std::string &message);
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
+		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();

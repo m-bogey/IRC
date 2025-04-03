@@ -6,15 +6,16 @@ CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98 -g3
 
 SRCS = main.cpp \
 	   Server.cpp \
-	   parsing/parsing.cpp \
 	   Client.cpp \
 	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
 	   commands/ft_join.cpp \
 	   readClient.cpp \
+	   parsing/parsing.cpp \
 	   parsing/parseCommand.cpp \
-	   commands/server.fillClientPass.cpp \
-	   commands/server.fillClientNick.cpp
+	   commands/server_fillClientPass.cpp \
+	   commands/server_fillClientNick.cpp \
+	   replies/server_sendClientError.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 
@@ -27,7 +28,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) -o $(NAME) $(OBJS)
 
-.build/%.o: srcs/%.cpp | .build .build/commande
+.build/%.o: srcs/%.cpp | .build #.build/commande
+	mkdir -p $(dir $@) # Crée le répertoire cible
 	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 .build:
