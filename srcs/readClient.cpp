@@ -15,9 +15,13 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 	}
 	if ((*cmd)[0] == "PASS")
 	{
-		std::cout << "bonjoasdasd" << std::endl;
 		server.fillClientPass(*cmd, fdClient);
 	}
+	if ((*cmd)[0] == "NICK")
+	{
+		server.fillClientNick(*cmd, fdClient);
+	}
+
 	else if ((*cmd)[0] == "JOIN")
 	{
 		ft_join(server, (*cmd)[1], fdClient);

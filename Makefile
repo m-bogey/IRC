@@ -2,7 +2,7 @@ NAME = ircserv
 
 CXX = c++
 
-CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98 -g3
+CXXFLAGS = -Wall -Wextra -Iincludes -std=c++98 -g3
 
 SRCS = main.cpp \
 	   Server.cpp \

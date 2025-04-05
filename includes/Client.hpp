@@ -15,6 +15,7 @@ class	Client
 		std::string			_nickname;
 		bool				_isOperator;
 		bool				_isPass;
+		bool				_isNick;
 	
 	public :
 		Client();
@@ -26,6 +27,9 @@ class	Client
 		int				getFdClient();
 		std::string&	getUsername();
 		std::string&	getNickname();
+		void			setNickname(const std::string &nick);
+		void			nickisValid();
+		bool			isNickValid();
 		bool			getPass();
 		void			setPass();
 		bool			getIsOperator();

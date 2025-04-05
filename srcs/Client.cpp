@@ -2,7 +2,10 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient) : _fdClient(fdClient) {}
+Client::Client(int fdClient) : _fdClient(fdClient), _username ("") , _nickname(""),_isPass(false), _isNick(false) 
+{
+	_isNick = false;
+}
 
 Client::~Client() {}
 
@@ -49,6 +52,21 @@ bool Client::getPass()
 void Client::setPass()
 {
 	_isPass = true;
+}
+
+void	Client::setNickname(const std::string &nick)
+{
+	_nickname = nick;
+}
+
+void	Client::nickisValid()
+{
+	_isNick = true;
+}
+
+bool	Client::isNickValid()
+{
+	return (_isNick);
 }
 
 void Client::printInfoClient()
