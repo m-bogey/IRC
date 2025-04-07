@@ -1,6 +1,6 @@
 #include "Server.hpp"
 
-int	Server::sendClientError(Client &client, const std::string &error, const std::string &message)
+int	Server::sendClientError(Client &client, const std::string &error, const std::string &message, const std::string &command)
 {
  	std::string target;
 	std::string response;
@@ -10,7 +10,10 @@ int	Server::sendClientError(Client &client, const std::string &error, const std:
 	else
 		target = client.getNickname();
 
-	response = ":" + _name + " " + target + " " + error + message + "\n\r";
+	if (command == "")
+		response = ":" + _name + " " + error + " " + target + message + "\n\r";
+	else
+		response = ":" + _name + " " + error + " " + target + " " + command + message + "\n\r";
 	if (send(client.getFdClient(), response.c_str(), response.size(), 0) == -1)
 	{
 		std::cerr << "Error : send" <<std::endl;

@@ -3,28 +3,33 @@
 
 int read_client(Server &server, std::string input, int fdClient) //passer en void ?
 {
-	std::vector<std::string> *cmd;
+	std::vector<std::string> cmd;
 
 	if (input.empty() == true)
 		return (0);
-	cmd = parseCommand(input);
-	if (cmd == NULL)
+	if (parseCommand(input, cmd) == -1)
 	{
-		send(fdClient, "Error : command is not valid\n", 29, 0);
-		return (0); //fait quitter le serveur a changer
+		server.sendClientError(server.getClient(fdClient), "421", " :Unknown command", cmd[0]);
+		return (0);
 	}
-	if ((*cmd)[0] == "PASS")
+	if (cmd[0] == "PASS")
 	{
-		server.fillClientPass(*cmd, fdClient);
+		server.fillClientPass(cmd, fdClient);
 	}
-	if ((*cmd)[0] == "NICK")
+	else if (cmd[0] == "NICK" && server.getClient(fdClient).getPass() == true)
 	{
-		server.fillClientNick(*cmd, fdClient);
+		server.fillClientNick(cmd, fdClient);
+		//envoyer aux autre clients l'info ?
+	}
+	else if (cmd[0] == "USER") //&& server.getClient(fdClient).isNickValid() == true)
+	{
+		std::cout << "COMMANDE USER EN EXECUTION" << std::endl;
+		server.fillClientUser(cmd, fdClient);
 	}
 
-	else if ((*cmd)[0] == "JOIN")
+	else if (cmd[0] == "JOIN")
 	{
-		ft_join(server, (*cmd)[1], fdClient);
+		ft_join(server, cmd[1], fdClient);
 	}
 /*	for (size_t j = 0; j < server.getVecClient().size(); j++)
 	{

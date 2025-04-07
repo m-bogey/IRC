@@ -11,7 +11,12 @@ int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 
 	if (cmd.size() < 2)
 	{
-		sendClientError(client, "431", " :No nickname given");
+		sendClientError(client, "431", " :No nickname given", "");
+		return (-1);
+	}
+	if (cmd.size() > 2)
+	{
+		sendClientError(client, "ERROR", " :Too much parameters", "NICK"); //error perso
 		return (-1);
 	}
 	if (client.isNickValid() == true) //conditionnal jump
@@ -21,7 +26,7 @@ int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 	client.setNickname(cmd[1]);
 	if (parseNick(cmd[1]) == -1)
 	{
-		sendClientError(client, "432", " :Erroneous nickname");
+		sendClientError(client, "432", " :Erroneous nickname", "");
 		if (oldNickname.empty() == false)
 			client.setNickname(oldNickname);
 		return (-1);
@@ -30,9 +35,12 @@ int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 	std::cout << client.getNickname() << std::endl;
 	if (checkNickAlreadyExist(*this, cmd[1]) == -1)
 	{
-		sendClientError(client, "433", " :Nickname is already in use");
+		client.setNickname(cmd[1]);
+		sendClientError(client, "433", " :Nickname is already in use", "");
+		client.getNickname().clear();
 		if (oldNickname.empty() == false)
 			client.setNickname(oldNickname);
+		return (-1);
 	}
 	else
 	{

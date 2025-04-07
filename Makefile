@@ -15,6 +15,7 @@ SRCS = main.cpp \
 	   parsing/parseCommand.cpp \
 	   commands/server_fillClientPass.cpp \
 	   commands/server_fillClientNick.cpp \
+	   commands/server_fillClientUser.cpp \
 	   replies/server_sendClientError.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))

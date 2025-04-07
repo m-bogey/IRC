@@ -14,7 +14,8 @@ std::string trimEnd(std::string &str)
   
 	while (std::isspace(str[i]))
 	{
-      str.erase(i, 1);
+		if (str[i] != '\n')
+			str.erase(i, 1);
       i--;
     }
   return (str);
@@ -22,15 +23,16 @@ std::string trimEnd(std::string &str)
 
 bool checkCmdValid(std::string &command);
 
-std::vector<std::string>	*parseCommand(std::string &input)
+int parseCommand(std::string &input, std::vector<std::string> &cmd)
 {
 	if (input[0] == ' ')
-		return (NULL);
+		return (-1);
 	//effacer les white spaces a la fin ?
 	
-	std::vector<std::string>	*cmd = new std::vector<std::string>(); //malloc avec taille ?
+	//cmd = new std::vector<std::string>(); //malloc avec taille ?
 	std::string					word;
 
+		std::cout << "PAR ICIIIII" << std::endl;
 	std::cout << "_" << input << "_" <<std::endl;
 	input = trimEnd(input);
 	std::cout << "_" << input << "_" <<std::endl;
@@ -39,17 +41,17 @@ std::vector<std::string>	*parseCommand(std::string &input)
 		if (input[i] != ' ' && input[i] != '\n' && isspace(input[i]) && word[0] != ':') //\n et word empty
 		{
 			std::cout << "NIAUE" <<std::endl;
-			return (NULL);
+			return (-1);
 		}
 		if (input[i] == ' ' && input[i + 1] == ' ' && word[0] != ':') // sort de la memoire avec i + 1 ?
 		{
 
 			std::cout << "CONNARD" <<std::endl;
-			return (NULL);
+			return (-1);
 		}
 		if (input[i] == ' ' && word.empty() == false && word[0] != ':')
 		{
-			cmd->push_back(word);
+			cmd.push_back(word);
 			word.clear();
 		}
 		if (input[i] != ' ' || word[0] == ':')
@@ -59,16 +61,16 @@ std::vector<std::string>	*parseCommand(std::string &input)
 	{
 		if (word[0] != ':')
 			word.resize(word.size() - 1); //enleve le /n si pas : dans le denier parametre
-		cmd->push_back(word);
+		cmd.push_back(word);
 		word.clear();
 	}
-	if (checkCmdValid((*cmd)[0]) == false)
+	if (checkCmdValid(cmd[0]) == false)
 	{
 		std::cout << "PD" << std::endl;
-		return (NULL);
+		return (-1);
 	}
-	printVector(*cmd);
-	return (cmd);
+	printVector(cmd);
+	return (0);
 }
 
 bool checkCmdValid(std::string &command)

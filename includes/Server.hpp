@@ -59,9 +59,11 @@ class	Server
 		void		addClient(Client &client);
 		Client		&getClient(int fdClient);
 		void		deleteClient(int fdclient);
-		int			sendClientError(Client &client, const std::string &error, const std::string &message);
+		int			sendClientError(Client &client, const std::string &error, const std::string &message, 
+				const std::string &command);
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
+		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();
@@ -70,7 +72,7 @@ class	Server
 
 int	handlingMultipleConnections(Server &server);
 int read_client(Server &server, std::string input, int fdClient);
-std::vector<std::string>	*parseCommand(std::string &input);
+int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------
 void printChannels(Server& server);
 
