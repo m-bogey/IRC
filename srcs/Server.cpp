@@ -140,6 +140,8 @@ Client &Server::getClient(int fdClient)
 }
 
 
+
+
 void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA DECONNEXIOON
 {
 	for(size_t i = 0; i < _vecClient.size(); i++)

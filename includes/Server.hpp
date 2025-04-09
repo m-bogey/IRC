@@ -61,9 +61,13 @@ class	Server
 		void		deleteClient(int fdclient);
 		int			sendClientError(Client &client, const std::string &error, const std::string &message, 
 				const std::string &command);
+		int			sendClientMessage(Client &client, const std::string &code, const std::string &message, 
+				const std::string &command);
+		int			sendClientMessage(int fdClient, const std::string &message);
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
+		void		joinChannel(std::string channelName, int clientSpeak);
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();
@@ -75,5 +79,6 @@ int read_client(Server &server, std::string input, int fdClient);
 int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------
 void printChannels(Server& server);
+void	printVector(std::vector<std::string> cmd); // A ENLEVERRR
 
 #endif

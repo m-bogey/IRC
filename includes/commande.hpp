@@ -5,6 +5,6 @@
 
 class Server;
 
-void ft_join(Server &server, std::string channelName, int clientSpeak);
+//void ft_join(Server &server, std::string channelName, int clientSpeak);
 
 #endif

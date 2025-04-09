@@ -9,14 +9,15 @@ SRCS = main.cpp \
 	   Client.cpp \
 	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
-	   commands/ft_join.cpp \
 	   readClient.cpp \
 	   parsing/parsing.cpp \
 	   parsing/parseCommand.cpp \
 	   commands/server_fillClientPass.cpp \
 	   commands/server_fillClientNick.cpp \
 	   commands/server_fillClientUser.cpp \
+	   commands/server_joinChannel.cpp \
 	   replies/server_sendClientError.cpp \
+	   replies/server_sendClientMessage.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 

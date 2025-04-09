@@ -1,11 +1,11 @@
 #include "Server.hpp"
 
-static bool	isUserValid(const std::string &username);
-static bool	isCharValid(char c); //a changer
+//static bool	isUserValid(const std::string &username);
+//static bool	isCharValid(char c); //a changer
 
 int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 {
-	Client client = this->getClient(fdClient);
+	Client &client = this->getClient(fdClient);
 
 	if (client.getUsername().empty() == false)
 	{
@@ -18,10 +18,11 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	client.getUsername() = cmd[1];
+	client.validRegistration();
 	return (0);
 }
 
-static bool	isUserValid(const std::string &username)
+/*static bool	isUserValid(const std::string &username)
 {
 	for (size_t i = 0; i < username.size(); ++i)
 	{
@@ -29,10 +30,10 @@ static bool	isUserValid(const std::string &username)
 			return (false);
 	}
 	return (true);
-}
+}*/
 
 
-static bool		isCharValid(char c) //a changer
+/*static bool		isCharValid(char c) //a changer
 {
     // Vérifier si le caractère appartient à l'une des plages autorisées
     if ((c >= 0x01 && c <= 0x09) ||   // Plage %x01-09
@@ -43,7 +44,7 @@ static bool		isCharValid(char c) //a changer
         return (true); // Le caractère est valide
     }
     return (false); // Le caractère est invalide
-}
+}*/
 
 
 

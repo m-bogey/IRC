@@ -16,7 +16,8 @@ class	Client
 		bool				_isOperator;
 		bool				_isPass;
 		bool				_isNick;
-	
+		bool				_registered;
+
 	public :
 		Client();
 		Client(int fdClient);
@@ -33,6 +34,8 @@ class	Client
 		bool			getPass();
 		void			setPass();
 		bool			getIsOperator();
+		void			validRegistration();
+		bool			isRegistered();
 		void			printInfoClient();
 
 };

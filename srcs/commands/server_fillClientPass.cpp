@@ -14,7 +14,6 @@ int	Server::fillClientPass(const std::vector<std::string> &cmd, int fdClient)
 		sendClientError(client, "ERROR", " :Too much parameters", "PASS");
 		return (-1);
 	}
-	std::cout << "PAR LA " <<std::endl;
 	if (client.getPass() == true)
 	{
 		sendClientError(client, "462", " :Unauthorized command (already registered)", "");
@@ -23,7 +22,10 @@ int	Server::fillClientPass(const std::vector<std::string> &cmd, int fdClient)
 	if (cmd[1] == _password)
 		client.setPass();
 	else
+	{
+		std::cout << "cmd[1] = " << cmd[1] << std::endl;
 		sendClientError(client, "ERROR", " :Bad password", "");
+	}
 	return (0);
 }
 

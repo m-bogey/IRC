@@ -2,9 +2,11 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient) : _fdClient(fdClient), _username ("") , _nickname(""),_isPass(false), _isNick(false) 
+Client::Client(int fdClient) : _fdClient(fdClient), _username ("") , _nickname("")
 {
+	_isPass = false;
 	_isNick = false;
+	_registered = false;
 }
 
 Client::~Client() {}
@@ -67,6 +69,16 @@ void	Client::nickisValid()
 bool	Client::isNickValid()
 {
 	return (_isNick);
+}
+
+void	Client::validRegistration()
+{
+	_registered = true;
+}
+
+bool	Client::isRegistered()
+{
+	return (_registered);
 }
 
 void Client::printInfoClient()
