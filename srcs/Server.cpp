@@ -1,6 +1,6 @@
 #include "Server.hpp"
 
-Server::Server() : _password("default")
+Server::Server() : _name("IRC_serv"), _password("default")
 {
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
@@ -24,7 +24,7 @@ Server::Server() : _password("default")
 	std::cout << "Listening on port : " << 8080 << std::endl;
 }
 
-Server::Server(int port, const std::string &password): _port(port) , _password(password)
+Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(port) , _password(password)
 {
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
@@ -119,9 +119,28 @@ void Server::deleteClient(int fdClient)
 	for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
 		if (_vecClient[i].getFdClient() == fdClient)
+		{
+			//close(_vecClient[i].getFdClient()); -->mettre la plus tard ?
 			_vecClient.erase(_vecClient.begin() + i); //efface le client du fd passer en parametre
+		}
 	}
 }
+
+Client &Server::getClient(int fdClient)
+{
+	size_t i = 0;
+
+	while (i < _vecClient.size())
+	{
+		if (_vecClient[i].getFdClient() == fdClient)
+			break ;
+		++i;
+	}
+	return (_vecClient[i]);
+}
+
+
+
 
 void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA DECONNEXIOON
 {

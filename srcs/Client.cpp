@@ -2,7 +2,12 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient) : _fdClient(fdClient) {}
+Client::Client(int fdClient) : _fdClient(fdClient), _username ("") , _nickname("")
+{
+	_isPass = false;
+	_isNick = false;
+	_registered = false;
+}
 
 Client::~Client() {}
 
@@ -40,6 +45,42 @@ bool	Client::getIsOperator()
 {
     return (_isOperator);
 }
+
+bool Client::getPass()
+{
+    return (_isPass);
+}
+
+void Client::setPass()
+{
+	_isPass = true;
+}
+
+void	Client::setNickname(const std::string &nick)
+{
+	_nickname = nick;
+}
+
+void	Client::nickisValid()
+{
+	_isNick = true;
+}
+
+bool	Client::isNickValid()
+{
+	return (_isNick);
+}
+
+void	Client::validRegistration()
+{
+	_registered = true;
+}
+
+bool	Client::isRegistered()
+{
+	return (_registered);
+}
+
 void Client::printInfoClient()
 {
     std::cout << "fd client = [" << getFdClient()

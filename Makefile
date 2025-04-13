@@ -2,17 +2,22 @@ NAME = ircserv
 
 CXX = c++
 
-CXXFLAGS = -Wall -Wextra -Werror -Iincludes -std=c++98 -g3
+CXXFLAGS = -Wall -Wextra -Iincludes -std=c++98 -g3
 
 SRCS = main.cpp \
 	   Server.cpp \
-	   parsing.cpp \
 	   Client.cpp \
 	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
-	   commande/ft_join.cpp \
 	   readClient.cpp \
-	   #readclient
+	   parsing/parsing.cpp \
+	   parsing/parseCommand.cpp \
+	   commands/server_fillClientPass.cpp \
+	   commands/server_fillClientNick.cpp \
+	   commands/server_fillClientUser.cpp \
+	   commands/server_joinChannel.cpp \
+	   replies/server_sendClientError.cpp \
+	   replies/server_sendClientMessage.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 
@@ -25,7 +30,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) -o $(NAME) $(OBJS)
 
-.build/%.o: srcs/%.cpp | .build .build/commande
+.build/%.o: srcs/%.cpp | .build #.build/commande
+	mkdir -p $(dir $@) # Crée le répertoire cible
 	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 .build:

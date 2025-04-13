@@ -1,63 +1,64 @@
 #include "Server.hpp"
 #include "Client.hpp"
 
-std::vector<std::string>	*parseCommand(std::string &input);
-bool						checkCmdValid(std::string &word);
+int	onlySpaces(std::string &input)
+{
+	for (size_t i = 0; i < input.size(); ++i)
+	{
+		if (isspace(input[i]) == false)
+			return (false);
+	}
+	return (true);
+}
 
 int read_client(Server &server, std::string input, int fdClient) //passer en void ?
 {
-	std::vector<std::string> *cmd;
+	std::vector<std::string>	cmd;
+	int							value;
 
-	if (input.empty() == true)
+	std::cout << "INPUT = " << input << std::endl;
+	if (input.empty() == true || onlySpaces(input) == true) // erreur si que espace ?
 		return (0);
-	cmd = parseCommand(input);
-	if (cmd == NULL)
+	value = parseCommand(input, cmd);
+	if (value == -1)
 	{
-		send(fdClient, "Error : command is not valid\n", 29, 0);
-		return (0); //fait quitter le serveur a changer
+		server.sendClientError(server.getClient(fdClient), "Error", " :Invalid syntax", "");
+		return (0);
 	}
-	if ((*cmd)[0] == "JOIN")
+	if (value == -2)
 	{
-		ft_join(server, (*cmd)[1], fdClient);
+		server.sendClientError(server.getClient(fdClient), "421", " :Unknown command", cmd[0]);
+		return (0);
 	}
-/*	for (size_t j = 0; j < server.getVecClient().size(); j++)
+	std::cout << "is registered = " << server.getClient(fdClient).isRegistered() << std::endl;
+	std::cout << "fdClient = " << fdClient << std::endl;
+	if (cmd[0] == "PASS")
 	{
-		if (server.getVecClient()[j].getFdClient() != fdClient)  
+		server.fillClientPass(cmd, fdClient);
+	}
+	else if (cmd[0] == "NICK" && server.getClient(fdClient).getPass() == true)
+	{
+		server.fillClientNick(cmd, fdClient);
+		//envoyer aux autre clients l'info ?
+	}
+	else if (cmd[0] == "USER")// && server.getClient(fdClient).isNickValid() == true)
+	{
+		server.fillClientUser(cmd, fdClient);
+	}
+	else if (server.getClient(fdClient).isRegistered() == true)
+	{
+		if (cmd[0] == "JOIN")
+		{
+			server.joinChannel(cmd[1], fdClient);
+		}
+		/*	for (size_t j = 0; j < server.getVecClient().size(); j++)
+			{
+			if (server.getVecClient()[j].getFdClient() != fdClient)  
 			send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
-	}*/
+			}*/
+	}
+	//else
+	//	server.sendClientMessage(fdClient, "ERROR", "You must be registered to enter basic command", "");
 	return (0);
 }
 
-std::vector<std::string>	*parseCommand(std::string &input)
-{
-	if (isspace(input[0]))
-		return (NULL);
-	//effacer les white spaces a la fin ?
-	
-	std::vector<std::string> *cmd = new std::vector<std::string>(); //pas besoin de malloc avec une taille ?
-	std::istringstream	words(input);
-	std::string			word;
-
-	while (words >> word)
-	{
-		std::cout << "word : " << word << std::endl;
-		cmd->push_back(word);
-	}
-	if (checkCmdValid((*cmd)[0]) == false)
-		return (NULL);
-	return (cmd);
-}
-
-bool checkCmdValid(std::string &command)
-{
-	bool		isValid = false;
-	std::string usableCmd[] = {"PASS", "NICK", "USER", "JOIN", "KICK", "INVITE", "TOPIC", "MODE", "PRIVMSG"}; // d'autres ?
-	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
-
-	for (int i = 0; i < size; ++i)
-	{
-		if (command == usableCmd[i])
-			isValid = true;
-	}
-	return (isValid);
-}
