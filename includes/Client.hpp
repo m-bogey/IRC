@@ -6,6 +6,8 @@
 #include <iostream>
 #include <cstring>
 
+#define NBCHANNELMAX 10
+
 class	Client
 {
 	private :
@@ -17,6 +19,7 @@ class	Client
 		bool				_isPass;
 		bool				_isNick;
 		bool				_registered;
+		int					_nbChannels;
 
 	public :
 		Client();
@@ -37,6 +40,8 @@ class	Client
 		void			validRegistration();
 		bool			isRegistered();
 		void			printInfoClient();
+		int				getNbChannel();
+		void			setNbChannel(int n);
 
 };
 //Client createNewClient(int socketClient);

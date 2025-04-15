@@ -67,7 +67,7 @@ class	Server
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
-		void		joinChannel(std::string channelName, int clientSpeak);
+		int			joinChannel(std::vector<std::string> cmd, int clientSpeak);
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();

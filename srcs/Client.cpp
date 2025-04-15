@@ -89,3 +89,13 @@ void Client::printInfoClient()
     << "] operator ? = [" << getIsOperator()
     << "]" << std::endl;
 }
+
+int		Client::getNbChannel()
+{
+    return (_nbChannels);
+}
+
+void    Client::setNbChannel(int n)
+{
+    this->_nbChannels = n;
+}

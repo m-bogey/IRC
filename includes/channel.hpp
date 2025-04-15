@@ -11,6 +11,9 @@ struct channel
 	std::set<int>	listClient; //voir si mettre client
 	std::set<int>	listAdmin;  //voir si mettre client
 	int				creator;
+	bool			inviteOnly;
+	int				limitNbClients;
+	std::string		password;
 };
 
 #endif

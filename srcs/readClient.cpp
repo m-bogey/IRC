@@ -41,7 +41,7 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 		server.fillClientNick(cmd, fdClient);
 		//envoyer aux autre clients l'info ?
 	}
-	else if (cmd[0] == "USER")// && server.getClient(fdClient).isNickValid() == true)
+	else if (cmd[0] == "USER" && server.getClient(fdClient).isNickValid() == true)
 	{
 		server.fillClientUser(cmd, fdClient);
 	}
@@ -49,7 +49,7 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 	{
 		if (cmd[0] == "JOIN")
 		{
-			server.joinChannel(cmd[1], fdClient);
+			server.joinChannel(cmd, fdClient);
 		}
 		/*	for (size_t j = 0; j < server.getVecClient().size(); j++)
 			{
