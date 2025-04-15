@@ -41,7 +41,7 @@ std::string&	Client::getNickname()
 {
     return (_nickname);
 }
-bool	Client::getIsOperator()
+bool	&Client::getIsOperator()
 {
     return (_isOperator);
 }

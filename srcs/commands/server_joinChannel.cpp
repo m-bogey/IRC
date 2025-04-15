@@ -16,7 +16,8 @@ void Server::joinChannel(std::string channelName, int clientSpeak)
 		this->getMapChannel().find(channelName)->second.listClient.insert(clientSpeak);
 		this->getMapChannel().find(channelName)->second.listAdmin.insert(clientSpeak);
 		this->getMapChannel().find(channelName)->second.creator = clientSpeak;
+		this->getClient(clientSpeak).getIsOperator() = true;
 	}
-	sendClientMessage(this->getClient(clientSpeak), "333", " :Not enough parameters", channelName);
+//	sendClientMessage(this->getClient(clientSpeak), "333", " :Not enough parameters", channelName);
 	printChannels(*this);
 }

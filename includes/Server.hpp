@@ -59,14 +59,15 @@ class	Server
 		void		addClient(Client &client);
 		Client		&getClient(int fdClient);
 		void		deleteClient(int fdclient);
-		int			sendClientError(Client &client, const std::string &error, const std::string &message, 
-				const std::string &command);
+		int			sendToClient(int fdClient, const std::string &error, const std::string &message, 
+				const std::string &content);
 		int			sendClientMessage(Client &client, const std::string &code, const std::string &message, 
 				const std::string &command);
 		int			sendClientMessage(int fdClient, const std::string &message);
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
+		int			setChannelTopic(const std::vector<std::string> &cmd, int fdClient);
 		void		joinChannel(std::string channelName, int clientSpeak);
 		void		printVecClient();
 
