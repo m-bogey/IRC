@@ -2,7 +2,7 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient) : _fdClient(fdClient), _username ("") , _nickname("")
+Client::Client(int fdClient) : _fdClient(fdClient)
 {
 	_isPass = false;
 	_isNick = false;
@@ -37,10 +37,17 @@ std::string&	Client::getUsername()
 {
     return (_username);
 }
+
 std::string&	Client::getNickname()
 {
     return (_nickname);
 }
+
+std::string&	Client::getBuffer()
+{
+    return (_buffer);
+}
+
 bool	&Client::getIsOperator()
 {
     return (_isOperator);

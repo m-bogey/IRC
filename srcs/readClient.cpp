@@ -41,8 +41,8 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 			send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
 			}*/
 	}
-	else
-		server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
+	//else
+	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
 }
 
 int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string input, int fdClient)

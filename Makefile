@@ -10,6 +10,8 @@ SRCS = main.cpp \
 	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
 	   readClient.cpp \
+	   server_addNewClient.cpp \
+	   server_getDataFromClient.cpp \
 	   parsing/parsing.cpp \
 	   parsing/parseCommand.cpp \
 	   commands/server_fillClientPass.cpp \

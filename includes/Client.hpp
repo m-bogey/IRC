@@ -17,17 +17,19 @@ class	Client
 		bool				_isPass;
 		bool				_isNick;
 		bool				_registered;
+		std::string			_buffer;
+		Client();
 
 	public :
-		Client();
 		Client(int fdClient);
 		~Client();
 		Client(const Client &other);
 		Client&	operator=(const Client &other);
 
 		int				getFdClient();
-		std::string&	getUsername();
-		std::string&	getNickname();
+		std::string		&getUsername();
+		std::string		&getNickname();
+		std::string		&getBuffer();
 		void			setNickname(const std::string &nick);
 		void			nickisValid();
 		bool			isNickValid();
@@ -39,6 +41,5 @@ class	Client
 		void			printInfoClient();
 
 };
-//Client createNewClient(int socketClient);
 
 #endif

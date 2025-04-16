@@ -90,30 +90,6 @@ Server	&Server::operator=(const Server &other)
 	//lancer le serveur aussi ??
 }
 
-Client	*Server::createClientServer(struct sockaddr *client)
-{
-	Client	*newClient;
-	Info	clientInfo;	
-	
-	socklen_t client_len = sizeof(client);
-	int	fdClient = accept(_fdServer, client, &client_len); // A Proteger ?
-	std::cout << "New user connected" << std::endl;
-
-	newClient = new Client(fdClient);
-	char message[20] = "Hello new friend !\n"; // a enlever
-	if (send(fdClient, message, strlen(message), 0) == -1)
-	{
-		std::cerr << "Message can't be send" << std::endl;
-		return (NULL);
-	}
-	return (newClient);
-}
-
-void Server::addClient(Client &client)
-{
-	_vecClient.push_back(client);
-}
-
 void Server::deleteClient(int fdClient)
 {
 	for (size_t i = 0; i < _vecClient.size(); ++i)
@@ -138,9 +114,6 @@ Client &Server::getClient(int fdClient)
 	}
 	return (_vecClient[i]);
 }
-
-
-
 
 void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA DECONNEXIOON
 {
