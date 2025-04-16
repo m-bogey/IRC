@@ -76,7 +76,7 @@ class	Server
 };
 
 int	handlingMultipleConnections(Server &server);
-int read_client(Server &server, std::string input, int fdClient);
+void read_client(Server &server, std::string input, int fdClient);
 int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------
 void printChannels(Server& server);

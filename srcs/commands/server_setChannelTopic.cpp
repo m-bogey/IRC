@@ -22,7 +22,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 	std::cout << "is operator : " <<  this->getClient(fdClient).getIsOperator() << std::endl;
 	if (cmd.size() == 3 && this->getClient(fdClient).getIsOperator() == true)
 	{
-		if (cmd[2] == ":")
+		if (cmd[2] == ":\r\n" || cmd[2] == ":\n")
 		{
 			chan.topic.clear();
 		}

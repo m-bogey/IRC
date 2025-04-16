@@ -33,15 +33,8 @@ int	handlingMultipleConnections(Server &server)
 		if (fds[0].revents & POLLIN) 
 		{
 			std::getline(std::cin, input);
-			if (input == "EXIT")
+			if (input == "EXIT") //a enlever ?
 				break;
-			else
-			{
-				for (size_t i = 2; i < fds.size(); ++i)
-				{
-					send(fds[i].fd, input.c_str(), input.length(), 0);
-				}
-			}	
 		}
 		if (fds[1].revents & POLLIN)
 		{
@@ -54,7 +47,7 @@ int	handlingMultipleConnections(Server &server)
 			clientPoll.events = POLLIN;
 			clientPoll.revents = 0;
 			fds.push_back(clientPoll); //ajout du fd client a poll
-			std::cout << "New client connected" << std::endl;
+			std::cout << "New client connected" << std::endl; // a enlever 
 		}
 		if (getUsersInput(server, fds) == -1)
 			return (-1);
@@ -91,8 +84,6 @@ int	getUsersInput(Server &server, std::vector<pollfd> &fds)
 			char	clientInput[1024];
 			memset(clientInput, 0, sizeof(clientInput));
 			bytesRead = recv(fds[i].fd, clientInput, sizeof(clientInput), 0);
-
-			//		std::cout << "bytesRead = " << bytesRead << std::endl;
 			if (bytesRead == -1)
 			{
 				std::cerr << "Error : recv" << std::endl;
@@ -118,16 +109,9 @@ int	getUsersInput(Server &server, std::vector<pollfd> &fds)
 				printVector(cmds);
 				for (size_t y  = 0; y < cmds.size(); ++y)
 				{
-					if (read_client(server, cmds[y], fds[i].fd) == -1)
-						return (-1);
+					read_client(server, cmds[y], fds[i].fd);
 				}
 			}
-			//if (bytesreads > 512)// --> message trop long)
-			// nc -C --> rajoute le \r
-			//	if (bytesRead > 0) //PROBLEME ICI
-			//	std::cout << "fdclient = " << fds[i].fd << " said : " << clientInput << std::endl;
-			//			std::string input(clientInput);
-			//faire un vector de chaque commande
 		}
 	}
 	return (0);
@@ -152,7 +136,7 @@ std::vector<std::string> splitCommandIfNecessary(std::string clientInput)
 	return (cmds);
 }
 
-void	printStr(std::string str)
+void	printStr(std::string str) //a enlever
 {
 	for (size_t i = 0; i < str.size(); ++i)
 	{
@@ -170,7 +154,6 @@ void	printVector(std::vector<std::string> cmd) // A ENLEVERRR
 {
 	for (size_t i = 0; i < cmd.size(); ++i)
 	{
-		//std::cout << "VECTOR :_" << cmd[i] << "_" << std::endl;
 		std::cout << "_Vector = ";
 		printStr(cmd[i]);
 	}
