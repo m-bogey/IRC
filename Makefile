@@ -10,12 +10,15 @@ SRCS = main.cpp \
 	   handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
 	   readClient.cpp \
+	   server_addNewClient.cpp \
+	   server_getDataFromClient.cpp \
 	   parsing/parsing.cpp \
 	   parsing/parseCommand.cpp \
 	   commands/server_fillClientPass.cpp \
 	   commands/server_fillClientNick.cpp \
 	   commands/server_fillClientUser.cpp \
 	   commands/server_joinChannel.cpp \
+	   commands/server_setChannelTopic.cpp \
 	   replies/server_sendClientError.cpp \
 	   replies/server_sendClientMessage.cpp \
 	
