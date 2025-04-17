@@ -68,6 +68,7 @@ class	Server
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
 		int			joinChannel(std::vector<std::string> &cmd, int clientSpeak);
+		int			mode(std::vector<std::string> &cmd, int clientSpeak);
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
 		void		printVecClient();
 
