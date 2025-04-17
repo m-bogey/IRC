@@ -1,6 +1,6 @@
 #include "commande.hpp"
 
-int Server::joinChannel(std::vector<std::string> cmd, int clientSpeak)
+int Server::joinChannel(std::vector<std::string> &cmd, int clientSpeak)
 {
 	Client &client = this->getClient(clientSpeak);
 

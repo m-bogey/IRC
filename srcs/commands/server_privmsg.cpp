@@ -1,6 +1,72 @@
-#include "commande.hpp"
-
-int	Server::privmsg(std::vector<std::string> cmd, int fd)
+#include "Server.hpp"
+// voir :
+// ERR_WILDTOPLEVEL
+// RPL_AWAY
+// ERR_NOTOPLEVEL
+int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 {
-	
+	Client &client = this->getClient(fdClient);
+	//ERR_TOOMANYTARGETS
+	if (cmd.size() > 3)
+	{
+		sendClientError(client, "407", " :407 recipients", cmd[1]);
+		return (-1);
+	}
+	//ERR_NOTEXTTOSEND
+	//ERR_NORECIPIENT
+	if (cmd.size() < 3)
+	{
+		if (cmd[1][0] == ':')
+			sendClientError(client, "412", " :No text to send", " ");
+		else
+			sendClientError(client, "411", " :Not recipient given", "PRIVMSG");
+		return (-1);
+	}
+	if (cmd[1][0] == '#')
+	{
+		std::string channelName = cmd[1];
+		std::map<std::string, channel>& chanMap = getMapChannel();
+		std::set<int>::iterator it;
+		
+		if (chanMap.find(channelName) == chanMap.end())
+		{
+			// ERR_CANNOTSENDTOCHAN
+			sendClientError(client, "404", " :Cannot send to channel", channelName);
+			return (-1);
+		}
+		for (it = chanMap[channelName].listClient.begin(); it != chanMap[channelName].listClient.end(); ++it)
+		{
+			if (*it != fdClient)
+			{
+				send(*it, cmd[2].c_str(), cmd[2].length(), 0);
+				return (0);
+			}
+		}		
+	}
+	else
+	{
+		std::string	userName = cmd[1];
+		std::vector<Client>& clientVec = getVecClient();
+		for (size_t i = 0; i < clientVec.size(); i++)
+		{
+			if (clientVec[i].getUsername() == userName)
+			{
+				send(clientVec[i].getFdClient(), cmd[2].c_str(), cmd[2].length(), 0);
+				return (0);
+			}
+		}
+	}
+	//ERR_NOSUCHNICK
+	sendClientError(client, "401", " :No such nick/channel", cmd[1]);
+	return (-1);
 }
+
+
+
+/*
+	for (size_t j = 0; j < server.getVecClient().size(); j++)
+		{
+			if (server.getVecClient()[j].getFdClient() != fdClient)  
+				send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
+		}
+*/

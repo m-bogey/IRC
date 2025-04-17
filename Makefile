@@ -16,6 +16,7 @@ SRCS = main.cpp \
 	   commands/server_fillClientNick.cpp \
 	   commands/server_fillClientUser.cpp \
 	   commands/server_joinChannel.cpp \
+	   commands/server_privmsg.cpp \
 	   replies/server_sendClientError.cpp \
 	   replies/server_sendClientMessage.cpp \
 	

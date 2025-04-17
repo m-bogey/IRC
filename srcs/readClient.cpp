@@ -51,6 +51,10 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 		{
 			server.joinChannel(cmd, fdClient);
 		}
+		if (cmd[0] == "PRIVMSG")
+		{
+			server.privmsg(cmd, fdClient);
+		}
 		/*	for (size_t j = 0; j < server.getVecClient().size(); j++)
 			{
 			if (server.getVecClient()[j].getFdClient() != fdClient)  
