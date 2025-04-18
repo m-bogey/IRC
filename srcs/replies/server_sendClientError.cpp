@@ -5,11 +5,6 @@ int	Server::sendToClient(int fdClient, const std::string &error, const std::stri
  	std::string target;
 	std::string response;
 
-/*	if (client.getNickname().empty() == true)
-		target = "*";
-	else
-		target = client.getNickname();
-*/
 	if (content == "")
 		response = ":" + _name + " " + error + " " + message + "\n\r";
 	else

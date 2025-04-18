@@ -2,8 +2,9 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient) : _fdClient(fdClient)
+Client::Client(int fdClient, char *ip) : _fdClient(fdClient), _ipAddress(ip)
 {
+	std::cout << "BAHHHH = " << _ipAddress << std::endl;
 	_isPass = false;
 	_isNick = false;
 	_registered = false;
@@ -16,16 +17,21 @@ Client::Client(const Client &other)
     *this = other;
 }
 
-Client &Client::operator=(const Client &other) // a revoir
+Client& Client::operator=(const Client &other)
 {
-    if (this != &other) {
-        //this->_addrClient = other._addrClient;
-        this->_fdClient = other._fdClient;
-        this->_username = other._username;
-        this->_nickname = other._nickname;
-        this->_isOperator = other._isOperator;
-    }
-    return *this;
+	if (this != &other)
+	{
+		_fdClient = other._fdClient;
+		_username = other._username;
+		_nickname = other._nickname;
+		_isOperator = other._isOperator;
+		_isPass = other._isPass;
+		_isNick = other._isNick;
+		_registered = other._registered;
+		_buffer = other._buffer;
+		_ipAddress = other._ipAddress;
+	}
+	return *this;
 }
 
 int Client::getFdClient()
@@ -41,6 +47,11 @@ std::string&	Client::getUsername()
 std::string&	Client::getNickname()
 {
     return (_nickname);
+}
+
+std::string		Client::getIp()
+{
+	return (_ipAddress);
 }
 
 std::string&	Client::getBuffer()

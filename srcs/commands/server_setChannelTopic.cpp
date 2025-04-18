@@ -33,6 +33,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 				tmp.erase(0, 1);
 			chan.topic = tmp;
 		}
+		this->relayClientMessage(fdClient, cmd[0], cmd[1] + " " + cmd[2]);
 		return (0);
 		//envoyer a tous les fdClients du chan le changement de topic
 	}

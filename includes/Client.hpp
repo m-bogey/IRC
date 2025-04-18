@@ -21,15 +21,19 @@ class	Client
 		Client();
 
 	public :
-		Client(int fdClient);
+
+		std::string			_ipAddress;
+
+		Client(int fdClient, char *ip);
 		~Client();
 		Client(const Client &other);
 		Client&	operator=(const Client &other);
 
 		int				getFdClient();
-		std::string		&getUsername();
-		std::string		&getNickname();
-		std::string		&getBuffer();
+		std::string&	getUsername();
+		std::string&	getNickname();
+		std::string		getIp();
+		std::string&	getBuffer();
 		void			setNickname(const std::string &nick);
 		void			nickisValid();
 		bool			isNickValid();
