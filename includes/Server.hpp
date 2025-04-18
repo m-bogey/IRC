@@ -63,7 +63,8 @@ class	Server
 
 		int			sendToClient(int fdClient, const std::string &error, const std::string &message, 
 				const std::string &content);
-		int			relayClientMessage(int fdClient, const std::string &cmd, const std::string &content);
+
+		int			relayClientMessage(int fdClient, int target, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
 	
 

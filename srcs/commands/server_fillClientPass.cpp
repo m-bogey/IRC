@@ -19,6 +19,8 @@ int	Server::fillClientPass(const std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "462", " :Unauthorized command (already registered)", "");
 		return (-1);
 	}
+	std::cout << "cmd[1] = _" << cmd[1] << "_"<< std::endl;
+	std::cout << " _pass = _" << _password << "_" << std::endl;
 	if (cmd[1] == _password)
 		client.setPass();
 	else

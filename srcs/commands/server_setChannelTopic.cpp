@@ -1,5 +1,20 @@
 #include "Server.hpp"
 
+bool	isClientOp(int fdClient, channel &chan)
+{
+	std::set<int>::iterator it;
+
+	for (it = chan.listAdmin.begin(); it != chan.listAdmin.end() ; ++it)
+	{
+		if (*it == fdClient)
+		{
+			std::cout << "Client is op" << std::endl;
+			return (true);
+		}
+	}
+	return (false);
+}
+
 int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 {
 
@@ -19,8 +34,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "442", " :You're not on that channel", cmd[1]);
 		return (-1);
 	}
-	std::cout << "is operator : " <<  this->getClient(fdClient).getIsOperator() << std::endl;
-	if (cmd.size() == 3 && this->getClient(fdClient).getIsOperator() == true)
+	if (cmd.size() == 3 && isClientOp(fdClient, chan) == true)
 	{
 		if (cmd[2] == ":\r\n" || cmd[2] == ":\n")
 		{
@@ -33,7 +47,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 				tmp.erase(0, 1);
 			chan.topic = tmp;
 		}
-		this->relayClientMessage(fdClient, cmd[0], cmd[1] + " " + cmd[2]);
+		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1] + " " + cmd[2]);
 		return (0);
 		//envoyer a tous les fdClients du chan le changement de topic
 	}
