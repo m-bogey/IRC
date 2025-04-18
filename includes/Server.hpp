@@ -22,14 +22,6 @@
 
 int parsing(int ac, char** av);
 
-typedef struct // inutile ?	
-{
-	std::string PASS;
-	std::string	NICK;
-	std::string	USER;
-}Info;
-
-
 # define BACKLOG 5 //noombre de connexions en attentes
 
 class	Server
@@ -53,7 +45,6 @@ class	Server
 		//method
 		int			getFdServer(void);
 //		Client		*createClientServer(struct sockaddr *client);
-		int			fillClientInformations(int fdClient, Info &clientInfo);
 		std::string	getInfo(const std::string &message, const std::string &str, bool &status);
 		int			checkPassword(int socketClient);
 		Client		&getClient(int fdClient);
@@ -62,7 +53,7 @@ class	Server
 
 		//ajout client
 		int			addNewClient(std::vector<pollfd> &fds);
-		int			connectClientToServer(struct sockaddr* client);
+		int			connectClientToServer(struct sockaddr_in client);
 		//
 
 		//readClient
@@ -72,14 +63,21 @@ class	Server
 
 		int			sendToClient(int fdClient, const std::string &error, const std::string &message, 
 				const std::string &content);
-		int			sendClientMessage(Client &client, const std::string &code, const std::string &message, 
-				const std::string &command);
+		int			relayClientMessage(int fdClient, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
+	
+
+		//COMMANDS
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
 		int			setChannelTopic(const std::vector<std::string> &cmd, int fdClient);
-		void		joinChannel(std::string channelName, int clientSpeak);
+		int			joinChannel(std::vector<std::string> &cmd, int clientSpeak);
+		int			mode(std::vector<std::string> &cmd, int clientSpeak);
+		int			privmsg(std::vector<std::string> &cmd, int fdClient);
+	
+
+
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();

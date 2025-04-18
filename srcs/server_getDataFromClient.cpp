@@ -28,6 +28,8 @@ int	Server::getDataFromClient(int fdClient, std::vector<pollfd> &fds, size_t &i)
 	int		bytesRead;
 	char	clientInput[1024];
 
+
+
 	memset(clientInput, 0, sizeof(clientInput));
 	bytesRead = recv(fdClient, clientInput, sizeof(clientInput), 0);
 	if (bytesRead == -1)

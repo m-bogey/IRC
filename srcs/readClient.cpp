@@ -10,7 +10,7 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return ;
-	
+
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
@@ -24,22 +24,21 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 	{
 		server.fillClientUser(cmd, fdClient);
 	}
-	std::cout << "is client registered = "<< server.getClient(fdClient).isRegistered() << std::endl;
-	 if (server.getClient(fdClient).isRegistered() == true) //mettre else if
+//	std::cout << "is client registered = "<< server.getClient(fdClient).isRegistered() << std::endl;
+	if (server.getClient(fdClient).isRegistered() == true) //mettre else if
 	{
 		if (cmd[0] == "JOIN")
 		{
-			server.joinChannel(cmd[1], fdClient);
+			server.joinChannel(cmd, fdClient);
+		}
+		if (cmd[0] == "PRIVMSG")
+		{
+			server.privmsg(cmd, fdClient);
 		}
 		if (cmd[0] == "TOPIC")
 		{
 			server.setChannelTopic(cmd, fdClient);
 		}
-		/*	for (size_t j = 0; j < server.getVecClient().size(); j++)
-			{
-			if (server.getVecClient()[j].getFdClient() != fdClient)  
-			send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
-			}*/
 	}
 	//else
 	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
