@@ -41,7 +41,6 @@ class	Client
 		bool			isNickValid();
 		bool			getPass();
 		void			setPass();
-		bool			&getIsOperator();
 		void			validRegistration();
 		bool			isRegistered();
 		void			printInfoClient();

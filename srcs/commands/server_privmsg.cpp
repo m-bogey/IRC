@@ -41,7 +41,8 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (*it != fdClient)
 			{
-				send(*it, test.c_str(), test.length(), 0);
+				relayClientMessage(fdClient, *it, cmd[0], channelName + " " + cmd[2]);
+			//	send(*it, test.c_str(), test.length(), 0);
 				//return (0);
 			}
 		}		
@@ -55,7 +56,8 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (clientVec[i].getUsername() == userName)
 			{
-				send(clientVec[i].getFdClient(), test.c_str(), test.length(), 0);
+				//relayClientMessage(clientVec[i].getFdClient(), cmd[0], )
+				//send(clientVec[i].getFdClient(), test.c_str(), test.length(), 0);
 				return (0);
 			}
 		}

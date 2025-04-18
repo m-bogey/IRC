@@ -80,9 +80,10 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
 	}
-	std::string response = ":mbogey!mbogey@localhost JOIN " + cmd[1] + "\n\r";
-	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
-		std::cout << "11111111111111111111111111111" << std::endl;
+	this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
+	//std::string response = ":mbogey!mbogey@localhost JOIN " + cmd[1] + "\n\r";
+//	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
+//		std::cout << "11111111111111111111111111111" << std::endl;
 
 	printChannels(*this);
 	return (0);

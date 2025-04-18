@@ -24,7 +24,7 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 //	input = trimEnd(input);
 	for (size_t i = 0; i < input.size(); ++i)
 	{
-		if (input[i] != ' ' && input[i] != '\n' && isspace(input[i]) && word[0] != ':') //\n et word empty
+		if (input[i] != ' ' && input[i] != '\n'  && input[i] != '\r' && isspace(input[i]) && word[0] != ':') //\n et word empty
 			return (-1);
 		if (input[i] == ' ' && input[i + 1] == ' ' && word[0] != ':') // sort de la memoire avec i + 1 ?
 			return (-1);
@@ -39,7 +39,14 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 	if (word.empty() == false && word != "\n")
 	{
 		if (word[0] != ':')
+		{
+			for (size_t i = 0; i < word.size(); ++i)
+			{
+				if (word[i] == '\r')
+					word.resize(word.size() - 1); //enleve le /n si pas : dans le dernier parametre
+			}
 			word.resize(word.size() - 1); //enleve le /n si pas : dans le dernier parametre
+		}
 		cmd.push_back(word);
 		word.clear();
 	}

@@ -24,7 +24,6 @@ Client& Client::operator=(const Client &other)
 		_fdClient = other._fdClient;
 		_username = other._username;
 		_nickname = other._nickname;
-		_isOperator = other._isOperator;
 		_isPass = other._isPass;
 		_isNick = other._isNick;
 		_registered = other._registered;
@@ -57,11 +56,6 @@ std::string		Client::getIp()
 std::string&	Client::getBuffer()
 {
     return (_buffer);
-}
-
-bool	&Client::getIsOperator()
-{
-    return (_isOperator);
 }
 
 bool Client::getPass()
@@ -99,12 +93,11 @@ bool	Client::isRegistered()
 	return (_registered);
 }
 
-void Client::printInfoClient()
+void Client::printInfoClient() // ENLEVERRRR
 {
     std::cout << "fd client = [" << getFdClient()
     << "] username = [" << getUsername()
     << "] nickname = [" << getNickname()
-    << "] operator ? = [" << getIsOperator()
     << "]" << std::endl;
 }
 
