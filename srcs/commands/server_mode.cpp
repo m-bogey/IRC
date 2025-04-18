@@ -10,8 +10,16 @@
 
 // [MODE] [nom channel] [-x]
 
+
+
+
+
 int	Server::mode(std::vector<std::string> &cmd, int clientSpeak)
 {
+	if (cmd.size() < 3)
+	{
+		return (-1);
+	}
 	std::map<std::string, channel>::iterator it;
 
 	it = this->getMapChannel().find(cmd[1]);
@@ -19,22 +27,22 @@ int	Server::mode(std::vector<std::string> &cmd, int clientSpeak)
     return 1;
 
 	channel& channel = it->second;
-	if (cmd[2] == "-i")
+	if (cmd[2][1] == 'i')
 	{
-		if (channel.inviteOnly == false)
-			channel.inviteOnly = true;
-		else
+		if (cmd[2][0] == '-')
 			channel.inviteOnly = false;
+		else if (cmd[2][0] == '+')
+			channel.inviteOnly = true;
 	}
 	//TODO: -t
-	if (cmd[2] == "-k")
+	if (cmd[2][1] == 'k')
 	{
-		if (cmd.size() > 3)
+		if (cmd[2][0] == '+')
 			channel.password = cmd[2];
-		else
+		else if (cmd[2][0] == '-')
 			channel.password = "";
 	}
-	if (cmd[2] == "-o")
+	if (cmd[2][1] == 'o')
 	{
 		std::string targetNickname = cmd[3];
 		Client* clientPtr = NULL;
@@ -47,13 +55,12 @@ int	Server::mode(std::vector<std::string> &cmd, int clientSpeak)
 				break;
 			}
 		}
-
 		if (clientPtr)
 		{
 			int adminFd = clientPtr->getFdClient();
-			if (channel.listAdmin.find(adminFd) == channel.listAdmin.end())
+			if (channel.listAdmin.find(adminFd) == channel.listAdmin.end() && cmd[2][0] == '+')
 				channel.listAdmin.insert(adminFd);
-			else
+			else if (channel.listAdmin.find(adminFd) != channel.listAdmin.end() && cmd[2][0] == '-')
 				channel.listAdmin.erase(adminFd);
 		}
 		else

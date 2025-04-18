@@ -17,11 +17,13 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 	if (cmd.size() < 3)
 	{
 		if (cmd[1][0] == ':')
-			sendClientError(client, "412", " :No text to send", " ");
-		else
 			sendClientError(client, "411", " :Not recipient given", "PRIVMSG");
+		else
+			sendClientError(client, "412", " :No text to send", "");
+			
 		return (-1);
 	}
+	std::cout << "check la = " << cmd[1][0] << std::endl;
 	if (cmd[1][0] == '#')
 	{
 		std::string channelName = cmd[1];
@@ -34,12 +36,13 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			sendClientError(client, "404", " :Cannot send to channel", channelName);
 			return (-1);
 		}
+		std::string test = cmd[2] + "\n\r";
 		for (it = chanMap[channelName].listClient.begin(); it != chanMap[channelName].listClient.end(); ++it)
 		{
 			if (*it != fdClient)
 			{
-				send(*it, cmd[2].c_str(), cmd[2].length(), 0);
-				return (0);
+				send(*it, test.c_str(), test.length(), 0);
+				//return (0);
 			}
 		}		
 	}
@@ -47,11 +50,12 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 	{
 		std::string	userName = cmd[1];
 		std::vector<Client>& clientVec = getVecClient();
+		std::string test = cmd[2] + "\n\r";
 		for (size_t i = 0; i < clientVec.size(); i++)
 		{
 			if (clientVec[i].getUsername() == userName)
 			{
-				send(clientVec[i].getFdClient(), cmd[2].c_str(), cmd[2].length(), 0);
+				send(clientVec[i].getFdClient(), test.c_str(), test.length(), 0);
 				return (0);
 			}
 		}

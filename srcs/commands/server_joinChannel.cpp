@@ -6,10 +6,16 @@ int Server::joinChannel(std::vector<std::string> &cmd, int clientSpeak)
 
 	channel	newChannel;
 
+
 	//ERR_NEEDMOREPARAMS
 	if (cmd.size() < 2)
 	{
 		sendClientError(client, "461", " :Not enough parameters", "JOIN");
+		return (-1);
+	}
+	if (cmd[1][0] != '#')
+	{
+		sendClientError(client, "", " :No #", "");
 		return (-1);
 	}
 	//ERR_INVITEONLYCHAN
@@ -75,10 +81,10 @@ int Server::joinChannel(std::vector<std::string> &cmd, int clientSpeak)
 		client.setNbChannel(client.getNbChannel() + 1);
 	}
 std::cout << " clt " << clientSpeak << std::endl;
-	std::string response = ":mbogey!mbogey@localhost JOIN #channel";
+	std::string response = ":mbogey!mbogey@localhost JOIN " + cmd[1] + "\n\r";
 	if (send(clientSpeak, response.c_str(), response.size(), 0) == -1)
 		std::cout << "11111111111111111111111111111" << std::endl;
-	//sendClientMessage(this->getClient(clientSpeak), "333", " :Not enough parameters", channelName);
+//	sendClientMessage(this->getClient(clientSpeak), "333", " :Not enough parameters", "#hello");
 	printChannels(*this);
 	return (0);
 }

@@ -32,21 +32,21 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 	}
 	std::cout << "is registered = " << server.getClient(fdClient).isRegistered() << std::endl;
 	std::cout << "fdClient = " << fdClient << std::endl;
-	if (cmd[0] == "PASS")
-	{
-		server.fillClientPass(cmd, fdClient);
-	}
-	else if (cmd[0] == "NICK" && server.getClient(fdClient).getPass() == true)
-	{
-		server.fillClientNick(cmd, fdClient);
-		//envoyer aux autre clients l'info ?
-	}
-	else if (cmd[0] == "USER" && server.getClient(fdClient).isNickValid() == true)
-	{
-		server.fillClientUser(cmd, fdClient);
-	}
-	else if (server.getClient(fdClient).isRegistered() == true)
-	{
+	// if (cmd[0] == "PASS")
+	// {
+	// 	server.fillClientPass(cmd, fdClient);
+	// }
+	// else if (cmd[0] == "NICK" && server.getClient(fdClient).getPass() == true)
+	// {
+	// 	server.fillClientNick(cmd, fdClient);
+	// 	//envoyer aux autre clients l'info ?
+	// }
+	// else if (cmd[0] == "USER" )//&& server.getClient(fdClient).isNickValid() == true)
+	// {
+	// 	server.fillClientUser(cmd, fdClient);
+	// }
+	// else if (server.getClient(fdClient).isRegistered() == true)
+	// {
 		if (cmd[0] == "JOIN")
 		{
 			server.joinChannel(cmd, fdClient);
@@ -60,7 +60,7 @@ int read_client(Server &server, std::string input, int fdClient) //passer en voi
 			if (server.getVecClient()[j].getFdClient() != fdClient)  
 			send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
 			}*/
-	}
+	//}
 	//else
 	//	server.sendClientMessage(fdClient, "ERROR", "You must be registered to enter basic command", "");
 	return (0);
