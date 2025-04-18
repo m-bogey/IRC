@@ -65,11 +65,19 @@ class	Server
 				const std::string &content);
 		int			relayClientMessage(int fdClient, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
+	
+
+		//COMMANDS
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientNick(const std::vector<std::string> &cmd, int fdClient);
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
 		int			setChannelTopic(const std::vector<std::string> &cmd, int fdClient);
-		void		joinChannel(std::string channelName, int clientSpeak);
+		int			joinChannel(std::vector<std::string> &cmd, int clientSpeak);
+		int			mode(std::vector<std::string> &cmd, int clientSpeak);
+		int			privmsg(std::vector<std::string> &cmd, int fdClient);
+	
+
+
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();

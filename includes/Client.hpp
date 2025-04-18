@@ -6,6 +6,8 @@
 #include <iostream>
 #include <cstring>
 
+#define NBCHANNELMAX 10
+
 class	Client
 {
 	private :
@@ -13,16 +15,16 @@ class	Client
 		int					_fdClient;
 		std::string			_username;
 		std::string			_nickname;
-		bool				_isOperator;
 		bool				_isPass;
 		bool				_isNick;
 		bool				_registered;
 		std::string			_buffer;
+		std::string			_ipAddress;
+		int					_nbChannels;
 		Client();
 
 	public :
 
-		std::string			_ipAddress;
 
 		Client(int fdClient, char *ip);
 		~Client();
@@ -43,6 +45,8 @@ class	Client
 		void			validRegistration();
 		bool			isRegistered();
 		void			printInfoClient();
+		int				getNbChannel();
+		void			setNbChannel(int n);
 
 };
 
