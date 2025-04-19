@@ -66,7 +66,7 @@ class	Server
 
 		int			relayClientMessage(int fdClient, int target, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
-	
+		void		channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
 
 		//COMMANDS
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
@@ -76,6 +76,8 @@ class	Server
 		int			joinChannel(std::vector<std::string> &cmd, int clientSpeak);
 		int			mode(std::vector<std::string> &cmd, int clientSpeak);
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
+		int			invite(std::vector<std::string> &cmd, int fdClient);
+		int			kick(std::vector<std::string> &cmd, int fdClient);
 	
 
 

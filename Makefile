@@ -21,8 +21,11 @@ SRCS = main.cpp \
 	   commands/server_setChannelTopic.cpp \
 	   commands/server_privmsg.cpp \
 	   commands/server_mode.cpp \
+	   commands/server_kick.cpp \
+	   commands/server_invite.cpp \
 	   replies/server_sendClientError.cpp \
 	   replies/server_relayClientMessage.cpp \
+	   replies/server_channelSend.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 

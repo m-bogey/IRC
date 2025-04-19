@@ -54,11 +54,6 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	//bad channel key == cmd[2]
 	// ERR_TOOMANYCHANNELS
 
-
-	
-
-	
-	
 	
 	// gerer mdp ?
 	//si existe rejoindre channel
@@ -66,6 +61,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	{
 		this->getMapChannel().find(cmd[1])->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
+		channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, "JOIN", this->getMapChannel().find(cmd[1])->first, "");
+		// TODO: ve ligne du dessus
 	}
 	//sinon creer channel
 	else

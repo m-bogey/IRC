@@ -1,5 +1,5 @@
 #include "Server.hpp"
-
+#include <sstream> // convert to int
 /*
 	-i : definir/supprimer le canal sur invitation uniquement
 	-t : definir/supprimer restrictions cmd TOPIC
@@ -17,16 +17,26 @@
 int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
 	if (cmd.size() < 3)
-	{
 		return (-1);
-	}
+
 	std::map<std::string, channel>::iterator it;
 
 	it = this->getMapChannel().find(cmd[1]);
 	if (it == this->getMapChannel().end())
-    return 1;
+	{
+		sendToClient(fdClient, "403", " :No such channel ", cmd[1]);
+    	return (-1);
+	}
 
-	channel& channel = it->second;
+	//RPL_CHANNELMDEIS
+	if (cmd[2].length() != 2)
+	{
+		sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
+    	return (-1);
+	}
+
+	std::string	channelName = it->first;
+	channel& 	channel = it->second;
 	if (cmd[2][1] == 'i')
 	{
 		if (cmd[2][0] == '-')
@@ -34,15 +44,14 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		else if (cmd[2][0] == '+')
 			channel.inviteOnly = true;
 	}
-	//TODO: -t
-	if (cmd[2][1] == 'k')
+	else if (cmd[2][1] == 'k')
 	{
 		if (cmd[2][0] == '+')
 			channel.password = cmd[2];
 		else if (cmd[2][0] == '-')
 			channel.password = "";
 	}
-	if (cmd[2][1] == 'o')
+	else if (cmd[2][1] == 'o')
 	{
 		std::string targetNickname = cmd[3];
 		Client* clientPtr = NULL;
@@ -66,11 +75,37 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		else
 		{
 			// Le client avec le nickname donné n’existe pas
-			std::cerr << "Client " << targetNickname << " introuvable frérot." << std::endl;
+			std::cerr << "Client " << targetNickname << " introuvable." << std::endl;
 		}
 	}
-		//TODO: -l
+	else if (cmd[2][1] == 'l')
+	{
+		if (cmd[2][0] == '+')
+		{
+			std::istringstream iss(cmd[3]);
+			int limit;
+			if (iss >> limit && limit > 0)
+				channel.limitNbClients = limit;
+			else
+			{
+				std::cerr << "Limite invalide : '" << cmd[3] << "'" << std::endl;
+			}
+		}
+		else if (cmd[2][0] == '-')
+			channel.limitNbClients = -1;
+	}
+	else
+	{
+		sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
+    	return (-1);
+	}
 
+	std::string	param;
+	if (cmd.size() > 3)
+		param = cmd[2] + " " + cmd[3];
+	else
+		param = cmd[2];
+	channelSend(channel, fdClient, cmd[0], channelName, param);
 	return (0);
 }
 

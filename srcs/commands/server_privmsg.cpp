@@ -49,12 +49,12 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 	}
 	else
 	{
-		std::string	userName = cmd[1];
+		std::string	nickName = cmd[1];
 		std::vector<Client>& clientVec = getVecClient();
 		std::string test = cmd[2] + "\n\r";
 		for (size_t i = 0; i < clientVec.size(); i++)
 		{
-			if (clientVec[i].getUsername() == userName)
+			if (clientVec[i].getNickname() == nickName)
 			{
 				//relayClientMessage(clientVec[i].getFdClient(), cmd[0], )
 				//send(clientVec[i].getFdClient(), test.c_str(), test.length(), 0);
