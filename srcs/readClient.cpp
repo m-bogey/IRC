@@ -39,6 +39,14 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 		{
 			server.setChannelTopic(cmd, fdClient);
 		}
+		if (cmd[0] == "MODE")
+		{
+			server.mode(cmd, fdClient);
+		}
+		if (cmd[0] == "INVITE")
+		{
+			server.invite(cmd, fdClient);
+		}
 	}
 	//else
 	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");

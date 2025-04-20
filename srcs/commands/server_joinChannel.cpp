@@ -1,5 +1,8 @@
 #include "commande.hpp"
 
+
+//TODO: gerer si ban ? ERR_BANNEDFROMCHAN (474)
+
 int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 {
 	Client &client = this->getClient(fdClient);
@@ -7,25 +10,26 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	channel	newChannel;
 
 
-	//ERR_NEEDMOREPARAMS
+	//ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 2)
 	{
 		sendToClient(fdClient, "461", " :Not enough parameters", "JOIN");
 		return (-1);
 	}
+	// ERR_NOSUCHCHANNEL (403)
 	if (cmd[1][0] != '#')
 	{
-		sendToClient(fdClient, "", " :No #", "");
+		sendToClient(fdClient, "403", " :No such channel", cmd[1]);
 		return (-1);
 	}
-	//ERR_INVITEONLYCHAN
+	//ERR_INVITEONLYCHAN (473)
 	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
 			&& this->getMapChannel().find(cmd[1])->second.inviteOnly == true)
 	{
 		sendToClient(fdClient, "473", " :Cannot join channel ", cmd[1]);
 		return (-1);
 	}
-	// ERR_CHANNELISFULL 
+	// ERR_CHANNELISFULL (471)
 	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
 			&& (this->getMapChannel().find(cmd[1])->second.limitNbClients != -1
 			&& this->getMapChannel().find(cmd[1])->second.limitNbClients >= static_cast<int>(this->getMapChannel().find(cmd[1])->second.listClient.size())))
@@ -33,7 +37,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "471", " :Cannot join channel ", cmd[1]);
 		return (-1);
 	}
-	//ERR_BADCHANNELKEY
+	//ERR_BADCHANNELKEY (475)
 	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
 		&& (this->getMapChannel().find(cmd[1])->second.password != ""
 		&& this->getMapChannel().find(cmd[1])->second.password != cmd[2]))
@@ -41,7 +45,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "475", " :Channel list is full ", cmd[1]);
 		return (-1);
 	}
-	//ERR_TOOMANYCHANNELS
+	//ERR_TOOMANYCHANNELS (405)
 	if (client.getNbChannel() >= NBCHANNELMAX)
 	{
 		sendToClient(fdClient, "405", " :You have joined too many channels ", cmd[1]);
@@ -54,11 +58,6 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	//bad channel key == cmd[2]
 	// ERR_TOOMANYCHANNELS
 
-
-	
-
-	
-	
 	
 	// gerer mdp ?
 	//si existe rejoindre channel
@@ -66,6 +65,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	{
 		this->getMapChannel().find(cmd[1])->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
+		channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, "JOIN", this->getMapChannel().find(cmd[1])->first, "");
+		// TODO: ve ligne du dessus
 	}
 	//sinon creer channel
 	else
