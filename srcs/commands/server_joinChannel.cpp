@@ -94,6 +94,31 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 //		std::cout << "11111111111111111111111111111" << std::endl;
 
 	printChannels(*this);
+
+	// RPL_NAMREPLY (353) + RPL_ENDOFNAMES (366)
+	channel &chan = this->getMapChannel().find(cmd[1])->second;
+
+	std::string nickList = "";
+	for (std::set<int>::iterator it = chan.listClient.begin(); it != chan.listClient.end(); ++it)
+	{
+		Client &c = this->getClient(*it);
+		// Si le mec est op dans le chan, on met @
+		if (chan.listAdmin.find(*it) != chan.listAdmin.end())
+			nickList += "@" + c.getNickname() + " ";
+		else
+			nickList += c.getNickname() + " ";
+	}
+	if (!nickList.empty() && nickList[nickList.size() - 1] == ' ')
+		nickList.erase(nickList.size() - 1);
+
+	// Type de chan : = public (par défaut ici)
+	std::string prefix = "=";
+	std::string channelName = cmd[1];
+	std::string rplNamReply = " :" + prefix + " " + channelName + " :" + nickList;
+
+	sendToClient(fdClient, "353", rplNamReply, this->getClient(fdClient).getNickname());
+	sendToClient(fdClient, "366", " " + channelName + " :End of /NAMES list", this->getClient(fdClient).getNickname());
+
 	return (0);
 }
 
