@@ -16,10 +16,10 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "461", " :Not enough parameters", "JOIN");
 		return (-1);
 	}
-	// ERR_NOSUCHCHANNEL (403)
+	// ERR_BADCHANMASK (476)
 	if (cmd[1][0] != '#')
 	{
-		sendToClient(fdClient, "403", " :No such channel", cmd[1]);
+		sendToClient(fdClient, "476", " :Bad Channel Mask", cmd[1]);
 		return (-1);
 	}
 	//ERR_INVITEONLYCHAN (473)
@@ -57,7 +57,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	
-
+//gerer si client deja present ????????
 	//no such channel ?
 	//toomanytargets ?
 	//bad channel key == cmd[2]
@@ -87,8 +87,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		if (cmd.size() > 2)
 			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
+		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
 	}
-	this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
 	//std::string response = ":mbogey!mbogey@localhost JOIN " + cmd[1] + "\n\r";
 //	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
 //		std::cout << "11111111111111111111111111111" << std::endl;
