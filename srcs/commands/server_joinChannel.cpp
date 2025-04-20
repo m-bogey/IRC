@@ -26,15 +26,20 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
 			&& this->getMapChannel().find(cmd[1])->second.inviteOnly == true)
 	{
-		sendToClient(fdClient, "473", " :Cannot join channel ", cmd[1]);
-		return (-1);
+		if (this->getMapChannel().find(cmd[1])->second.listInvite.find(fdClient) != this->getMapChannel().find(cmd[1])->second.listInvite.end())
+			;
+		else
+		{
+			sendToClient(fdClient, "473", " :Cannot join channel (+i)", cmd[1]);
+			return (-1);
+		}
 	}
 	// ERR_CHANNELISFULL (471)
 	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
 			&& (this->getMapChannel().find(cmd[1])->second.limitNbClients != -1
 			&& this->getMapChannel().find(cmd[1])->second.limitNbClients >= static_cast<int>(this->getMapChannel().find(cmd[1])->second.listClient.size())))
 	{
-		sendToClient(fdClient, "471", " :Cannot join channel ", cmd[1]);
+		sendToClient(fdClient, "471", " :Cannot join channel (+l)", cmd[1]);
 		return (-1);
 	}
 	//ERR_BADCHANNELKEY (475)
@@ -66,6 +71,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		this->getMapChannel().find(cmd[1])->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
 		channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, "JOIN", this->getMapChannel().find(cmd[1])->first, "");
+		if (this->getMapChannel().find(cmd[1])->second.listInvite.find(fdClient) != this->getMapChannel().find(cmd[1])->second.listInvite.end())
+			this->getMapChannel().find(cmd[1])->second.listClient.erase(fdClient);
 		// TODO: ve ligne du dessus
 	}
 	//sinon creer channel

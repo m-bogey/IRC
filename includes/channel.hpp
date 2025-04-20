@@ -15,6 +15,7 @@ struct channel
 	bool			inviteOnly;
 	int				limitNbClients;
 	std::string		password;
+	std::set<int> 	listInvite;
 
 };
 
