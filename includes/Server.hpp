@@ -48,6 +48,7 @@ class	Server
 		std::string	getInfo(const std::string &message, const std::string &str, bool &status);
 		int			checkPassword(int socketClient);
 		Client		&getClient(int fdClient);
+		int			getFdClientByNickName(std::string nickName);
 		void		deleteClient(int fdclient);
 
 

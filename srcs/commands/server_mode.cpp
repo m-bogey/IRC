@@ -16,16 +16,27 @@
 
 int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
+	// ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
+	{
+		sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
 		return (-1);
+	}
 
 	std::map<std::string, channel>::iterator it;
 
 	it = this->getMapChannel().find(cmd[1]);
+	//  ERR_NOSUCHCHANNEL (403)
 	if (it == this->getMapChannel().end())
 	{
 		sendToClient(fdClient, "403", " :No such channel ", cmd[1]);
     	return (-1);
+	}
+	// ERR_CHANOPRIVSNEEDED (482)
+	if (it->second.listAdmin.find(fdClient) == it->second.listAdmin.end())
+	{
+		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
+		return (-1);
 	}
 
 	//RPL_CHANNELMDEIS

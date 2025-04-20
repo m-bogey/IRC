@@ -45,7 +45,7 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 		}
 		if (cmd[0] == "INVITE")
 		{
-			server.mode(cmd, fdClient);
+			server.invite(cmd, fdClient);
 		}
 	}
 	//else

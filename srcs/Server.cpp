@@ -122,3 +122,15 @@ void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA
 		_vecClient[i].printInfoClient();
 	}
 }
+
+int	Server::getFdClientByNickName(std::string nickName)
+{
+	std::vector<Client>::iterator it = _vecClient.begin();
+
+	for(; it != _vecClient.end(); it++)
+	{
+		if (it->getNickname() == nickName)
+			return (it->getFdClient());
+	}
+	return (-1);
+}

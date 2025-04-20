@@ -5,7 +5,7 @@
 // ERR_NOTOPLEVEL
 int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 {
-	Client &client = this->getClient(fdClient);
+	//Client &client = this->getClient(fdClient);
 	//ERR_TOOMANYTARGETS
 	if (cmd.size() > 3)
 	{
@@ -56,7 +56,7 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (clientVec[i].getNickname() == nickName)
 			{
-				//relayClientMessage(clientVec[i].getFdClient(), cmd[0], )
+				relayClientMessage(fdClient, fdClient, cmd[0], nickName + " " + cmd[2]);
 				//send(clientVec[i].getFdClient(), test.c_str(), test.length(), 0);
 				return (0);
 			}
