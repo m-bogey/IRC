@@ -47,6 +47,10 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 		{
 			server.invite(cmd, fdClient);
 		}
+		if (cmd[0] == "KICK")
+		{
+			server.kick(cmd, fdClient);
+		}
 	}
 	//else
 	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
