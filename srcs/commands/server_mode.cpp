@@ -55,6 +55,13 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		else if (cmd[2][0] == '+')
 			channel.inviteOnly = true;
 	}
+	else if (cmd[2][1] == 't')
+	{
+		if (cmd[2][0] == '-')
+			channel.restrict_topic = false;
+		else if (cmd[2][0] == '+')
+			channel.restrict_topic = true;
+	}
 	else if (cmd[2][1] == 'k')
 	{
 		if (cmd[2][0] == '+')

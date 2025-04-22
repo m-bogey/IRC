@@ -84,6 +84,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		this->getMapChannel().find(cmd[1])->second.creator = fdClient;
 		this->getMapChannel().find(cmd[1])->second.inviteOnly = false;
 		this->getMapChannel().find(cmd[1])->second.limitNbClients = -1;
+		this->getMapChannel().find(cmd[1])->second.restrict_topic = true;
 		if (cmd.size() > 2)
 			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
