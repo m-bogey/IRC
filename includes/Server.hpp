@@ -30,6 +30,7 @@ class	Server
 		std::string				_name;
 		struct sockaddr_in		_addrServer;
 		int						_fdServer;
+		std::vector<pollfd>		_fds;
 		int						_port;
 		std::string				_password;
 		std::vector<Client>		_vecClient;
@@ -43,22 +44,22 @@ class	Server
 		~Server();
 
 		//method
-		int			getFdServer(void);
-//		Client		*createClientServer(struct sockaddr *client);
+		int			handlingMultipleConnections(void);
 		std::string	getInfo(const std::string &message, const std::string &str, bool &status);
 		int			checkPassword(int socketClient);
 		Client		&getClient(int fdClient);
 		int			getFdClientByNickName(std::string nickName);
 		void		deleteClient(int fdclient);
+		void		erasePollFd(int fdClient);
 
 
 		//ajout client
-		int			addNewClient(std::vector<pollfd> &fds);
+		int			addNewClient(void);
 		int			connectClientToServer(struct sockaddr_in client);
 		//
 
 		//readClient
-		int			getDataFromClient(int fdClient, std::vector<pollfd> &fds, size_t &i);
+		int			getDataFromClient(int fdClient, size_t &i);
 		void		storeClientData(int fdClient, char *clientInput);
 
 
@@ -67,7 +68,7 @@ class	Server
 
 		int			relayClientMessage(int fdClient, int target, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
-		void		channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
+		int			channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
 
 		//COMMANDS
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);

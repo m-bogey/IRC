@@ -11,11 +11,9 @@ int	Server::sendToClient(int fdClient, const std::string &error, const std::stri
 		response = ":" + _name + " " + error + " " + content + message + "\n\r";
 	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
 	{
-		std::cerr << "Error : send" <<std::endl;
-		close(fdClient);
-		deleteClient(fdClient);
-		//Il faut supprimer le fd dans le vector de fd de poll, comment faire ?
-		std::cerr << "Client disconnected" << std::endl;
+		std::cerr << "Error : send, client has been disconnected" << std::endl;
+		this->erasePollFd(fdClient);
+		this->deleteClient(fdClient);
 		return (-1);
 	}
 	return (0);

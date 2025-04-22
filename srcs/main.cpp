@@ -12,7 +12,7 @@ int main(int ac, char **av)
 
 		Server	server(atol(av[1]), av[2]);
 
-		if (handlingMultipleConnections(server) == -1)
+		if (server.handlingMultipleConnections() == -1)
 			return (1);
 	}
 	catch (std::exception &ref)

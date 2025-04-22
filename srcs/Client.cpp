@@ -4,7 +4,7 @@ Client::Client() {}
 
 Client::Client(int fdClient, char *ip) : _fdClient(fdClient), _ipAddress(ip)
 {
-	std::cout << "BAHHHH = " << _ipAddress << std::endl;
+	_nbChannels = 0;
 	_isPass = false;
 	_isNick = false;
 	_registered = false;
@@ -21,6 +21,7 @@ Client& Client::operator=(const Client &other)
 {
 	if (this != &other)
 	{
+		_nbChannels = other._nbChannels;
 		_fdClient = other._fdClient;
 		_username = other._username;
 		_nickname = other._nickname;

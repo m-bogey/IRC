@@ -20,10 +20,9 @@ void	Server::storeClientData(int fdClient, char *clientInput)
 			read_client(*this, cmds[i], fdClient); // a mettre en tant que fonction membre
 		}
 	}
-
 }
 
-int	Server::getDataFromClient(int fdClient, std::vector<pollfd> &fds, size_t &i)
+int	Server::getDataFromClient(int fdClient, size_t &i)
 {
 	int		bytesRead;
 	char	clientInput[1024];
@@ -40,14 +39,11 @@ int	Server::getDataFromClient(int fdClient, std::vector<pollfd> &fds, size_t &i)
 	else if (bytesRead == 0)
 	{
 		std::cout << "Client disconnected" << std::endl;
-		close(fdClient); //--> A rajouter dans delete client
-		fds.erase(fds.begin() + i);
+		this->erasePollFd(fdClient);
 		this->deleteClient(fdClient);
-		//				server.printVecClient();
-		//supprimer le client dans le serveur;
 		--i; //ajuster l'index apres suppression, pourquoi ? A REVOIR
 	}
-	else if (bytesRead > 512) //mettre la taille total du buffer peut être ?
+	else if (bytesRead > 512) //mettre la taille total du buffer du client peut être ?
 		sendToClient(fdClient, "ERROR", " :Too much caracters", "");
 	else if (bytesRead > 0)
 	{

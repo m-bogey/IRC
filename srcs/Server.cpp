@@ -60,16 +60,12 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 Server::~Server()
 {
 	close(_fdServer);
+	//close les fd de tous les clients ? 
 }
 
 Server::Server(const Server &other)
 {
 	*this = other;
-}
-
-int	Server::getFdServer(void)
-{
-	return (_fdServer);
 }
 
 std::vector<Client>& Server::getVecClient()
@@ -90,14 +86,25 @@ Server	&Server::operator=(const Server &other)
 	//lancer le serveur aussi ??
 }
 
-void Server::deleteClient(int fdClient)
+void	Server::erasePollFd(int fdClient)
+{
+	for (size_t i = 0; i < _vecClient.size(); ++i)
+	{
+		if (_fds[i].fd == fdClient)
+		{
+			_fds.erase(_fds.begin() + i);
+		}
+	}
+}
+
+void	Server::deleteClient(int fdClient)
 {
 	for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
 		if (_vecClient[i].getFdClient() == fdClient)
 		{
-			//close(_vecClient[i].getFdClient()); -->mettre la plus tard ?
-			_vecClient.erase(_vecClient.begin() + i); //efface le client du fd passer en parametre
+			close(_vecClient[i].getFdClient());
+			_vecClient.erase(_vecClient.begin() + i);
 		}
 	}
 }
