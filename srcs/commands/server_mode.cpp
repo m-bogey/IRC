@@ -38,7 +38,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
 		return (-1);
 	}
-
+	std::cout << cmd[2] << std::endl;
 	//RPL_CHANNELMDEIS
 	if (cmd[2].length() != 2)
 	{
@@ -54,6 +54,13 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			channel.inviteOnly = false;
 		else if (cmd[2][0] == '+')
 			channel.inviteOnly = true;
+	}
+	else if (cmd[2][1] == 't')
+	{
+		if (cmd[2][0] == '-')
+			channel.restrict_topic = false;
+		else if (cmd[2][0] == '+')
+			channel.restrict_topic = true;
 	}
 	else if (cmd[2][1] == 'k')
 	{
@@ -124,3 +131,11 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 
 //gerer chennal limit client
 
+/*
+       353    RPL_NAMREPLY
+              "( "=" / "*" / "@" ) <channel>
+               :[ "@" / "+" ] <nick> *( " " [ "@" / "+" ] <nick> )
+         - "@" is used for secret channels, "*" for private
+           channels, and "=" for others (public channels).
+
+*/

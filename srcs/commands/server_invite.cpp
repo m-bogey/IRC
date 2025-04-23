@@ -48,7 +48,7 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	// ERR_USERONCHANNEL (443)
-	if (getFdClientByNickName(nickName) != -1)
+	if (itmap->second.listClient.find(getFdClientByNickName(nickName)) != itmap->second.listClient.end())
 	{
 		sendToClient(fdClient, "443", " :is already on channel ", cmd[1] + " " + cmd[2]);
 		return (-1);
@@ -62,14 +62,9 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 	}
 
 
-
-
-	//verifier limite user dans channel
-	//verifier limite channel dans user
-	//itmap->second.listClient.insert(fdClient);
-	//it->setNbChannel(it->getNbChannel() + 1);
-	//channelSend(itmap->second, fdClient, "INVITE", channelName, "");
-	//this->relayClientMessage(fdClient, fdClient, "INVITE", channelName);
-	printf("invitation ----------------------\n");
+	itmap->second.listInvite.insert(getFdClientByNickName(nickName));
+	relayClientMessage(fdClient, getFdClientByNickName(nickName), cmd[0], nickName + " " + channelName);
+	relayClientMessage(fdClient, fdClient, cmd[0], nickName + " " + channelName);
+	
 	return (0);
 }

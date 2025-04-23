@@ -6,9 +6,9 @@ int	Server::sendToClient(int fdClient, const std::string &error, const std::stri
 	std::string response;
 
 	if (content == "")
-		response = ":" + _name + " " + error + " " + message + "\n\r";
+		response = ":" + _name + " " + error + " " + message + "\r\n";
 	else
-		response = ":" + _name + " " + error + " " + content + message + "\n\r";
+		response = ":" + _name + " " + error + " " + content + message + "\r\n";
 	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
 	{
 		std::cerr << "Error : send, client has been disconnected" << std::endl;

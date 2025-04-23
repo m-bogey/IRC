@@ -34,7 +34,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "442", " :You're not on that channel", cmd[1]);
 		return (-1);
 	}
-	if (cmd.size() == 3 && isClientOp(fdClient, chan) == true)
+	if (cmd.size() == 3 && (isClientOp(fdClient, chan) == true || chan.restrict_topic == false))
 	{
 		if (cmd[2] == ":\r\n" || cmd[2] == ":\n")
 		{
@@ -47,7 +47,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 				tmp.erase(0, 1);
 			chan.topic = tmp;
 		}
-		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1] + " " + cmd[2]);
+		this->channelSend(chan, fdClient, cmd[0], cmd[1], cmd[2]); //mettre les 2 points ? 
 		return (0);
 		//envoyer a tous les fdClients du chan le changement de topic
 	}
