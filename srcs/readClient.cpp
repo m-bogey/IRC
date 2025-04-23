@@ -10,7 +10,6 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return ;
-
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
@@ -18,14 +17,12 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 	else if (cmd[0] == "NICK" && server.getClient(fdClient).getPass() == true)
 	{
 		server.fillClientNick(cmd, fdClient);
-		//envoyer aux autre clients l'info ?
 	}
 	else if (cmd[0] == "USER" && server.getClient(fdClient).isNickValid() == true)
 	{
 		server.fillClientUser(cmd, fdClient);
 	}
-//	std::cout << "is client registered = "<< server.getClient(fdClient).isRegistered() << std::endl;
-	if (server.getClient(fdClient).isRegistered() == true) //mettre else if
+	else if (server.getClient(fdClient).isRegistered() == true) //mettre else if
 	{
 		if (cmd[0] == "JOIN")
 		{

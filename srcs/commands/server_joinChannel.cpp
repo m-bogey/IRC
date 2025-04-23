@@ -126,8 +126,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	std::string rplNamReply = " :" + prefix + " " + channelName + " :" + nickList;
 
 //TODO:
-	//sendToClient(fdClient, "353", rplNamReply, this->getClient(fdClient).getNickname());
-	//sendToClient(fdClient, "366", " " + channelName + " :End of /NAMES list", this->getClient(fdClient).getNickname());
+	sendToClient(fdClient, "353", rplNamReply, this->getClient(fdClient).getNickname());
+//	sendToClient(fdClient, "366", " " + channelName + " :End of /NAMES list", this->getClient(fdClient).getNickname());
 
 	return (0);
 }

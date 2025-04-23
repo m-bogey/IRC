@@ -80,7 +80,11 @@ class	Server
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
 		int			invite(std::vector<std::string> &cmd, int fdClient);
 		int			kick(std::vector<std::string> &cmd, int fdClient);
-	
+
+		void	reportNickchange(int fdClient, std::string cmd, std::string newNick);
+		void	sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick);
+
+
 
 
 		void		printVecClient();
@@ -89,7 +93,6 @@ class	Server
 		std::map<std::string, channel>&	getMapChannel();
 };
 
-int	handlingMultipleConnections(Server &server);
 void read_client(Server &server, std::string input, int fdClient);
 int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------

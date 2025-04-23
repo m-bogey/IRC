@@ -4,6 +4,7 @@ static bool		isCharValid(char c, int nbr);
 static int		parseNick(const std::string &nick);
 static int		checkNickAlreadyExist(Server &server, const std::string &nick);
 
+
 int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 {
 	Client &client = this->getClient(fdClient);
@@ -40,6 +41,8 @@ int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 	}
 	else
 	{
+		if (oldNickname.empty() == false)
+			this->reportNickchange(fdClient, cmd[0], cmd[1]);
 		client.setNickname(cmd[1]);
 		client.nickisValid();
 	}
@@ -88,5 +91,31 @@ static int		checkNickAlreadyExist(Server &server, const std::string &nick)
 	return (0);
 }
 
+void	Server::reportNickchange(int fdClient, std::string cmd, std::string newNick)
+{
+	std::map<std::string, channel>::iterator	chan;
+	std::set<int>::iterator						it;
+	
+	this->relayClientMessage(fdClient, fdClient, cmd, newNick);
+	for (chan = _mapChannel.begin(); chan != _mapChannel.end(); ++chan)
+	{
+		for (it = chan->second.listClient.begin(); it != chan->second.listClient.end(); ++it)
+		{
+			if (*it == fdClient)
+				this->sendInfoToChannels(chan->second, fdClient, cmd, newNick);
+		}
+	}
+}
 
+void	Server::sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick)
+{
+	std::set<int>::iterator it;
 
+	for (it = chan.listClient.begin(); it != chan.listClient.end() ; ++it)
+	{
+		if (*it != fdClient)
+		{
+			this->relayClientMessage(fdClient, *it, cmd, newNick);
+		}
+	}
+}

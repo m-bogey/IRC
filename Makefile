@@ -7,7 +7,7 @@ CXXFLAGS = -Wall -Wextra -Iincludes -std=c++98 -g3
 SRCS = main.cpp \
 	   Server.cpp \
 	   Client.cpp \
-	   handlingMultipleConnections.cpp \
+	   server_handlingMultipleConnections.cpp \
 	   tousLesPrint.cpp \
 	   readClient.cpp \
 	   server_addNewClient.cpp \
