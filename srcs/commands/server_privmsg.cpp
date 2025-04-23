@@ -42,7 +42,6 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			if (*it != fdClient)
 			{
 				relayClientMessage(fdClient, *it, cmd[0], channelName + " " + cmd[2]);
-			//	send(*it, test.c_str(), test.length(), 0);
 				//return (0);
 			}
 		}		
@@ -50,17 +49,8 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 	else
 	{
 		std::string	nickName = cmd[1];
-		std::vector<Client>& clientVec = getVecClient();
-		std::string test = cmd[2] + "\n\r";
-		for (size_t i = 0; i < clientVec.size(); i++)
-		{
-			if (clientVec[i].getNickname() == nickName)
-			{
-				relayClientMessage(fdClient, fdClient, cmd[0], nickName + " " + cmd[2]);
-				//send(clientVec[i].getFdClient(), test.c_str(), test.length(), 0);
-				return (0);
-			}
-		}
+		relayClientMessage(fdClient, this->getFdClientByNickName(nickName), cmd[0], nickName + " " + cmd[2]);
+		return (0);
 	}
 	//ERR_NOSUCHNICK
 	sendToClient(fdClient, "401", " :No such nick/channel", cmd[1]);

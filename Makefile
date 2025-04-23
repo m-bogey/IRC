@@ -23,7 +23,7 @@ SRCS = main.cpp \
 	   commands/server_mode.cpp \
 	   commands/server_kick.cpp \
 	   commands/server_invite.cpp \
-	   replies/server_sendClientError.cpp \
+	   replies/server_sendToClient.cpp \
 	   replies/server_relayClientMessage.cpp \
 	   replies/server_channelSend.cpp \
 	

@@ -20,7 +20,7 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 		server.fillClientNick(cmd, fdClient);
 		//envoyer aux autre clients l'info ?
 	}
-	else if (cmd[0] == "USER")// && server.getClient(fdClient).isNickValid() == true)
+	else if (cmd[0] == "USER" && server.getClient(fdClient).isNickValid() == true)
 	{
 		server.fillClientUser(cmd, fdClient);
 	}

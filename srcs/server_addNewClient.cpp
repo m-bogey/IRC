@@ -1,6 +1,6 @@
 #include "Server.hpp"
 
-int Server::addNewClient(std::vector<pollfd> &fds)
+int Server::addNewClient()
 {
 	int		fdClient;
 	pollfd	clientPoll;
@@ -12,7 +12,7 @@ int Server::addNewClient(std::vector<pollfd> &fds)
 	clientPoll.fd = fdClient;
 	clientPoll.events = POLLIN;
 	clientPoll.revents = 0;
-	fds.push_back(clientPoll); //ajout du fd client a poll
+	_fds.push_back(clientPoll); //ajout du fd client a poll
 	std::cout << "New client connected" << std::endl; // a enlever 
 	return (0);
 }
