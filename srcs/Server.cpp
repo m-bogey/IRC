@@ -35,8 +35,6 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 		close(_fdServer);
 		throw std::runtime_error("Error : creation socket failed");
 	}
-
-	//rendre le socker reutilisable sans delai
 	int opt = 1;
 	if (setsockopt(_fdServer, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) != 0)
 	{
@@ -60,7 +58,10 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 Server::~Server()
 {
 	close(_fdServer);
-	//close les fd de tous les clients ? 
+	for (size_t i = 0; i < _vecClient.size(); ++i)
+	{
+		this->deleteClient(_vecClient[i].getFdClient());
+	}
 }
 
 Server::Server(const Server &other)

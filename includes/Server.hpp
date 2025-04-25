@@ -59,7 +59,7 @@ class	Server
 		//
 
 		//readClient
-		int			getDataFromClient(int fdClient, size_t &i);
+		void		getDataFromClient(int fdClient, size_t &i);
 		void		storeClientData(int fdClient, char *clientInput);
 
 

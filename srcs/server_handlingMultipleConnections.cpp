@@ -37,7 +37,7 @@ int	Server::handlingMultipleConnections()
 			if (input == "EXIT") //a enlever ?
 				break;
 		}
-		if (_fds[1].revents & POLLIN) //socket serveur
+		if (_fds[1].revents & POLLIN)
 		{
 			if (this->addNewClient() == -1)
 				return (-1);
@@ -45,10 +45,7 @@ int	Server::handlingMultipleConnections()
 		if (i >= 2)
 		{
 			if (_fds[i].revents & POLLIN) //sockets client
-			{
-				if (this->getDataFromClient(_fds[i].fd, i) == -1) // catch l'erreur ? -1 ?
-					return (-1);
-			}
+				getDataFromClient(_fds[i].fd, i);
 		}
 		++i;
 	}
