@@ -1,15 +1,12 @@
 #include "commande.hpp"
 
-
-//TODO: gerer si ban ? ERR_BANNEDFROMCHAN (474)
-
 int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 {
 	Client &client = this->getClient(fdClient);
-
 	channel	newChannel;
+	std::map<std::string, channel>::iterator it;
 
-
+	it = this->getMapChannel().find(cmd[1]);
 	//ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 2)
 	{
@@ -23,10 +20,10 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	//ERR_INVITEONLYCHAN (473)
-	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
-			&& this->getMapChannel().find(cmd[1])->second.inviteOnly == true)
+	if (it != this->getMapChannel().end()
+			&& it->second.inviteOnly == true)
 	{
-		if (this->getMapChannel().find(cmd[1])->second.listInvite.find(fdClient) != this->getMapChannel().find(cmd[1])->second.listInvite.end())
+		if (it->second.listInvite.find(fdClient) != it->second.listInvite.end())
 			;
 		else
 		{
@@ -35,17 +32,17 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		}
 	}
 	// ERR_CHANNELISFULL (471)
-	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
-			&& (this->getMapChannel().find(cmd[1])->second.limitNbClients != -1
-			&& this->getMapChannel().find(cmd[1])->second.limitNbClients >= static_cast<int>(this->getMapChannel().find(cmd[1])->second.listClient.size())))
+	if (it != this->getMapChannel().end()
+			&& (it->second.limitNbClients != -1
+			&& it->second.limitNbClients >= static_cast<int>(it->second.listClient.size())))
 	{
 		sendToClient(fdClient, "471", " :Cannot join channel (+l)", cmd[1]);
 		return (-1);
 	}
 	//ERR_BADCHANNELKEY (475)
-	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()
-		&& (this->getMapChannel().find(cmd[1])->second.password != ""
-		&& this->getMapChannel().find(cmd[1])->second.password != cmd[2]))
+	if (it != this->getMapChannel().end()
+		&& (it->second.password != ""
+		&& it->second.password != cmd[2]))
 	{
 		sendToClient(fdClient, "475", " :Channel list is full ", cmd[1]);
 		return (-1);
@@ -56,23 +53,14 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "405", " :You have joined too many channels ", cmd[1]);
 		return (-1);
 	}
-	
-//gerer si client deja present ????????
-	//no such channel ?
-	//toomanytargets ?
-	//bad channel key == cmd[2]
-	// ERR_TOOMANYCHANNELS
-
-	
-	// gerer mdp ?
 	//si existe rejoindre channel
-	if (this->getMapChannel().find(cmd[1]) != this->getMapChannel().end()) // getter a enlever
+	if (it != this->getMapChannel().end()) // getter a enlever
 	{
-		this->getMapChannel().find(cmd[1])->second.listClient.insert(fdClient);
+		it->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
-		channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, "JOIN", this->getMapChannel().find(cmd[1])->first, "");
-		if (this->getMapChannel().find(cmd[1])->second.listInvite.find(fdClient) != this->getMapChannel().find(cmd[1])->second.listInvite.end())
-			this->getMapChannel().find(cmd[1])->second.listClient.erase(fdClient);
+		channelSend(it->second, fdClient, "JOIN", it->first, "");
+		if (it->second.listInvite.find(fdClient) != it->second.listInvite.end())
+			it->second.listInvite.erase(fdClient);
 		// TODO: ve ligne du dessus
 	}
 	//sinon creer channel
@@ -98,9 +86,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	{
 		sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
 	}
-	//std::string response = ":mbogey!mbogey@localhost JOIN " + cmd[1] + "\n\r";
-//	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
-//		std::cout << "11111111111111111111111111111" << std::endl;
+
 
 	printChannels(*this);
 
@@ -119,44 +105,15 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	}
 	if (!nickList.empty() && nickList[nickList.size() - 1] == ' ')
 		nickList.erase(nickList.size() - 1);
-
 	// Type de chan : = public (par défaut ici)
 	std::string prefix = "=";
 	std::string channelName = cmd[1];
 	std::string rplNamReply = " :" + prefix + " " + channelName + " :" + nickList;
 
+	std::cout << "-----------------------------------------> nicklist : " << nickList << std::endl;
 //TODO:
 	sendToClient(fdClient, "353", rplNamReply, this->getClient(fdClient).getNickname());
 	sendToClient(fdClient, "366", " " + channelName + " :End of /NAMES list", this->getClient(fdClient).getNickname());
 
 	return (0);
 }
-
-// quand qq1 connect 001 002
-
-
-
-// 2type de confirmation
-
-// envoyer a toute les personne dans le channel
-// NICKNAME!USRNAME@host JOIN #channel
-
-
-
-
-
-// :nickname!username@host 
-
-
-
-// pour celui qui vient de rejoindre 
-
-// envoyer rpl topic 332 ou  no topic 331
-
-// :nomdusrveur 331 lapersonnequademander #channel :No topic is set
-
-// :nomserveur 332 "la personne qui vient de rejoindre ou topic" #channel :TOPIC
-
-
-// 353
-// :nomserveur 353 nicknam = #channel : @sarah @morgan

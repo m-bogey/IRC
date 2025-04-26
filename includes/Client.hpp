@@ -36,6 +36,7 @@ class	Client
 		std::string		getIp();
 		std::string&	getBuffer();
 		void			setNickname(const std::string &nick);
+		void			setUsername(const std::string &user);
 		void			nickIsValid();
 		void			userIsValid();
 		bool			isNickValid();

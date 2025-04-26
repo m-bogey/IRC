@@ -53,10 +53,12 @@ class	Server
 		void		erasePollFd(int fdClient);
 
 
-		//ajout client
+		//add client
 		int			addNewClient(void);
 		int			connectClientToServer(struct sockaddr_in client);
-		//
+
+		//bot
+		void		initBot(const std::string &nick);
 
 		//readClient
 		void		getDataFromClient(int fdClient, size_t &i);
@@ -81,12 +83,13 @@ class	Server
 		int			invite(std::vector<std::string> &cmd, int fdClient);
 		int			kick(std::vector<std::string> &cmd, int fdClient);
 
+		//NICK
 		void	reportNickchange(int fdClient, std::string cmd, std::string newNick);
 		void	sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick);
 
 
-
-
+		int			bot(std::vector<std::string> &cmd, int fdClient);
+	
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();

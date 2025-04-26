@@ -74,6 +74,11 @@ void	Client::setNickname(const std::string &nick)
 	_nickname = nick;
 }
 
+void	Client::setUsername(const std::string &user)
+{
+	_username = user;
+}
+
 void	Client::nickIsValid()
 {
 	_isNick = true;

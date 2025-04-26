@@ -48,6 +48,12 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 		{
 			server.kick(cmd, fdClient);
 		}
+		if (cmd[0] == "BOT")
+		{
+			server.bot(cmd, fdClient);
+		}
+		if (cmd[0] == "WHO")
+			return ;
 	}
 	//else
 	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
@@ -57,6 +63,8 @@ int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string i
 {
 	int value;
 
+	if (input == "CAP LS 302\r\n")
+		return (-1);
 	if (input.empty() == true || onlySpaces(input) == true) // erreur si que espace ?
 		return (-1);
 	value = parseCommand(input, cmd);
