@@ -1,17 +1,13 @@
 #include "Server.hpp"
-// voir :
-// ERR_WILDTOPLEVEL
-// RPL_AWAY
-// ERR_NOTOPLEVEL
+
 int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 {
-	//Client &client = this->getClient(fdClient);
 	//ERR_TOOMANYTARGETS
 	if (cmd.size() > 3)
 	{
 		sendToClient(fdClient, "407", " :407 recipients", cmd[1]);
 		return (-1);
-	}
+	} 
 	//ERR_NOTEXTTOSEND
 	//ERR_NORECIPIENT
 	if (cmd.size() < 3)
@@ -42,9 +38,9 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			if (*it != fdClient)
 			{
 				relayClientMessage(fdClient, *it, cmd[0], channelName + " " + cmd[2]);
-				//return (0);
 			}
-		}		
+		}
+		return (0);
 	}
 	else
 	{
@@ -56,13 +52,3 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 	sendToClient(fdClient, "401", " :No such nick/channel", cmd[1]);
 	return (-1);
 }
-
-
-
-/*
-	for (size_t j = 0; j < server.getVecClient().size(); j++)
-		{
-			if (server.getVecClient()[j].getFdClient() != fdClient)  
-				send(server.getVecClient()[j].getFdClient(), (*cmd)[0].c_str(), sizeof((*cmd)[0].c_str()), 0);
-		}
-*/

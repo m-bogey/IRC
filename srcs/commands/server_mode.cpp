@@ -19,6 +19,8 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	// ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
 	{
+		if (cmd.size() == 2 && cmd[1][0] == '#')
+			return (-1);
 		sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
 		return (-1);
 	}
@@ -65,7 +67,15 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	else if (cmd[2][1] == 'k')
 	{
 		if (cmd[2][0] == '+')
-			channel.password = cmd[2];
+		{
+			if (cmd.size() > 3)
+				channel.password = cmd[3];
+			else
+			{
+				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+				return (-1);
+			}
+		}
 		else if (cmd[2][0] == '-')
 			channel.password = "";
 	}

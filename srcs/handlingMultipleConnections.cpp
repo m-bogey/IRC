@@ -25,6 +25,12 @@ int	Server::handlingMultipleConnections()
 	serverPoll.revents = 0;
 	_fds.push_back(serverPoll);
 
+	char	ip[20] = "hello";
+	Client newClient(4, ip);
+	newClient.setNickname("bot");
+	newClient.validRegistration();
+	_vecClient.push_back(newClient);
+
 	i = 0;
 	while (true)
 	{
