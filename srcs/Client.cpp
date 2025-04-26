@@ -7,7 +7,7 @@ Client::Client(int fdClient, char *ip) : _fdClient(fdClient), _ipAddress(ip)
 	_nbChannels = 0;
 	_isPass = false;
 	_isNick = false;
-	_registered = false;
+	_isUser = false;
 }
 
 Client::~Client() {}
@@ -27,7 +27,7 @@ Client& Client::operator=(const Client &other)
 		_nickname = other._nickname;
 		_isPass = other._isPass;
 		_isNick = other._isNick;
-		_registered = other._registered;
+		_isNick = other._isUser;
 		_buffer = other._buffer;
 		_ipAddress = other._ipAddress;
 	}
@@ -74,7 +74,7 @@ void	Client::setNickname(const std::string &nick)
 	_nickname = nick;
 }
 
-void	Client::nickisValid()
+void	Client::nickIsValid()
 {
 	_isNick = true;
 }
@@ -84,14 +84,16 @@ bool	Client::isNickValid()
 	return (_isNick);
 }
 
-void	Client::validRegistration()
+void	Client::userIsValid()
 {
-	_registered = true;
+	_isUser = true;
 }
 
 bool	Client::isRegistered()
 {
-	return (_registered);
+	if (_isNick == true && _isUser == true)
+		return (true);
+	return (false);
 }
 
 void Client::printInfoClient() // ENLEVERRRR

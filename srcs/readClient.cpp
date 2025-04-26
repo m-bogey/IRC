@@ -18,7 +18,7 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 	{
 		server.fillClientNick(cmd, fdClient);
 	}
-	else if (cmd[0] == "USER" && server.getClient(fdClient).isNickValid() == true)
+	else if (cmd[0] == "USER" && server.getClient(fdClient).getPass() == true)
 	{
 		server.fillClientUser(cmd, fdClient);
 	}

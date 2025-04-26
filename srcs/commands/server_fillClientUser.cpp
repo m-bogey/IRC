@@ -27,7 +27,7 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	client.getUsername() = cmd[1];
-	client.validRegistration();
+	client.userIsValid();
 	return (0);
 }
 
