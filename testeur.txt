@@ -1,0 +1,6 @@
+PASS c
+NICK ntutu
+USER ututu
+
+JOIN #channel
+INVITE mbogey #channel

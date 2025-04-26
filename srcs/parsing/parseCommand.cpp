@@ -59,7 +59,7 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 bool checkCmdValid(std::string &command)
 {
 	bool		isValid = false;
-	std::string usableCmd[] = {"PASS", "NICK", "USER", "JOIN", "KICK", "INVITE", "TOPIC", "MODE", "PRIVMSG"}; // d'autres ?
+	std::string usableCmd[] = {"PASS", "NICK", "USER", "JOIN", "KICK", "INVITE", "TOPIC", "MODE", "PRIVMSG", "WHO"}; // d'autres ?
 	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
 
 	for (int i = 0; i < size; ++i)

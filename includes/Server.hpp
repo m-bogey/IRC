@@ -80,6 +80,7 @@ class	Server
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
 		int			invite(std::vector<std::string> &cmd, int fdClient);
 		int			kick(std::vector<std::string> &cmd, int fdClient);
+		int			bot(std::vector<std::string> &cmd, int fdClient);
 	
 
 

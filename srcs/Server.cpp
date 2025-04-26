@@ -59,6 +59,15 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 
 Server::~Server()
 {
+	int fd;
+
+	for (size_t i = 0; i < _vecClient.size(); ++i)
+    {
+        fd = _vecClient[i].getFdClient();
+        if (fd != -1)
+            close(fd);
+    }
+    _vecClient.clear(); 
 	close(_fdServer);
 	//close les fd de tous les clients ? 
 }
