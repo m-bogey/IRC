@@ -1,6 +1,6 @@
 #include "Server.hpp"
 
-Server::Server() : _name("IRC_serv"), _password("default")
+Server::Server() : _name("IRC_serv"), _password("default"), _fdBot(-2)
 {
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
@@ -57,20 +57,19 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 
 Server::~Server()
 {
-	int fd;
-
-	for (size_t i = 0; i < _vecClient.size(); ++i)
+//	int fd;
+	/*for (size_t i = 0; i < _vecClient.size(); ++i)
     {
         fd = _vecClient[i].getFdClient();
         if (fd != -1)
             close(fd);
     }
-    _vecClient.clear(); 
-	close(_fdServer);
+    _vecClient.clear(); */
 	for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
 		this->deleteClient(_vecClient[i].getFdClient());
 	}
+	close(_fdServer);
 }
 
 Server::Server(const Server &other)
@@ -106,6 +105,18 @@ void	Server::erasePollFd(int fdClient)
 		}
 	}
 }
+
+void	Server::initBot(void)
+{
+	Client bot(_fdBot, _name.c_str());
+
+	bot.setNickname("Patrick");
+	bot.setUsername("bot");
+	bot.nickIsValid();
+	bot.userIsValid();
+	_vecClient.push_back(bot);
+}
+
 
 void	Server::deleteClient(int fdClient)
 {

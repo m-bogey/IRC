@@ -2,7 +2,7 @@
 
 Client::Client() {}
 
-Client::Client(int fdClient, char *ip) : _fdClient(fdClient), _ipAddress(ip)
+Client::Client(int fdClient, std::string ip) : _fdClient(fdClient), _ipAddress(ip)
 {
 	_nbChannels = 0;
 	_isPass = false;
@@ -87,6 +87,11 @@ void	Client::nickIsValid()
 bool	Client::isNickValid()
 {
 	return (_isNick);
+}
+
+bool	Client::isUserValid()
+{
+	return (_isUser);
 }
 
 void	Client::userIsValid()

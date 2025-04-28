@@ -2,10 +2,6 @@
 
 int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 {
-	// la personne qui invite doit etre admin
-	// le channel doit exister
-	// le nickname doit exister
-
 	//ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
 	{
@@ -61,10 +57,16 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 
-
-	itmap->second.listInvite.insert(getFdClientByNickName(nickName));
-	relayClientMessage(fdClient, getFdClientByNickName(nickName), cmd[0], nickName + " " + channelName);
+	if (nickName != "Patrick")
+	{
+		itmap->second.listInvite.insert(getFdClientByNickName(nickName));
+		relayClientMessage(fdClient, getFdClientByNickName(nickName), cmd[0], nickName + " " + channelName);
+	}
 	relayClientMessage(fdClient, fdClient, cmd[0], nickName + " " + channelName);
-	
+	if (nickName == "Patrick")
+	{
+		itmap->second.listClient.insert(_fdBot);
+		this->sendInfoToChannels(itmap->second, _fdBot, "JOIN", channelName);
+	}	
 	return (0);
 }

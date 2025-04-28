@@ -25,7 +25,7 @@ class	Client
 
 	public :
 
-		Client(int fdClient, char *ip);
+		Client(int fdClient, std::string ip);
 		~Client();
 		Client(const Client &other);
 		Client&	operator=(const Client &other);
@@ -40,6 +40,7 @@ class	Client
 		void			nickIsValid();
 		void			userIsValid();
 		bool			isNickValid();
+		bool			isUserValid();
 		bool			getPass();
 		void			setPass();
 		bool			isRegistered();

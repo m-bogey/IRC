@@ -33,6 +33,7 @@ class	Server
 		std::vector<pollfd>		_fds;
 		int						_port;
 		std::string				_password;
+		int						_fdBot;
 		std::vector<Client>		_vecClient;
 		std::map<std::string, channel>	_mapChannel;
 
@@ -56,9 +57,6 @@ class	Server
 		//add client
 		int			addNewClient(void);
 		int			connectClientToServer(struct sockaddr_in client);
-
-		//bot
-		void		initBot(const std::string &nick);
 
 		//readClient
 		void		getDataFromClient(int fdClient, size_t &i);
@@ -88,7 +86,11 @@ class	Server
 		void	sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick);
 
 
-		int			bot(std::vector<std::string> &cmd, int fdClient);
+		//bot
+		void	initBot(void);
+		int		bot(std::vector<std::string> &cmd, int fdClient);
+		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
+		int		isBotInChan(const std::string channelName);
 	
 		void		printVecClient();
 

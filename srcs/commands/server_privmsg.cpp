@@ -32,7 +32,11 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			sendToClient(fdClient, "404", " :Cannot send to channel", channelName);
 			return (-1);
 		}
-		std::string test = cmd[2] + "\n\r";
+		if (cmd[2][0] == '!' || (cmd[2][0] == ':' && cmd[2][1] == '!'))
+		{
+			this->callPatrick(fdClient, cmd[2], channelName);
+			return (0);
+		}
 		for (it = chanMap[channelName].listClient.begin(); it != chanMap[channelName].listClient.end(); ++it)
 		{
 			if (*it != fdClient)
@@ -44,9 +48,14 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 	}
 	else
 	{
-		std::string	nickName = cmd[1];
-		relayClientMessage(fdClient, this->getFdClientByNickName(nickName), cmd[0], nickName + " " + cmd[2]);
-		return (0);
+		if (cmd[1] == "Patrick")
+			sendToClient(fdClient, "ERROR", " :You cannot send private message to Patrick", "");
+		else
+		{
+			std::string	nickName = cmd[1];
+			relayClientMessage(fdClient, this->getFdClientByNickName(nickName), cmd[0], nickName + " " + cmd[2]);
+			return (0);
+		}
 	}
 	//ERR_NOSUCHNICK
 	sendToClient(fdClient, "401", " :No such nick/channel", cmd[1]);

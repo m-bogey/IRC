@@ -27,6 +27,7 @@ SRCS = main.cpp \
 	   replies/server_sendToClient.cpp \
 	   replies/server_relayClientMessage.cpp \
 	   replies/server_channelSend.cpp \
+	   bot/server_callPatrick.cpp \
 	
 SRC = $(addprefix srcs/, $(SRCS))
 

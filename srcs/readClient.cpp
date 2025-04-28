@@ -4,7 +4,7 @@
 int	onlySpaces(std::string &input);
 int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string input, int fdClient);
 
-void read_client(Server &server, std::string input, int fdClient) //passer en void ?
+void read_client(Server &server, std::string input, int fdClient)
 {
 	std::vector<std::string>	cmd;
 
@@ -47,10 +47,6 @@ void read_client(Server &server, std::string input, int fdClient) //passer en vo
 		if (cmd[0] == "KICK")
 		{
 			server.kick(cmd, fdClient);
-		}
-		if (cmd[0] == "BOT")
-		{
-			server.bot(cmd, fdClient);
 		}
 		if (cmd[0] == "WHO")
 			return ;

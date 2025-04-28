@@ -4,16 +4,6 @@ std::vector<std::string> splitCommandIfNecessary(std::string clientInput);
 
 //ENLEVER
 void	printStr(std::string str);
-void	Server::initBot(const std::string &nick)
-{
-	Client bot(4, "127.0.0.1");
-
-	bot.setNickname(nick);
-	bot.setUsername("bot");
-	bot.nickIsValid();
-	bot.userIsValid();
-	_vecClient.push_back(bot);
-}
 
 int	Server::handlingMultipleConnections()
 {
@@ -35,6 +25,7 @@ int	Server::handlingMultipleConnections()
 	serverPoll.revents = 0;
 	_fds.push_back(serverPoll);
 
+	this->initBot();
 	i = 0;
 	while (true)
 	{

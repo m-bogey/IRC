@@ -7,6 +7,8 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 {
 	Client &client = this->getClient(fdClient);
 
+	std::cout << "USER = " << client.getUsername() << std::endl;
+	std::cout << "fdclient = " << fdClient << std::endl;
 	if (client.getUsername().empty() == false)
 	{
 		sendToClient(fdClient, "462", " :Unauthorized command (already registered)", "");

@@ -18,6 +18,4 @@ int	Server::bot(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "442", " :You're not on that channel", cmd[1]);
 		return (-1);
 	}
-	joinChannel(cmd, fdClient);
-	return (0);
 }
