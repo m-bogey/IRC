@@ -1,12 +1,14 @@
 #include "Server.hpp"
 
-//static bool	isUserValid(const std::string &username);
-//static bool	isCharValid(char c); //a changer
+static bool	isUserValid(const std::string &username);
+static bool	isCharValid(char c);
 
 int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 {
 	Client &client = this->getClient(fdClient);
 
+	std::cout << "USER = " << client.getUsername() << std::endl;
+	std::cout << "fdclient = " << fdClient << std::endl;
 	if (client.getUsername().empty() == false)
 	{
 		sendToClient(fdClient, "462", " :Unauthorized command (already registered)", "");
@@ -17,12 +19,21 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "461", " :Not enough parameters", cmd[0]);
 		return (-1);
 	}
+	if (isUserValid(cmd[1]) == false)
+	{
+		sendToClient(fdClient, "ERROR", " :Syntax incorrect", cmd[0]);
+	}
+	if (cmd[1].size() > 20)
+	{
+		sendToClient(fdClient, "ERROR", " :Username can't exceed 20 characters", cmd[0]);
+		return (-1);
+	}
 	client.getUsername() = cmd[1];
-	client.validRegistration();
+	client.userIsValid();
 	return (0);
 }
 
-/*static bool	isUserValid(const std::string &username)
+static bool	isUserValid(const std::string &username)
 {
 	for (size_t i = 0; i < username.size(); ++i)
 	{
@@ -30,21 +41,11 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 			return (false);
 	}
 	return (true);
-}*/
+}
 
-
-/*static bool		isCharValid(char c) //a changer
+static bool isCharValid(char c)
 {
-    // Vérifier si le caractère appartient à l'une des plages autorisées
-    if ((c >= 0x01 && c <= 0x09) ||   // Plage %x01-09
-        (c >= 0x0B && c <= 0x0C) ||   // Plage %x0B-0C
-        (c >= 0x0E && c <= 0x1F) ||   // Plage %x0E-1F
-        (c >= 0x21 && c <= 0x3F) ||   // Plage %x21-3F
-        (c >= 0x41 && c <= 0xFF)) {   // Plage %x41-FF
-        return (true); // Le caractère est valide
-    }
-    return (false); // Le caractère est invalide
-}*/
-
-
-
+    if (c == ':' || c == '\0' || c == ' ' || c == '\r' || c == '\n' || c == '@')
+        return (false);
+    return (true);
+}

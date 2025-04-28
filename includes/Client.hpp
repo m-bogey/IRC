@@ -17,7 +17,7 @@ class	Client
 		std::string			_nickname;
 		bool				_isPass;
 		bool				_isNick;
-		bool				_registered;
+		bool				_isUser;
 		std::string			_buffer;
 		std::string			_ipAddress;
 		int					_nbChannels;
@@ -25,8 +25,7 @@ class	Client
 
 	public :
 
-
-		Client(int fdClient, char *ip);
+		Client(int fdClient, std::string ip);
 		~Client();
 		Client(const Client &other);
 		Client&	operator=(const Client &other);
@@ -37,16 +36,17 @@ class	Client
 		std::string		getIp();
 		std::string&	getBuffer();
 		void			setNickname(const std::string &nick);
-		void			nickisValid();
+		void			setUsername(const std::string &user);
+		void			nickIsValid();
+		void			userIsValid();
 		bool			isNickValid();
+		bool			isUserValid();
 		bool			getPass();
 		void			setPass();
-		void			validRegistration();
 		bool			isRegistered();
 		void			printInfoClient();
 		int				getNbChannel();
 		void			setNbChannel(int n);
-
 };
 
 #endif

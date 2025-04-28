@@ -18,6 +18,3 @@ int	Server::sendToClient(int fdClient, const std::string &error, const std::stri
 	}
 	return (0);
 }
-
-//	response = ":" + _name + " " + error + " " + target + message + "\n\r";
-//response = ":" + _name + " " + error + " " + target + " " + content + message + "\n\r";

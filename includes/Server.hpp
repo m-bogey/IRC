@@ -33,6 +33,7 @@ class	Server
 		std::vector<pollfd>		_fds;
 		int						_port;
 		std::string				_password;
+		int						_fdBot;
 		std::vector<Client>		_vecClient;
 		std::map<std::string, channel>	_mapChannel;
 
@@ -53,13 +54,12 @@ class	Server
 		void		erasePollFd(int fdClient);
 
 
-		//ajout client
+		//add client
 		int			addNewClient(void);
 		int			connectClientToServer(struct sockaddr_in client);
-		//
 
 		//readClient
-		int			getDataFromClient(int fdClient, size_t &i);
+		void		getDataFromClient(int fdClient, size_t &i);
 		void		storeClientData(int fdClient, char *clientInput);
 
 
@@ -80,17 +80,24 @@ class	Server
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
 		int			invite(std::vector<std::string> &cmd, int fdClient);
 		int			kick(std::vector<std::string> &cmd, int fdClient);
-		int			bot(std::vector<std::string> &cmd, int fdClient);
+
+		//NICK
+		void	reportNickchange(int fdClient, std::string cmd, std::string newNick);
+		void	sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick);
+
+
+		//bot
+		void	initBot(void);
+		int		bot(std::vector<std::string> &cmd, int fdClient);
+		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
+		int		isBotInChan(const std::string channelName);
 	
-
-
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();
 		std::map<std::string, channel>&	getMapChannel();
 };
 
-int	handlingMultipleConnections(Server &server);
 void read_client(Server &server, std::string input, int fdClient);
 int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------

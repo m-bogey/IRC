@@ -25,12 +25,7 @@ int	Server::handlingMultipleConnections()
 	serverPoll.revents = 0;
 	_fds.push_back(serverPoll);
 
-	char	ip[20] = "hello";
-	Client newClient(4, ip);
-	newClient.setNickname("bot");
-	newClient.validRegistration();
-	_vecClient.push_back(newClient);
-
+	this->initBot();
 	i = 0;
 	while (true)
 	{
@@ -43,7 +38,7 @@ int	Server::handlingMultipleConnections()
 			if (input == "EXIT") //a enlever ?
 				break;
 		}
-		if (_fds[1].revents & POLLIN) //socket serveur
+		if (_fds[1].revents & POLLIN)
 		{
 			if (this->addNewClient() == -1)
 				return (-1);
@@ -51,10 +46,7 @@ int	Server::handlingMultipleConnections()
 		if (i >= 2)
 		{
 			if (_fds[i].revents & POLLIN) //sockets client
-			{
-				if (this->getDataFromClient(_fds[i].fd, i) == -1) // catch l'erreur ? -1 ?
-					return (-1);
-			}
+				getDataFromClient(_fds[i].fd, i);
 		}
 		++i;
 	}
