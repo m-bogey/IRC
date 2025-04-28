@@ -10,9 +10,25 @@
 
 // [MODE] [nom channel] [-x]
 
+// 324
 
+#include <string>
 
+std::string getParam(channel chan)
+{
+	std::string res;
 
+	res = "+";
+	if (chan.inviteOnly == true)
+		res += "i";
+	if (chan.restrict_topic == true)
+		res += "t";
+	if (chan.password != "")
+		res += "k";
+	if (chan.limitNbClients != -1)
+		res += "l";
+	return (res);
+}
 
 int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
@@ -20,7 +36,11 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	if (cmd.size() < 3)
 	{
 		if (cmd.size() == 2 && cmd[1][0] == '#')
+		{
+			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
+			channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, cmd[0], cmd[0], param);
 			return (-1);
+		}
 		sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
 		return (-1);
 	}
@@ -44,7 +64,9 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	//RPL_CHANNELMDEIS
 	if (cmd[2].length() != 2)
 	{
-		sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
+		std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
+		channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, cmd[0], cmd[0], "+t");
+		//sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
     	return (-1);
 	}
 

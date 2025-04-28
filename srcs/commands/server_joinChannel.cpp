@@ -34,7 +34,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	// ERR_CHANNELISFULL (471)
 	if (it != this->getMapChannel().end()
 			&& (it->second.limitNbClients != -1
-			&& it->second.limitNbClients >= static_cast<int>(it->second.listClient.size())))
+			&& it->second.limitNbClients <= static_cast<int>(it->second.listClient.size())))
 	{
 		sendToClient(fdClient, "471", " :Cannot join channel (+l)", cmd[1]);
 		return (-1);
