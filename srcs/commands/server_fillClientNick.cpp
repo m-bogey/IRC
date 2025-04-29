@@ -107,12 +107,12 @@ void	Server::reportNickchange(int fdClient, std::string cmd, std::string newNick
 		for (it = chan->second.listClient.begin(); it != chan->second.listClient.end(); ++it)
 		{
 			if (*it == fdClient)
-				this->sendInfoToChannels(chan->second, fdClient, cmd, newNick);
+				this->sendInfoToChannel(chan->second, fdClient, cmd, newNick);
 		}
 	}
 }
 
-void	Server::sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick)
+void	Server::sendInfoToChannel(channel &chan, int fdClient, std::string cmd, std::string content)
 {
 	std::set<int>::iterator it;
 
@@ -120,7 +120,7 @@ void	Server::sendInfoToChannels(channel &chan, int fdClient, std::string cmd, st
 	{
 		if (*it != fdClient)
 		{
-			this->relayClientMessage(fdClient, *it, cmd, newNick);
+			this->relayClientMessage(fdClient, *it, cmd, content);
 		}
 	}
 }

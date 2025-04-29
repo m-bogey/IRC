@@ -50,7 +50,9 @@ void read_client(Server &server, std::string input, int fdClient)
 		}
 		if (cmd[0] == "WHO")
 			return ;
+		std::cout << "error 000\r\n";
 	}
+	std::cout << "error 404\r\n fd client : "<< fdClient << " = " << server.getClient(fdClient).isRegistered() << std::endl;
 	//else
 	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
 }

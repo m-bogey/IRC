@@ -6,7 +6,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	channel	newChannel;
 	std::map<std::string, channel>::iterator it;
 
-	it = this->getMapChannel().find(cmd[1]);
+	it = _mapChannel.find(cmd[1]);
 	//ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 2)
 	{
@@ -20,7 +20,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	//ERR_INVITEONLYCHAN (473)
-	if (it != this->getMapChannel().end()
+	if (it != _mapChannel.end()
 			&& it->second.inviteOnly == true)
 	{
 		if (it->second.listInvite.find(fdClient) != it->second.listInvite.end())
@@ -32,7 +32,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		}
 	}
 	// ERR_CHANNELISFULL (471)
-	if (it != this->getMapChannel().end()
+	if (it != _mapChannel.end()
 			&& (it->second.limitNbClients != -1
 			&& it->second.limitNbClients <= static_cast<int>(it->second.listClient.size())))
 	{
@@ -40,7 +40,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	//ERR_BADCHANNELKEY (475)
-	if (it != this->getMapChannel().end()
+	if (it != _mapChannel.end()
 		&& (it->second.password != ""
 		&& it->second.password != cmd[2]))
 	{
@@ -54,7 +54,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	//si existe rejoindre channel
-	if (it != this->getMapChannel().end()) // getter a enlever
+	if (it != _mapChannel.end()) // getter a enlever
 	{
 		it->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
@@ -66,15 +66,15 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	//sinon creer channel
 	else
 	{
-		this->getMapChannel()[cmd[1]] = newChannel;
-		this->getMapChannel().find(cmd[1])->second.listClient.insert(fdClient);
-		this->getMapChannel().find(cmd[1])->second.listAdmin.insert(fdClient);
-		this->getMapChannel().find(cmd[1])->second.creator = fdClient;
-		this->getMapChannel().find(cmd[1])->second.inviteOnly = false;
-		this->getMapChannel().find(cmd[1])->second.limitNbClients = -1;
-		this->getMapChannel().find(cmd[1])->second.restrict_topic = true;
+		_mapChannel[cmd[1]] = newChannel;
+		_mapChannel.find(cmd[1])->second.listClient.insert(fdClient);
+		_mapChannel.find(cmd[1])->second.listAdmin.insert(fdClient);
+		_mapChannel.find(cmd[1])->second.creator = fdClient;
+		_mapChannel.find(cmd[1])->second.inviteOnly = false;
+		_mapChannel.find(cmd[1])->second.limitNbClients = -1;
+		_mapChannel.find(cmd[1])->second.restrict_topic = true;
 		if (cmd.size() > 2)
-			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
+			_mapChannel.find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
 		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
 	}
@@ -91,7 +91,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	printChannels(*this);
 
 	// RPL_NAMREPLY (353) + RPL_ENDOFNAMES (366)
-	channel &chan = this->getMapChannel().find(cmd[1])->second;
+	channel &chan = _mapChannel.find(cmd[1])->second;
 
 	std::string nickList = "";
 	for (std::set<int>::iterator it = chan.listClient.begin(); it != chan.listClient.end(); ++it)

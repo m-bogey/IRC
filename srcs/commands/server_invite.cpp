@@ -66,7 +66,7 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 	if (nickName == "Patrick")
 	{
 		itmap->second.listClient.insert(_fdBot);
-		this->sendInfoToChannels(itmap->second, _fdBot, "JOIN", channelName);
+		this->sendInfoToChannel(itmap->second, _fdBot, "JOIN", channelName);
 	}	
 	return (0);
 }

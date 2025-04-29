@@ -97,7 +97,7 @@ Server	&Server::operator=(const Server &other)
 
 void	Server::erasePollFd(int fdClient)
 {
-	for (size_t i = 0; i < _vecClient.size(); ++i)
+	for (size_t i = 0; i < _fds.size(); ++i)
 	{
 		if (_fds[i].fd == fdClient)
 		{

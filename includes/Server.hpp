@@ -83,7 +83,7 @@ class	Server
 
 		//NICK
 		void	reportNickchange(int fdClient, std::string cmd, std::string newNick);
-		void	sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick);
+		void	sendInfoToChannel(channel &chan, int fdClient, std::string cmd, std::string content);
 
 
 		//bot
@@ -91,11 +91,12 @@ class	Server
 		int		bot(std::vector<std::string> &cmd, int fdClient);
 		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
 		int		isBotInChan(const std::string channelName);
-	
+		void	draw(int fdClient, const std::string &channelName);
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();
 		std::map<std::string, channel>&	getMapChannel();
+		channel&	findChannelByName(const std::string &channelName);
 };
 
 void read_client(Server &server, std::string input, int fdClient);

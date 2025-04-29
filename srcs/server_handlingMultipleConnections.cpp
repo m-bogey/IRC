@@ -25,12 +25,14 @@ int	Server::handlingMultipleConnections()
 	serverPoll.revents = 0;
 	_fds.push_back(serverPoll);
 
-	this->initBot();
+	// this->initBot();
 	i = 0;
 	while (true)
 	{
 		if (i >= _fds.size())
 			i = 0;
+		std::cout <<  _fds.size() << std::endl;
+		// std::cout << "boucle: " << i  << std::endl;
 		poll(_fds.data(), _fds.size(), -1); // a protéger ?
 		if (_fds[0].revents & POLLIN) 
 		{
@@ -45,6 +47,7 @@ int	Server::handlingMultipleConnections()
 		}
 		if (i >= 2)
 		{
+			 std::cout << "fd open: " << i << std::endl;
 			if (_fds[i].revents & POLLIN) //sockets client
 				getDataFromClient(_fds[i].fd, i);
 		}
