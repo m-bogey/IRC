@@ -25,7 +25,7 @@ int	Server::handlingMultipleConnections()
 	serverPoll.revents = 0;
 	_fds.push_back(serverPoll);
 
-	this->initBot();
+	//this->initBot();
 	i = 0;
 	while (true)
 	{

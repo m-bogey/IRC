@@ -50,9 +50,10 @@ void read_client(Server &server, std::string input, int fdClient)
 		}
 		if (cmd[0] == "WHO")
 			return ;
+		std::cout << "is registered = "<< server.getClient(fdClient).isRegistered()  << std::endl;
 	}
-	//else
-	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
+	else
+		server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
 }
 
 int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string input, int fdClient)

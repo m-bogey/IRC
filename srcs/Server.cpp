@@ -57,19 +57,19 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 
 Server::~Server()
 {
-//	int fd;
-	/*for (size_t i = 0; i < _vecClient.size(); ++i)
+	int fd;
+	for (size_t i = 0; i < _vecClient.size(); ++i)
     {
         fd = _vecClient[i].getFdClient();
         if (fd != -1)
             close(fd);
     }
-    _vecClient.clear(); */
-	for (size_t i = 0; i < _vecClient.size(); ++i)
+    _vecClient.clear(); 
+	/*for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
 		this->deleteClient(_vecClient[i].getFdClient());
 	}
-	close(_fdServer);
+	close(_fdServer);*/
 }
 
 Server::Server(const Server &other)
@@ -97,7 +97,7 @@ Server	&Server::operator=(const Server &other)
 
 void	Server::erasePollFd(int fdClient)
 {
-	for (size_t i = 0; i < _vecClient.size(); ++i)
+	for (size_t i = 0; i < _fds.size(); ++i)
 	{
 		if (_fds[i].fd == fdClient)
 		{

@@ -23,7 +23,7 @@ int main(int ac, char **av)
 		if (parsing(ac, av) == -1)
 			return (1);
 		// Setup signal handler pour SIGINT (Ctrl+C)
-    	signal(SIGINT, signalHandler);
+//    	signal(SIGINT, signalHandler);
 		
 		server = new Server(atol(av[1]), av[2]);
 

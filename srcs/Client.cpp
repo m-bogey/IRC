@@ -96,11 +96,16 @@ bool	Client::isUserValid()
 
 void	Client::userIsValid()
 {
+	std::cout << "Username validated" << std::endl;
 	_isUser = true;
 }
 
 bool	Client::isRegistered()
 {
+	std::cout << "FD DU CLIENT = " << _fdClient << std::endl;
+	std::cout << "NICK = " << _isNick << std::endl;
+	std::cout << "USER = " << _isUser << std::endl;
+	std::cout << "username = " << _username << std::endl;
 	if (_isNick == true && _isUser == true)
 		return (true);
 	return (false);

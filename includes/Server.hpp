@@ -91,6 +91,7 @@ class	Server
 		int		bot(std::vector<std::string> &cmd, int fdClient);
 		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
 		int		isBotInChan(const std::string channelName);
+		int		parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds);
 	
 		void		printVecClient();
 
