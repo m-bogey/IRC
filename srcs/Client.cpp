@@ -8,6 +8,7 @@ Client::Client(int fdClient, std::string ip) : _fdClient(fdClient), _ipAddress(i
 	_isPass = false;
 	_isNick = false;
 	_isUser = false;
+	_isRegistered = false;
 }
 
 Client::~Client() {}
@@ -27,7 +28,8 @@ Client& Client::operator=(const Client &other)
 		_nickname = other._nickname;
 		_isPass = other._isPass;
 		_isNick = other._isNick;
-		_isNick = other._isUser;
+		_isUser = other._isUser;
+		_isRegistered = other._isRegistered;
 		_buffer = other._buffer;
 		_ipAddress = other._ipAddress;
 	}
@@ -102,13 +104,17 @@ void	Client::userIsValid()
 
 bool	Client::isRegistered()
 {
-	std::cout << "FD DU CLIENT = " << _fdClient << std::endl;
-	std::cout << "NICK = " << _isNick << std::endl;
-	std::cout << "USER = " << _isUser << std::endl;
-	std::cout << "username = " << _username << std::endl;
-	if (_isNick == true && _isUser == true)
-		return (true);
-	return (false);
+	return (_isRegistered == true);
+}
+
+bool	Client::getRegistration()
+{
+	return (_isRegistered);
+}
+
+void	Client::setRegistration()
+{
+	_isRegistered = true;
 }
 
 void Client::printInfoClient() // ENLEVERRRR

@@ -72,11 +72,6 @@ Server::~Server()
 	close(_fdServer);*/
 }
 
-Server::Server(const Server &other)
-{
-	*this = other;
-}
-
 std::vector<Client>& Server::getVecClient()
 {
 	return (_vecClient);
@@ -85,14 +80,6 @@ std::vector<Client>& Server::getVecClient()
 std::map<std::string, channel>&	Server::getMapChannel()
 {
 	return (_mapChannel);
-}
-
-Server	&Server::operator=(const Server &other)
-{
-	(void)other;
-	return (*this);
-	//copier toutes les valeurs
-	//lancer le serveur aussi ??
 }
 
 void	Server::erasePollFd(int fdClient)
@@ -149,6 +136,26 @@ void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA
 	{
 		_vecClient[i].printInfoClient();
 	}
+}
+
+void	Server::validRegistration(int fdClient)
+{
+	Client &client = this->getClient(fdClient);
+
+	if (client.getRegistration() == true)
+		return ;
+	if (client.isNickValid() == true && client.isUserValid() == true)
+		client.setRegistration();
+}
+
+void	Server::welcomeUser(Client &client)
+{
+	std::string	prefix = ":" + client.getNickname() + "!" + client.getUsername() + "@" + client.getIp();
+	std::string response = "Welcome to the Internet Relay Network" + prefix + "\n" +
+		"Your host is " + _name + ", running version 1.42\n" +
+		"This server was created 01/04/2025" +
+		_name + " 1.42 itkol";
+//	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
 }
 
 int	Server::getFdClientByNickName(std::string nickName)

@@ -34,15 +34,15 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	// ERR_CHANNELISFULL (471)
 	if (it != this->getMapChannel().end()
 			&& (it->second.limitNbClients != -1
-			&& it->second.limitNbClients <= static_cast<int>(it->second.listClient.size())))
+				&& it->second.limitNbClients <= static_cast<int>(it->second.listClient.size())))
 	{
 		sendToClient(fdClient, "471", " :Cannot join channel (+l)", cmd[1]);
 		return (-1);
 	}
 	//ERR_BADCHANNELKEY (475)
 	if (it != this->getMapChannel().end()
-		&& (it->second.password != ""
-		&& it->second.password != cmd[2]))
+			&& (it->second.password != ""
+				&& it->second.password != cmd[2]))
 	{
 		sendToClient(fdClient, "475", " :Channel list is full ", cmd[1]);
 		return (-1);
@@ -62,6 +62,14 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		if (it->second.listInvite.find(fdClient) != it->second.listInvite.end())
 			it->second.listInvite.erase(fdClient);
 		// TODO: ve ligne du dessus
+		if (it->second.topic.empty() == false)
+		{
+			sendToClient(fdClient, "332", " :" + newChannel.topic, cmd[1]);
+		}
+		else
+		{
+			sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
+		}
 	}
 	//sinon creer channel
 	else
@@ -77,16 +85,15 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
 		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
+		if (newChannel.topic.empty() == false)
+		{
+			sendToClient(fdClient, "332", " :" + newChannel.topic, cmd[1]);
+		}
+		else
+		{
+			sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
+		}
 	}
-	if (newChannel.topic.empty() == false)
-	{
-		sendToClient(fdClient, "332", " :" + newChannel.topic, cmd[1]);
-	}
-	else
-	{
-		sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
-	}
-
 
 	printChannels(*this);
 
@@ -111,7 +118,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	std::string rplNamReply = " :" + prefix + " " + channelName + " :" + nickList;
 
 	std::cout << "-----------------------------------------> nicklist : " << nickList << std::endl;
-//TODO:
+	//TODO:
 	sendToClient(fdClient, "353", rplNamReply, this->getClient(fdClient).getNickname());
 	sendToClient(fdClient, "366", " " + channelName + " :End of /NAMES list", this->getClient(fdClient).getNickname());
 

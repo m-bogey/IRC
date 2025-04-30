@@ -40,8 +40,8 @@ class	Server
 	public :
 		Server();
 		Server(int port, const std::string &password);
-		Server(const Server &other);
-		Server	&operator=(const Server &other);
+		//Server(const Server &other);
+	//	Server	&operator=(const Server &other);
 		~Server();
 
 		//method
@@ -59,9 +59,10 @@ class	Server
 		int			connectClientToServer(struct sockaddr_in client);
 
 		//readClient
+		//
+		void		validRegistration(int fdClient);
 		void		getDataFromClient(int fdClient, size_t &i);
 		void		storeClientData(int fdClient, char *clientInput);
-
 
 		int			sendToClient(int fdClient, const std::string &error, const std::string &message, 
 				const std::string &content);
@@ -69,6 +70,8 @@ class	Server
 		int			relayClientMessage(int fdClient, int target, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
 		int			channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
+
+		void		welcomeUser(Client &client);
 
 		//COMMANDS
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
@@ -92,7 +95,7 @@ class	Server
 		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
 		int		isBotInChan(const std::string channelName);
 		int		parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds);
-	
+
 		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();
