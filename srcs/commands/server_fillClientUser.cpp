@@ -1,25 +1,23 @@
 #include "Server.hpp"
 
-static bool	isUserValid(const std::string &username);
+static bool	isUsernameValid(const std::string &username);
 static bool	isCharValid(char c);
 
 int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 {
 	Client &client = this->getClient(fdClient);
 
-	std::cout << "USER = " << client.getUsername() << std::endl;
-	std::cout << "fdclient = " << fdClient << std::endl;
-	if (client.getUsername().empty() == false)
+/*	if (client.getUsername().empty() == false)
 	{
 		sendToClient(fdClient, "462", " :Unauthorized command (already registered)", "");
 		return (-1);
-	}
+	}*/
 	if (cmd.size() < 2)
 	{
 		sendToClient(fdClient, "461", " :Not enough parameters", cmd[0]);
 		return (-1);
 	}
-	if (isUserValid(cmd[1]) == false)
+	if (isUsernameValid(cmd[1]) == false)
 	{
 		sendToClient(fdClient, "ERROR", " :Syntax incorrect", cmd[0]);
 	}
@@ -33,7 +31,7 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 	return (0);
 }
 
-static bool	isUserValid(const std::string &username)
+static bool	isUsernameValid(const std::string &username)
 {
 	for (size_t i = 0; i < username.size(); ++i)
 	{

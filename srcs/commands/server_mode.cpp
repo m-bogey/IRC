@@ -124,8 +124,8 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		}
 		else
 		{
-			// Le client avec le nickname donné n’existe pas
-			std::cerr << "Client " << targetNickname << " introuvable." << std::endl;
+			sendToClient(fdClient, "441", " :They aren't on that channel", cmd[3] + " " + cmd[1]);
+			return (-1);
 		}
 	}
 	else if (cmd[2][1] == 'l')

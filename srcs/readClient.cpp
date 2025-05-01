@@ -22,7 +22,8 @@ void read_client(Server &server, std::string input, int fdClient)
 	{
 		server.fillClientUser(cmd, fdClient);
 	}
-	else if (server.getClient(fdClient).isRegistered() == true) //mettre else if
+	server.validRegistration(fdClient);
+	if (server.getClient(fdClient).isRegistered() == true) //mettre else if
 	{
 		if (cmd[0] == "JOIN")
 		{
@@ -51,8 +52,6 @@ void read_client(Server &server, std::string input, int fdClient)
 		if (cmd[0] == "WHO")
 			return ;
 	}
-	//else
-	//	server.sendToClient(fdClient, "ERROR", " :You must be registered to enter basic command", "");
 }
 
 int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string input, int fdClient)

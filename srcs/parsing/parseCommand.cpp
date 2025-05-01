@@ -1,18 +1,5 @@
 #include "Server.hpp"
 
-/*std::string trimEnd(std::string &str) 
-{
-    std::string::size_type i = str.length() - 1;
-  
-	while (std::isspace(str[i]))
-	{
-		if (str[i] != '\n')
-			str.erase(i, 1);
-      i--;
-    }
-  return (str);
-}
-*/
 bool checkCmdValid(std::string &command);
 
 int parseCommand(std::string &input, std::vector<std::string> &cmd)
@@ -21,7 +8,6 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 
 	if (input[0] == ' ')
 		return (-1); 
-//	input = trimEnd(input);
 	for (size_t i = 0; i < input.size(); ++i)
 	{
 		if (input[i] != ' ' && input[i] != '\n'  && input[i] != '\r' && isspace(input[i]) && word[0] != ':') //\n et word empty
@@ -52,7 +38,6 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 	}
 	if (checkCmdValid(cmd[0]) == false)
 		return (-2);
-//	printVector(cmd); // ENLEVER
 	return (0);
 }
 

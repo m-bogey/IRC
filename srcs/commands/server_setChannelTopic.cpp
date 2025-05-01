@@ -45,6 +45,12 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 			std::string tmp = cmd[2];
 			if (tmp[0] == ':')
 				tmp.erase(0, 1);
+			/*for (size_t i = 0; i < tmp.size(); ++i)
+			{
+				if (tmp[i] == '\r')
+					tmp.resize(tmp.size() - 1);
+			}
+			tmp.resize(tmp.size() - 1);*/
 			chan.topic = tmp;
 		}
 		this->channelSend(chan, fdClient, cmd[0], cmd[1], cmd[2]); //mettre les 2 points ? 
