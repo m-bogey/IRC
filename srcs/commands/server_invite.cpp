@@ -56,7 +56,6 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
 		return (-1);
 	}
-
 	if (nickName != "Patrick")
 	{
 		itmap->second.listInvite.insert(getFdClientByNickName(nickName));

@@ -28,8 +28,8 @@ class	Client
 
 		Client(int fdClient, std::string ip);
 		~Client();
-		Client(const Client &other);
-		Client&	operator=(const Client &other);
+//		Client(const Client &other);
+//		Client&	operator=(const Client &other);
 
 		int				getFdClient();
 		std::string&	getUsername();

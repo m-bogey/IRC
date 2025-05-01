@@ -13,7 +13,7 @@ Client::Client(int fdClient, std::string ip) : _fdClient(fdClient), _ipAddress(i
 
 Client::~Client() {}
 
-Client::Client(const Client &other)
+/*Client::Client(const Client &other)
 {
     *this = other;
 }
@@ -34,7 +34,7 @@ Client& Client::operator=(const Client &other)
 		_ipAddress = other._ipAddress;
 	}
 	return *this;
-}
+}*/
 
 int Client::getFdClient()
 {

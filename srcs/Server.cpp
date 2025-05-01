@@ -24,7 +24,7 @@ Server::Server() : _name("IRC_serv"), _password("default"), _fdBot(-2)
 	std::cout << "Listening on port : " << 8080 << std::endl;
 }
 
-Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(port) , _password(password)
+Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(port) , _password(password), _fdBot(-2)
 {
 	_addrServer.sin_family = AF_INET;
 	_addrServer.sin_addr.s_addr = INADDR_ANY;
@@ -57,19 +57,28 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 
 Server::~Server()
 {
-	int fd;
-	for (size_t i = 0; i < _vecClient.size(); ++i)
-    {
-        fd = _vecClient[i].getFdClient();
-        if (fd != -1)
-            close(fd);
-    }
-    _vecClient.clear(); 
-	/*for (size_t i = 0; i < _vecClient.size(); ++i)
+	/*int fd;
+	  for (size_t i = 0; i < _vecClient.size(); ++i)
+	  {
+	  fd = _vecClient[i].getFdClient();
+	  if (fd != -1)
+	  close(fd);
+	  }
+	  _vecClient.clear();*/
+
+	std::vector<Client>::iterator					it_vec = _vecClient.begin();
+
+	for (; it_vec != _vecClient.end(); ++it_vec)
 	{
 		this->deleteClient(_vecClient[i].getFdClient());
 	}
-	close(_fdServer);*/
+	close(_fdServer);
+
+	for (size_t i = 0; i < _vecClient.size(); ++i)
+	{
+		this->deleteClient(_vecClient[i].getFdClient());
+	}
+	close(_fdServer);
 }
 
 std::vector<Client>& Server::getVecClient()
@@ -92,7 +101,6 @@ void	Server::erasePollFd(int fdClient)
 		}
 	}
 }
-
 void	Server::initBot(void)
 {
 	Client bot(_fdBot, _name.c_str());
@@ -104,17 +112,38 @@ void	Server::initBot(void)
 	_vecClient.push_back(bot);
 }
 
-
 void	Server::deleteClient(int fdClient)
 {
-	for (size_t i = 0; i < _vecClient.size(); ++i)
+	std::map<std::string, channel>::iterator	it = _mapChannel.begin();
+	std::vector<Client>::iterator					it_vec = _vecClient.begin();
+
+	for (; it != _mapChannel.end(); it++)
 	{
-		if (_vecClient[i].getFdClient() == fdClient)
+		if (it->second.listClient.find(fdClient) != it->second.listClient.end())
 		{
-			close(_vecClient[i].getFdClient());
-			_vecClient.erase(_vecClient.begin() + i);
+			it->second.listClient.erase(fdClient);
+			channelSend(it->second, fdClient, "QUIT", it->first, getClient(fdClient).getNickname());
 		}
 	}
+	it = _mapChannel.begin();
+	for (; it != _mapChannel.end(); it++)
+	{
+		if (it->second.listAdmin.find(fdClient) != it->second.listAdmin.end())
+		{
+			it->second.listAdmin.erase(fdClient);
+		}
+	}
+	for (; it_vec != _vecClient.end(); ++it_vec)
+	{
+		if (it_vec->getFdClient() == fdClient)
+		{
+			std::cout << "fd = " << it_vec->getFdClient() << std::endl;
+			//	if (fdClient != -2)
+			close(it_vec->getFdClient());
+			//		_vecClient.erase(it_vec);
+		}
+	}
+	_vecClient.clear();
 }
 
 Client &Server::getClient(int fdClient)
@@ -155,7 +184,7 @@ void	Server::welcomeUser(Client &client)
 		"Your host is " + _name + ", running version 1.42\n" +
 		"This server was created 01/04/2025" +
 		_name + " 1.42 itkol";
-//	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
+	//	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
 }
 
 int	Server::getFdClientByNickName(std::string nickName)

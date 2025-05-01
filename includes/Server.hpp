@@ -23,6 +23,7 @@
 int parsing(int ac, char** av);
 
 # define BACKLOG 5 //noombre de connexions en attentes
+//# define FDBOT -2
 
 class	Server
 {
@@ -72,6 +73,7 @@ class	Server
 		int			channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
 
 		void		welcomeUser(Client &client);
+		channel&	findChannelByName(const std::string &channelName);
 
 		//COMMANDS
 		int			fillClientPass(const std::vector<std::string> &cmd, int fdClient);
@@ -95,6 +97,8 @@ class	Server
 		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
 		int		isBotInChan(const std::string channelName);
 		int		parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds);
+		void	draw(int fdClient, const std::string &channelName);
+		void	play(int fdClient, const std::string &channelName);
 
 		void		printVecClient();
 

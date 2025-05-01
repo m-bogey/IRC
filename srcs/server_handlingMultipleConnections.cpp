@@ -25,7 +25,7 @@ int	Server::handlingMultipleConnections()
 	serverPoll.revents = 0;
 	_fds.push_back(serverPoll);
 
-	//this->initBot();
+	this->initBot();
 	i = 0;
 	while (true)
 	{
@@ -35,7 +35,7 @@ int	Server::handlingMultipleConnections()
 		if (_fds[0].revents & POLLIN) 
 		{
 			std::getline(std::cin, input);
-			if (input == "EXIT") //a enlever ?
+			if (input == "EXIT")
 				break;
 		}
 		if (_fds[1].revents & POLLIN)
