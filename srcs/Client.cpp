@@ -7,7 +7,7 @@ Client::Client(int fdClient, std::string ip) : _fdClient(fdClient), _ipAddress(i
 	_nbChannels = 0;
 	_isPass = false;
 	_isNick = false;
-	_isUser = false;z
+	_isUser = false;
 }
 
 Client::~Client() {}
