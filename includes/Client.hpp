@@ -6,6 +6,8 @@
 #include <iostream>
 #include <cstring>
 
+#include <vector>
+
 #define NBCHANNELMAX 10
 
 class	Client

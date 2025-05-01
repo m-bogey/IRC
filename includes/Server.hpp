@@ -38,7 +38,9 @@ class	Server
 		std::vector<Client>		_vecClient;
 		std::map<std::string, channel>	_mapChannel;
 
+
 	public :
+
 		Server();
 		Server(int port, const std::string &password);
 		//Server(const Server &other);

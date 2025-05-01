@@ -75,10 +75,12 @@ void	Server::play(int fdClient, const std::string &channelName)
 		char *args[] = { (char*)path.c_str(), NULL };
 
 		// Exécute ton binaire
+		std::cout << "ERRRREUUR : " << path.c_str() << std::endl;
 		execv(path.c_str(), args);
 
 		// Si execvp échoue
 		perror("exec fail le sang");
+		this->getClient(fdClient)._cmds.clear();
 		this->~Server();
 		exit(1);
 	}

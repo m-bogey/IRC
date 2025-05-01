@@ -59,6 +59,8 @@ Server::~Server()
 {
 	std::vector<Client>::iterator			it_vec = _vecClient.begin();
 
+
+	std::cout << "LE DESTRUCTEURRRRRRRR" << std::endl;
 	for (; it_vec != _vecClient.end(); ++it_vec)
 	{
 		if (it_vec->getFdClient() != _fdBot)
@@ -67,6 +69,7 @@ Server::~Server()
 		}
 	}
 	close(_fdServer);
+	_vecClient.clear();
 }
 
 std::vector<Client>& Server::getVecClient()

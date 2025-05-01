@@ -18,7 +18,6 @@ void	Server::getDataFromClient(int fdClient, size_t &i)
 	}
 	else if (bytesRead == 0)
 	{
-		std::cout << "IIIIIIICCCCCIII" << std::endl;
 		std::cout << "Client disconnected" << std::endl;
 		this->erasePollFd(fdClient);
 		this->deleteClient(fdClient);
@@ -49,7 +48,7 @@ void	Server::storeClientData(int fdClient, char *clientInput)
 		printVector(cmds);
 		for (size_t i  = 0; i < cmds.size(); ++i)
 		{
-			read_client(*this, cmds[i], fdClient); // a mettre en tant que fonction membre
+			read_client(*this, cmds[i], fdClient);
 		}
 	}
 }
