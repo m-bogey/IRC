@@ -41,7 +41,6 @@ class	Server
 		Server();
 		Server(int port, const std::string &password);
 		Server(const Server &other);
-		Server	&operator=(const Server &other);
 		~Server();
 
 		//method
@@ -52,7 +51,7 @@ class	Server
 		int			getFdClientByNickName(std::string nickName);
 		void		deleteClient(int fdclient);
 		void		erasePollFd(int fdClient);
-
+		channel&	findChannelByName(const std::string &channelName);
 
 		//add client
 		int			addNewClient(void);
@@ -80,7 +79,8 @@ class	Server
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
 		int			invite(std::vector<std::string> &cmd, int fdClient);
 		int			kick(std::vector<std::string> &cmd, int fdClient);
-
+		void		draw(int fdClient, const std::string &channelName);
+		void		play(int fdClient, const std::string &channelName);
 		//NICK
 		void	reportNickchange(int fdClient, std::string cmd, std::string newNick);
 		void	sendInfoToChannels(channel &chan, int fdClient, std::string cmd, std::string newNick);

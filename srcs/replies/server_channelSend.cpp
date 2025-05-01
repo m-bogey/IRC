@@ -14,12 +14,15 @@ int	Server::channelSend(channel &channel, int fdClient, std::string cmd, std::st
 	it = channel.listClient.begin();
 	for (; it != channel.listClient.end(); it++)
 	{
-		if (send(*it, response.c_str(), response.size(), 0) == -1)
+		if (*it != _fdBot)
 		{
-			std::cerr << "Error : send, client has been disconnected" << std::endl;
-			this->erasePollFd(fdClient);
-			this->deleteClient(fdClient);
-			return (-1);
+			if (send(*it, response.c_str(), response.size(), 0) == -1)
+			{
+				std::cerr << "Error : send, client has been disconnected" << std::endl;
+				this->erasePollFd(fdClient);
+				this->deleteClient(fdClient);
+				return (-1);
+			}
 		}
 	}
 	return (0);

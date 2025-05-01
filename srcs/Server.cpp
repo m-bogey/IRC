@@ -87,13 +87,7 @@ std::map<std::string, channel>&	Server::getMapChannel()
 	return (_mapChannel);
 }
 
-Server	&Server::operator=(const Server &other)
-{
-	(void)other;
-	return (*this);
-	//copier toutes les valeurs
-	//lancer le serveur aussi ??
-}
+
 
 void	Server::erasePollFd(int fdClient)
 {
@@ -120,6 +114,25 @@ void	Server::initBot(void)
 
 void	Server::deleteClient(int fdClient)
 {
+	std::map<std::string, channel>::iterator it = _mapChannel.begin();
+
+	for (; it != _mapChannel.end(); it++)
+	{
+		if (it->second.listClient.find(fdClient) != it->second.listClient.end())
+		{
+			it->second.listClient.erase(fdClient);
+			channelSend(it->second, fdClient, "QUIT", it->first, getClient(fdClient).getNickname());
+		}
+	}
+	it = _mapChannel.begin();
+	for (; it != _mapChannel.end(); it++)
+	{
+		if (it->second.listAdmin.find(fdClient) != it->second.listAdmin.end())
+		{
+			it->second.listAdmin.erase(fdClient);
+			
+		}
+	}
 	for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
 		if (_vecClient[i].getFdClient() == fdClient)

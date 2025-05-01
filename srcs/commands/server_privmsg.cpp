@@ -39,7 +39,7 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		}
 		for (it = chanMap[channelName].listClient.begin(); it != chanMap[channelName].listClient.end(); ++it)
 		{
-			if (*it != fdClient)
+			if (*it != fdClient && *it != _fdBot)
 			{
 				relayClientMessage(fdClient, *it, cmd[0], channelName + " " + cmd[2]);
 			}

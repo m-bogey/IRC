@@ -24,6 +24,8 @@ int main(int ac, char **av)
 			return (1);
 		// Setup signal handler pour SIGINT (Ctrl+C)
     	signal(SIGINT, signalHandler);
+		signal(SIGCHLD, SIG_IGN); // pour jeu UNITY
+
 		
 		server = new Server(atol(av[1]), av[2]);
 

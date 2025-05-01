@@ -19,15 +19,15 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "461", " :Not enough parameters", cmd[0]);
 		return (-1);
 	}
-	if (isUserValid(cmd[1]) == false)
-	{
-		sendToClient(fdClient, "ERROR", " :Syntax incorrect", cmd[0]);
-	}
-	if (cmd[1].size() > 20)
-	{
-		sendToClient(fdClient, "ERROR", " :Username can't exceed 20 characters", cmd[0]);
-		return (-1);
-	}
+	// if (isUserValid(cmd[1]) == false)
+	// {
+	// 	sendToClient(fdClient, "468", " :Syntax incorrect", cmd[0]);
+	// }
+	// if (cmd[1].size() > 20)
+	// {
+	// 	sendToClient(fdClient, "468", " :Username can't exceed 20 characters", cmd[0]);
+	// 	return (-1);
+	// }
 	client.getUsername() = cmd[1];
 	client.userIsValid();
 	return (0);

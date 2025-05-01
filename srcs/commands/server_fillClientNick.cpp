@@ -10,17 +10,9 @@ int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 	Client &client = this->getClient(fdClient);
 	std::string		oldNickname;
 
-
-	std::cout << "nick = " << this->getClient(fdClient).getNickname() << std::endl;
-
 	if (cmd.size() < 2)
 	{
 		sendToClient(fdClient, "431", " :No nickname given", "");
-		return (-1);
-	}
-	if (cmd.size() > 2)
-	{
-		sendToClient(fdClient, "ERROR", " :Too much parameters", "NICK"); //error perso
 		return (-1);
 	}
 	if (client.isNickValid() == true) //conditionnal jump
@@ -36,8 +28,6 @@ int Server::fillClientNick(const std::vector<std::string> &cmd, int fdClient)
 	}
 	if (checkNickAlreadyExist(*this, cmd[1]) == -1)
 	{
-		std::cout << "cmd[0] = " << cmd[0] << std::endl;
-		std::cout << "cmd[1] = " << cmd[1] << std::endl;
 		client.setNickname(cmd[1]);
 		sendToClient(fdClient, "433", " :Nickname is already in use", cmd[1]);
 		if (oldNickname.empty() == false)
