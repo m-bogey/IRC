@@ -38,6 +38,7 @@ Client& Client::operator=(const Client &other)
 
 int Client::getFdClient()
 {
+	std::cout << "_fdClient" << _fdClient << std::endl;
     return (_fdClient);
 }
 

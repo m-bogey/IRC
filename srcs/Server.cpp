@@ -57,26 +57,14 @@ Server::Server(int port, const std::string &password): _name("IRC_serv"), _port(
 
 Server::~Server()
 {
-	/*int fd;
-	  for (size_t i = 0; i < _vecClient.size(); ++i)
-	  {
-	  fd = _vecClient[i].getFdClient();
-	  if (fd != -1)
-	  close(fd);
-	  }
-	  _vecClient.clear();*/
-
-	std::vector<Client>::iterator					it_vec = _vecClient.begin();
+	std::vector<Client>::iterator			it_vec = _vecClient.begin();
 
 	for (; it_vec != _vecClient.end(); ++it_vec)
 	{
-		this->deleteClient(_vecClient[i].getFdClient());
-	}
-	close(_fdServer);
-
-	for (size_t i = 0; i < _vecClient.size(); ++i)
-	{
-		this->deleteClient(_vecClient[i].getFdClient());
+		if (it_vec->getFdClient() != _fdBot)
+		{
+			close(it_vec->getFdClient());
+		}
 	}
 	close(_fdServer);
 }
@@ -114,8 +102,7 @@ void	Server::initBot(void)
 
 void	Server::deleteClient(int fdClient)
 {
-	std::map<std::string, channel>::iterator	it = _mapChannel.begin();
-	std::vector<Client>::iterator					it_vec = _vecClient.begin();
+	std::map<std::string, channel>::iterator it = _mapChannel.begin();
 
 	for (; it != _mapChannel.end(); it++)
 	{
@@ -131,19 +118,17 @@ void	Server::deleteClient(int fdClient)
 		if (it->second.listAdmin.find(fdClient) != it->second.listAdmin.end())
 		{
 			it->second.listAdmin.erase(fdClient);
+			
 		}
 	}
-	for (; it_vec != _vecClient.end(); ++it_vec)
+	for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
-		if (it_vec->getFdClient() == fdClient)
+		if (_vecClient[i].getFdClient() == fdClient)
 		{
-			std::cout << "fd = " << it_vec->getFdClient() << std::endl;
-			//	if (fdClient != -2)
-			close(it_vec->getFdClient());
-			//		_vecClient.erase(it_vec);
+			close(_vecClient[i].getFdClient());
+			_vecClient.erase(_vecClient.begin() + i);
 		}
 	}
-	_vecClient.clear();
 }
 
 Client &Server::getClient(int fdClient)
