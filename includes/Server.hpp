@@ -72,7 +72,7 @@ class	Server
 		int			sendClientMessage(int fdClient, const std::string &message);
 		int			channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
 
-		void		welcomeUser(Client &client);
+		int			welcomeUser(Client &client);
 		channel&	findChannelByName(const std::string &channelName);
 
 		//COMMANDS

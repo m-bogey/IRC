@@ -159,17 +159,20 @@ void	Server::validRegistration(int fdClient)
 	if (client.getRegistration() == true)
 		return ;
 	if (client.isNickValid() == true && client.isUserValid() == true)
+	{
 		client.setRegistration();
+		this->welcomeUser(client);
+	}
 }
 
-void	Server::welcomeUser(Client &client)
+int	Server::welcomeUser(Client &client)
 {
-	std::string	prefix = ":" + client.getNickname() + "!" + client.getUsername() + "@" + client.getIp();
-	std::string response = "Welcome to the Internet Relay Network" + prefix + "\n" +
-		"Your host is " + _name + ", running version 1.42\n" +
-		"This server was created 01/04/2025" +
-		_name + " 1.42 itkol";
-	//	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
+	std::string	prefix = " " + client.getNickname() + "!" + client.getUsername() + "@" + client.getIp();
+
+	sendToClient(client.getFdClient(), "001 " + client.getNickname(), ":Welcome to the Internet Relay Network" + prefix, "");
+	sendToClient(client.getFdClient(), "002 " + client.getNickname(), ":Your host is " + _name + ", running version 1.0", "");
+	sendToClient(client.getFdClient(), "003 " + client.getNickname(), ":This server was created 01/04/2025", "");
+	sendToClient(client.getFdClient(), "004 " + client.getNickname(), ":" + _name + " 1.0 " + "itkol", "");
 }
 
 int	Server::getFdClientByNickName(std::string nickName)
