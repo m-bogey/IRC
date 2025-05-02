@@ -72,8 +72,8 @@ void	Server::play(int fdClient, const std::string &channelName)
 		execv(path.c_str(), args);
 		// Si execvp échoue
 		perror("exec fail le sang");
-		//this->~Server();
-		//exit(1);
+		this->~Server();
+		exit(1);
 	}
 	else
 	{
