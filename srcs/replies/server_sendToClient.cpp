@@ -9,12 +9,15 @@ int	Server::sendToClient(int fdClient, const std::string &error, const std::stri
 		response = ":" + _name + " " + error + " " + message + "\r\n";
 	else
 		response = ":" + _name + " " + error + " " + content + message + "\r\n";
-	if (send(fdClient, response.c_str(), response.size(), 0) == -1)
+	if (fdClient != _fdBot)
 	{
-		std::cerr << "Error : send, client has been disconnected" << std::endl;
-		this->erasePollFd(fdClient);
-		this->deleteClient(fdClient);
-		return (-1);
+		if (send(fdClient, response.c_str(), response.size(), 0) == -1)
+		{
+			std::cerr << "Error : send, client has been disconnected" << std::endl;
+			this->erasePollFd(fdClient);
+			this->deleteClient(fdClient);
+			return (-1);
+		}
 	}
 	return (0);
 }
