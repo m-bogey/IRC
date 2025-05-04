@@ -37,6 +37,7 @@ class	Server
 		int						_fdBot;
 		std::vector<Client>		_vecClient;
 		std::map<std::string, channel>	_mapChannel;
+		
 
 
 	public :
@@ -99,8 +100,12 @@ class	Server
 		int		callPatrick(int fdClient, const std::string &cmd, const std::string &channelName);
 		int		isBotInChan(const std::string channelName);
 		int		parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds);
-		void	draw(int fdClient, const std::string &channelName);
-		void	play(int fdClient, const std::string &channelName);
+		void	help(const std::string &channelName);
+		void	hostname(const std::string &channelName);
+		void	ping(const std::string &channelName);
+		void	ram(const std::string &channelName);
+		void	os(const std::string &channelName);
+		void	play(const std::string &channelName);
 
 		std::vector<Client>&	getVecClient();
 		std::map<std::string, channel>&	getMapChannel();
