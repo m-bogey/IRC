@@ -59,8 +59,6 @@ Server::~Server()
 {
 	std::vector<Client>::iterator			it_vec = _vecClient.begin();
 
-
-	std::cout << "LE DESTRUCTEURRRRRRRR" << std::endl;
 	for (; it_vec != _vecClient.end(); ++it_vec)
 	{
 		if (it_vec->getFdClient() != _fdBot)
@@ -145,14 +143,6 @@ Client &Server::getClient(int fdClient)
 		++i;
 	}
 	return (_vecClient[i]);
-}
-
-void Server::printVecClient() //a enlever --> CREER DES SEGFAULT AU MOMENT DE LA DECONNEXIOON
-{
-	for(size_t i = 0; i < _vecClient.size(); i++)
-	{
-		_vecClient[i].printInfoClient();
-	}
 }
 
 void	Server::validRegistration(int fdClient)

@@ -49,7 +49,6 @@ class	Client
 		void			setRegistration();
 		bool			getPass();
 		void			setPass();
-		void			printInfoClient();
 		int				getNbChannel();
 		void			setNbChannel(int n);
 };

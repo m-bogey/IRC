@@ -1,4 +1,4 @@
-#include "Server.hpp"
+ #include "Server.hpp"
 
 int Server::addNewClient()
 {
@@ -9,6 +9,8 @@ int Server::addNewClient()
 	fdClient = this->connectClientToServer(addrClient);
 	if (fdClient == -1)
 		return (-1);
+	if (fdClient == -2)
+		return (0);
 	clientPoll.fd = fdClient;
 	clientPoll.events = POLLIN;
 	clientPoll.revents = 0;
@@ -24,8 +26,16 @@ int	Server::connectClientToServer(struct sockaddr_in client)
 
 	socklen_t client_len = sizeof(client);
 	fdClient = accept(_fdServer, (struct sockaddr*)&client, &client_len);
-//	if (fdClient == -1) --> que faire ? 
-	//std::cerr << "Error : Client socket cant be created" << std::endl;
+	if (fdClient == -1)
+	{
+		if (errno == EMFILE || errno == ENFILE || errno == ENOMEM)
+		{
+			perror("Error");
+			return (-1);
+		}
+		else
+			return (-2);
+    } 
 	inet_ntop(AF_INET, &(client.sin_addr), ip, sizeof(ip)); //pas besoin de proteger erreur humaine
 	Client newClient(fdClient, ip);
 	_vecClient.push_back(newClient);

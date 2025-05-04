@@ -117,14 +117,6 @@ void	Client::setRegistration()
 	_isRegistered = true;
 }
 
-void Client::printInfoClient() // ENLEVERRRR
-{
-    std::cout << "fd client = [" << getFdClient()
-    << "] username = [" << getUsername()
-    << "] nickname = [" << getNickname()
-    << "]" << std::endl;
-}
-
 int		Client::getNbChannel()
 {
     return (_nbChannels);
