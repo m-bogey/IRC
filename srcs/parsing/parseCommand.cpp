@@ -14,7 +14,7 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 			return (-1);
 		if (input[i] == ' ' && input[i + 1] == ' ' && word[0] != ':') // sort de la memoire avec i + 1 ?
 			return (-1);
-		if (input[i] == ' ' && word.empty() == false && word[0] != ':')
+		if ((input[i] == ' ' && (input[i + 1] != '\r' && input[i + 1] != '\n')) && word.empty() == false && word[0] != ':')
 		{
 			cmd.push_back(word);
 			word.clear();
@@ -22,6 +22,7 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 		if (input[i] != ' ' || word[0] == ':')
 			word += input[i];
 	}
+	printStr(word);
 	if (word.empty() == false && word != "\n")
 	{
 		if (word[0] != ':')

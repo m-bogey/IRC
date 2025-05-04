@@ -44,7 +44,7 @@ int	Server::kick(std::vector<std::string> &cmd, int fdClient)
 	}
 	if (it == clientVec.end())
 	{
-		sendToClient(fdClient, "401", " :No such nick", cmd[1]);
+		sendToClient(fdClient, "401", " :No such nick", cmd[2]);
 		return (-1);
 	}
 	// ERR_NOTONCHANNEL (442)

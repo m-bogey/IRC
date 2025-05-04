@@ -64,11 +64,11 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 	}
 	if (chan.topic.empty() == false)
 	{
-		sendToClient(fdClient, "332", " :" + chan.topic, this->getClient(fdClient).getNickname() + " " + cmd[1]);
+		sendToClient(fdClient, "332", " :" + chan.topic, cmd[1]);
 	}
 	else
 	{
-		sendToClient(fdClient, "331", " :No topic is set", this->getClient(fdClient).getNickname() + " " + cmd[1]);
+		sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
 	}
 	return (0);
 }

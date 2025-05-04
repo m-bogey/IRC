@@ -111,5 +111,5 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------
 void printChannels(Server& server);
 void	printVector(std::vector<std::string> cmd); // A ENLEVERRR
-
+void	printStr(std::string str); //a enlever
 #endif

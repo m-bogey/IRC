@@ -39,9 +39,9 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
 	std::cout << "cmd size = " << cmd.size() << std::endl;
 	// ERR_NEEDMOREPARAMS (461)
-	if (cmd.size() < 4)
+	if (cmd.size() < 3)
 	{
-		if (cmd.size() == 3 && cmd[1][0] == '#')
+		if (cmd.size() == 2 && cmd[1][0] == '#')
 		{
 			std::cout << "nique ta mere la pute " << std::endl;
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
