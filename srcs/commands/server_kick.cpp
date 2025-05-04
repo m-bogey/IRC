@@ -67,7 +67,8 @@ int	Server::kick(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	channelSend(itmap->second, fdClient, "KICK", itmap->first, nickName);
-	itmap->second.listClient.erase(fdClient);
+	itmap->second.listClient.erase(getFdClientByNickName(nickName));
+
 	//this->relayClientMessage(fdClient, getFdClientByNickName(nickName), cmd[0], cmd[1]);
 
 	return (0);

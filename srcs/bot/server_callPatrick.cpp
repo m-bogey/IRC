@@ -31,7 +31,7 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 	{
 		draw(fdClient, channelName);
 	}
-	if (cmd == ":!play\r\n")
+	if (cmd == ":!ping\r\n")
 	{
 		play(fdClient, channelName);
 	}
@@ -49,37 +49,9 @@ void	Server::draw(int fdClient, const std::string &channelName)
 
 void	Server::play(int fdClient, const std::string &channelName)
 {
-	pid_t pid = fork();
+	std::string content = "Pong\n";
 
-	if (pid == -1)
-	{
-		perror("fork fail");
-		exit(1);
-	}
-	else if (pid == 0)
-	{
-		const char* home = getenv("HOME"); // ~/ = $HOME
-		if (!home)
-		{
-			std::cerr << "Pas trouvé $HOME" << std::endl;
-			exit(1);
-		}
-		// PROCESSUS ENFANT
-		std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_64";
-		char *args[] = { (char*)path.c_str(), NULL };
-
-		// Exécute ton binaire
-		execv(path.c_str(), args);
-		// Si execvp échoue
-		perror("exec fail le sang");
-		this->~Server();
-		exit(1);
-	}
-	else
-	{
-		std::cout << "mort du petit : " << std::endl;
-	}
-
+	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
 
 channel&	Server::findChannelByName(const std::string &channelName)
