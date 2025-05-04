@@ -8,11 +8,15 @@ int	Server::relayClientMessage(int fdClient, int target, const std::string &cmd,
 
 	prefix = ":" + client.getNickname() + "!" + client.getUsername() + "@" + client.getIp();
 	response = prefix + " " + cmd + " " + content + "\r\n";
-	if (send(target, response.c_str(), response.size(), 0) == -1)
+	if (target != _fdBot)
 	{
-		std::cerr << "Error : send, client has been disconnected" << std::endl;
-		this->erasePollFd(fdClient);
-		this->deleteClient(fdClient);
+		std::cout << "target = " << target << std::endl;
+		if (send(target, response.c_str(), response.size(), 0) == -1)
+		{
+			std::cerr << "Error : send, client has been disconnected" << std::endl;
+			this->erasePollFd(fdClient);
+			this->deleteClient(fdClient);
+		}
 	}
 	return (0);
 }

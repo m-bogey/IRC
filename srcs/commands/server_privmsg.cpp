@@ -32,6 +32,11 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			sendToClient(fdClient, "404", " :Cannot send to channel", channelName);
 			return (-1);
 		}
+		if (chanMap.find(channelName)->second.listClient.find(fdClient) == chanMap.find(channelName)->second.listClient.end())
+		{
+			sendToClient(fdClient, "441", " :They aren't on that channel", cmd[1]);
+			return (-1);
+		}
 		if (cmd[2][0] == '!' || (cmd[2][0] == ':' && cmd[2][1] == '!'))
 		{
 			this->callPatrick(fdClient, cmd[2], channelName);
