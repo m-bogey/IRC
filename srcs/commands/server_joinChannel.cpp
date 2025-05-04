@@ -56,6 +56,12 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	//si existe rejoindre channel
 	if (it != this->getMapChannel().end()) // getter a enlever
 	{
+		for (std::set<int>::iterator itClient = it->second.listClient.begin(); 
+    	itClient != it->second.listClient.end(); ++itClient)
+		{
+    		std::cout << "nick = " << *itClient << " name chan = " << it->first << std::endl;
+		}
+
 		it->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
 		channelSend(it->second, fdClient, "JOIN", it->first, "");

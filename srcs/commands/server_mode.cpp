@@ -26,19 +26,28 @@ std::string getParam(channel chan)
 	if (chan.password != "")
 		res += "k";
 	if (chan.limitNbClients != -1)
-		res += "l";
+	{
+		std::stringstream ss;
+		ss << chan.limitNbClients;
+		std::string str = ss.str();
+		res += "l " + str;
+	}
 	return (res);
 }
 
 int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
+	std::cout << "cmd size = " << cmd.size() << std::endl;
 	// ERR_NEEDMOREPARAMS (461)
-	if (cmd.size() < 3)
+	if (cmd.size() < 4)
 	{
-		if (cmd.size() == 2 && cmd[1][0] == '#')
+		if (cmd.size() == 3 && cmd[1][0] == '#')
 		{
+			std::cout << "nique ta mere la pute " << std::endl;
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
-			channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, cmd[0], cmd[0], param);
+			std::string projetdemerde = getClient(fdClient).getNickname()
+			+ " " + this->getMapChannel().find(cmd[1])->first + " " + param;
+		sendToClient(fdClient, "324", projetdemerde, "");
 			return (-1);
 		}
 		sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
@@ -60,96 +69,107 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
 		return (-1);
 	}
-	std::cout << cmd[2] << std::endl;
 	//RPL_CHANNELMDEIS
-	if (cmd[2].length() != 2)
+	for (size_t i = 0; i < cmd[2].size(); ++i)
 	{
-		std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
-		channelSend(this->getMapChannel().find(cmd[1])->second, fdClient, cmd[0], cmd[0], "+t");
-		//sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
-    	return (-1);
-	}
-
-	std::string	channelName = it->first;
-	channel& 	channel = it->second;
-	if (cmd[2][1] == 'i')
-	{
-		if (cmd[2][0] == '-')
-			channel.inviteOnly = false;
-		else if (cmd[2][0] == '+')
-			channel.inviteOnly = true;
-	}
-	else if (cmd[2][1] == 't')
-	{
-		if (cmd[2][0] == '-')
-			channel.restrict_topic = false;
-		else if (cmd[2][0] == '+')
-			channel.restrict_topic = true;
-	}
-	else if (cmd[2][1] == 'k')
-	{
-		if (cmd[2][0] == '+')
+		if (i == 0 && (cmd[2][i] != '+' && cmd[2][i] != '-'))
 		{
-			if (cmd.size() > 3)
-				channel.password = cmd[3];
-			else
-			{
-				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-				return (-1);
-			}
+			sendToClient(fdClient, "472", " :is unknown mode char to me " + std::string(1, cmd[2][i]), "");
+			return (-1);
 		}
-		else if (cmd[2][0] == '-')
-			channel.password = "";
-	}
-	else if (cmd[2][1] == 'o')
-	{
-		std::string targetNickname = cmd[3];
-		Client* clientPtr = NULL;
-
-		for (std::vector<Client>::iterator it = getVecClient().begin(); it != getVecClient().end(); ++it)
+		if (i > 0 && (cmd[2][i] != 'i' && cmd[2][i] != 't' && cmd[2][i] != 'k' && cmd[2][i] != 'o' && cmd[2][i] != 'l'))
 		{
-			if (it->getNickname() == targetNickname)
-			{
-				clientPtr = &(*it);
-				break;
-			}
-		}
-		if (clientPtr)
-		{
-			int adminFd = clientPtr->getFdClient();
-			if (channel.listAdmin.find(adminFd) == channel.listAdmin.end() && cmd[2][0] == '+')
-				channel.listAdmin.insert(adminFd);
-			else if (channel.listAdmin.find(adminFd) != channel.listAdmin.end() && cmd[2][0] == '-')
-				channel.listAdmin.erase(adminFd);
-		}
-		else
-		{
-			sendToClient(fdClient, "441", " :They aren't on that channel", cmd[3] + " " + cmd[1]);
+			sendToClient(fdClient, "472", " :is unknown mode char to me " + std::string(1, cmd[2][i]), "");
 			return (-1);
 		}
 	}
-	else if (cmd[2][1] == 'l')
+	std::string	channelName = it->first;
+	channel& 	channel = it->second;
+	for (size_t i = 1; i < cmd[2].size(); ++i)
 	{
-		if (cmd[2][0] == '+')
+		if (cmd[2][i] == 'i')
 		{
-			std::istringstream iss(cmd[3]);
-			int limit;
-			if (iss >> limit && limit > 0)
-				channel.limitNbClients = limit;
+			if (cmd[2][0] == '-')
+				channel.inviteOnly = false;
+			else if (cmd[2][0] == '+')
+				channel.inviteOnly = true;
+		}
+		else if (cmd[2][i] == 't')
+		{
+			if (cmd[2][0] == '-')
+				channel.restrict_topic = false;
+			else if (cmd[2][0] == '+')
+				channel.restrict_topic = true;
+		}
+		else if (cmd[2][i] == 'k')
+		{
+			if (cmd[2][0] == '+')
+			{
+				if (cmd.size() > 3)
+					channel.password = cmd[3];
+				else
+				{
+					sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+					return (-1);
+				}
+			}
+			else if (cmd[2][0] == '-')
+				channel.password = "";
+		}
+		else if (cmd[2][i] == 'o')
+		{
+			if (cmd.size() < 3)
+			{
+			sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+			return (-1);
+			}
+			std::string targetNickname = cmd[3];
+			Client* clientPtr = NULL;
+
+			for (std::vector<Client>::iterator it = getVecClient().begin(); it != getVecClient().end(); ++it)
+			{
+				if (it->getNickname() == targetNickname)
+				{
+					clientPtr = &(*it);
+					break;
+				}
+			}
+			if (clientPtr)
+			{
+				int adminFd = clientPtr->getFdClient();
+				if (channel.listAdmin.find(adminFd) == channel.listAdmin.end() && cmd[2][0] == '+')
+					channel.listAdmin.insert(adminFd);
+				else if (channel.listAdmin.find(adminFd) != channel.listAdmin.end() && cmd[2][0] == '-')
+					channel.listAdmin.erase(adminFd);
+			}
 			else
 			{
-				std::cerr << "Limite invalide : '" << cmd[3] << "'" << std::endl;
+				sendToClient(fdClient, "441", " :They aren't on that channel", cmd[3] + " " + cmd[1]);
+				return (-1);
 			}
 		}
-		else if (cmd[2][0] == '-')
-			channel.limitNbClients = -1;
+		else if (cmd[2][i] == 'l')
+		{
+			if (cmd[2][0] == '+')
+			{
+				std::istringstream iss(cmd[3]);
+				int limit;
+				if (iss >> limit && limit > 0)
+					channel.limitNbClients = limit;
+				else
+				{
+					std::cerr << "Limite invalide : '" << cmd[3] << "'" << std::endl;
+				}
+			}
+			else if (cmd[2][0] == '-')
+				channel.limitNbClients = -1;
+		}
+		// else
+		// {
+		// 	sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
+		// 	return (-1);
+		// }
 	}
-	else
-	{
-		sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
-    	return (-1);
-	}
-
 	std::string	param;
 	if (cmd.size() > 3)
 		param = cmd[2] + " " + cmd[3];
