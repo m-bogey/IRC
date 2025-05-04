@@ -19,18 +19,18 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 
 	if (cmd.size() < 2)
 	{
-		sendToClient(fdClient, "461", " :Not enough parameters", cmd[0]);
+		sendToClient2(fdClient, "461", " :Not enough parameters", cmd[0]);
 		return (-1);
 	}
 	if (this->_mapChannel.find(cmd[1]) == this->_mapChannel.end())
 	{
-		sendToClient(fdClient, "403", " :No such channel", cmd[1]);
+		sendToClient2(fdClient, "403", " :No such channel", cmd[1]);
 		return (-1);
 	}
 	channel &chan = this->_mapChannel.find(cmd[1])->second;
 	if (chan.listClient.find(fdClient) == chan.listClient.end())
 	{
-		sendToClient(fdClient, "442", " :You're not on that channel", cmd[1]);
+		sendToClient2(fdClient, "442", " :You're not on that channel", cmd[1]);
 		return (-1);
 	}
 	if (cmd.size() >= 3 && (isClientOp(fdClient, chan) == true || chan.restrict_topic == false))
@@ -59,16 +59,16 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 	}
 	else if (cmd.size() == 3)
 	{	
-		sendToClient(fdClient, "482", " :You're not channel operator", cmd[1]);
+		sendToClient2(fdClient, "482", " :You're not channel operator", cmd[1]);
 		return (-1);
 	}
 	if (chan.topic.empty() == false)
 	{
-		sendToClient(fdClient, "332", " :" + chan.topic, this->getClient(fdClient).getNickname() + " " + cmd[1]);
+		sendToClient2(fdClient, "332", " :" + chan.topic, cmd[1]);
 	}
 	else
 	{
-		sendToClient(fdClient, "331", " :No topic is set", this->getClient(fdClient).getNickname() + " " + cmd[1]);
+		sendToClient2(fdClient, "331", " :No topic is set", cmd[1]);
 	}
 	return (0);
 }

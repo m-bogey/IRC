@@ -72,6 +72,7 @@ class	Server
 
 		int			relayClientMessage(int fdClient, int target, const std::string &cmd, const std::string &content);
 		int			sendClientMessage(int fdClient, const std::string &message);
+		int			sendToClient2(int fdClient, const std::string &error, const std::string &message, const std::string &content);
 		int			channelSend(channel &channel, int fdClient, std::string cmd, std::string channelName, std::string content);
 
 		void		welcomeUser(Client &client);
@@ -111,5 +112,5 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------
 void printChannels(Server& server);
 void	printVector(std::vector<std::string> cmd); // A ENLEVERRR
-
+void	printStr(std::string str); //a enlever
 #endif

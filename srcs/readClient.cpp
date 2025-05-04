@@ -10,6 +10,8 @@ void read_client(Server &server, std::string input, int fdClient)
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return ;
+	std::cout << "-----------READ CLIENT------------------" << std::endl;
+	printVector(cmd);
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
