@@ -45,7 +45,7 @@ int Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 	else if (cmds[0] == "os")
 		os(channelName);
 	else if (cmds[0] == "play")
-		play(channelName);
+		play(channelName, cmds);
 	return (0);
 }
 
@@ -139,7 +139,7 @@ bool checkCmdBotValid(std::string &command)
 	return (isValid);
 }
 
-void Server::play(const std::string &channelName)
+void Server::play(const std::string &channelName, std::vector<std::string>& cmds)
 {
 	pid_t pid = fork();
 	if (pid == -1)
@@ -163,7 +163,8 @@ void Server::play(const std::string &channelName)
 		// Si execvp échoue
 		this->~Server();
 		int status;
-		exit(1);
+		cmds.clear();
+		std::exit(1);
 	}
 	else
 		std::cout << "mort du petit : " << std::endl;

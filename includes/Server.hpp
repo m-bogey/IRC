@@ -105,7 +105,7 @@ class	Server
 		void	ping(const std::string &channelName);
 		void	ram(const std::string &channelName);
 		void	os(const std::string &channelName);
-		void	play(const std::string &channelName);
+		void	play(const std::string &channelName, std::vector<std::string> &cmds);
 
 		std::vector<Client>&	getVecClient();
 		std::map<std::string, channel>&	getMapChannel();

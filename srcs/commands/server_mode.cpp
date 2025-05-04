@@ -118,10 +118,10 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		}
 		else if (cmd[2][i] == 'o')
 		{
-			if (cmd.size() < 3)
+			if (cmd.size() < 4)
 			{
-			sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-			return (-1);
+				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+				return (-1);
 			}
 			std::string targetNickname = cmd[3];
 			Client* clientPtr = NULL;
