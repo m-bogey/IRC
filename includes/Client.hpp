@@ -6,6 +6,8 @@
 #include <iostream>
 #include <cstring>
 
+#include <vector>
+
 #define NBCHANNELMAX 10
 
 class	Client
@@ -47,7 +49,6 @@ class	Client
 		void			setRegistration();
 		bool			getPass();
 		void			setPass();
-		void			printInfoClient();
 		int				getNbChannel();
 		void			setNbChannel(int n);
 };

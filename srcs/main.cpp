@@ -29,7 +29,10 @@ int main(int ac, char **av)
 		server = new Server(atol(av[1]), av[2]);
 
 		if (server->handlingMultipleConnections() == -1)
+		{
+			delete server;
 			return (1);
+		}
 		delete server;
 	}
 	catch (std::exception &ref)

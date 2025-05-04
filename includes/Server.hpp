@@ -13,6 +13,7 @@
 #include <vector>
 #include <map>
 #include <cstdio>
+#include <cerrno>
 #include <string>
 #include <cctype>
 #include <sstream>
@@ -22,8 +23,7 @@
 
 int parsing(int ac, char** av);
 
-# define BACKLOG 5 //noombre de connexions en attentes
-//# define FDBOT -2
+# define BACKLOG 5 
 
 class	Server
 {
@@ -38,7 +38,9 @@ class	Server
 		std::vector<Client>		_vecClient;
 		std::map<std::string, channel>	_mapChannel;
 
+
 	public :
+
 		Server();
 		Server(int port, const std::string &password);
 		//Server(const Server &other);
@@ -99,8 +101,6 @@ class	Server
 		int		parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds);
 		void	draw(int fdClient, const std::string &channelName);
 		void	play(int fdClient, const std::string &channelName);
-
-		void		printVecClient();
 
 		std::vector<Client>&	getVecClient();
 		std::map<std::string, channel>&	getMapChannel();

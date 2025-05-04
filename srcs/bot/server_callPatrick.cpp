@@ -19,6 +19,7 @@ int		Server::isBotInChan(const std::string channelName)
 
 int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string &channelName)
 {
+	std::vector<std::string>	cmds;
 	//parser dans le vecteur
 	if (this->isBotInChan(channelName) == -1)
 	{
@@ -27,11 +28,15 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 		return (-1);
 	}
 	std::cout << "Patrick is here" << std::endl;
-	if (cmd == ":!draw\r\n")
+	if (this->parseCmdBot(cmd, cmds) == -1)
+	{
+		channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, "I don't recognize this command");
+	}
+	if (cmds[0] == "draw") //else if 
 	{
 		draw(fdClient, channelName);
 	}
-	if (cmd == ":!ping\r\n")
+	if (cmds[0] == "ping")
 	{
 		play(fdClient, channelName);
 	}
@@ -49,7 +54,7 @@ void	Server::draw(int fdClient, const std::string &channelName)
 
 void	Server::play(int fdClient, const std::string &channelName)
 {
-	std::string content = "Pong\n";
+	std::string content = "Pong!\n";
 
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
@@ -74,17 +79,17 @@ int		Server::parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds)
 	while (stream >> word)
 	{
 		std::cout << "WORD = " << word << std::endl;
-		if (checkCmdBotValid(word) == false)
-			return (-1);
 		cmds.push_back(word);
 	}
+	if (checkCmdBotValid(cmds[0]) == false)
+		return (-1);
 	return (0);
 }
 
 bool checkCmdBotValid(std::string &command)
 {
 	bool		isValid = false;
-	std::string usableCmd[] = {"help", "draw"};
+	std::string usableCmd[] = {"help", "ping"};
 	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
 
 	for (int i = 0; i < size; ++i)
