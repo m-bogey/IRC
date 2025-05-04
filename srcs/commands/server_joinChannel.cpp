@@ -64,12 +64,13 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		// TODO: ve ligne du dessus
 		if (it->second.topic.empty() == false)
 		{
-			sendToClient(fdClient, "332", " :" + newChannel.topic, cmd[1]);
+			sendToClient(fdClient, "332", " :" + it->second.topic, this->getClient(fdClient).getNickname() + " " + cmd[1]);
 		}
 		else
 		{
-			sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
+			sendToClient(fdClient, "331", " :No topic is set", this->getClient(fdClient).getNickname() + " " + cmd[1]);
 		}
+
 	}
 	//sinon creer channel
 	else
@@ -85,14 +86,6 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
 		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
-		if (newChannel.topic.empty() == false)
-		{
-			sendToClient(fdClient, "332", " :" + newChannel.topic, cmd[1]);
-		}
-		else
-		{
-			sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
-		}
 	}
 
 	printChannels(*this);

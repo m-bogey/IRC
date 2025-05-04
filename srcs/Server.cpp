@@ -121,7 +121,7 @@ void	Server::deleteClient(int fdClient)
 		if (it->second.listAdmin.find(fdClient) != it->second.listAdmin.end())
 		{
 			it->second.listAdmin.erase(fdClient);
-			
+
 		}
 	}
 	for (size_t i = 0; i < _vecClient.size(); ++i)
@@ -168,7 +168,7 @@ void	Server::validRegistration(int fdClient)
 	}
 }
 
-int	Server::welcomeUser(Client &client)
+void	Server::welcomeUser(Client &client)
 {
 	std::string	prefix = " " + client.getNickname() + "!" + client.getUsername() + "@" + client.getIp();
 

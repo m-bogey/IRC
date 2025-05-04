@@ -33,7 +33,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 		sendToClient(fdClient, "442", " :You're not on that channel", cmd[1]);
 		return (-1);
 	}
-	if (cmd.size() == 3 && (isClientOp(fdClient, chan) == true || chan.restrict_topic == false))
+	if (cmd.size() >= 3 && (isClientOp(fdClient, chan) == true || chan.restrict_topic == false))
 	{
 		std::string tmp;
 		if (cmd[2] == ":\r\n" || cmd[2] == ":\n")
@@ -45,7 +45,6 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 			tmp = cmd[2];
 			if (tmp[0] == ':')
 			{
-				tmp.erase(0, 1);
 				for (size_t i = 0; i < tmp.size(); ++i)
 				{
 					if (tmp[i] == '\r')
@@ -61,11 +60,6 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 	else if (cmd.size() == 3)
 	{	
 		sendToClient(fdClient, "482", " :You're not channel operator", cmd[1]);
-		return (-1);
-	}
-	if (cmd.size() > 3)
-	{
-		sendToClient(fdClient, "ERROR", " :Too much parameters", cmd[0]);
 		return (-1);
 	}
 	if (chan.topic.empty() == false)
