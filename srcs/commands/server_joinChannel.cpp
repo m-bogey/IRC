@@ -70,11 +70,11 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		// TODO: ve ligne du dessus
 		if (it->second.topic.empty() == false)
 		{
-			sendToClient(fdClient, "332", " :" + it->second.topic, cmd[1]);
+			sendToClient2(fdClient, "332", " :" + it->second.topic, cmd[1]);
 		}
 		else
 		{
-			sendToClient(fdClient, "331", " :No topic is set", cmd[1]);
+			sendToClient2(fdClient, "331", " :No topic is set", cmd[1]);
 		}
 
 	}

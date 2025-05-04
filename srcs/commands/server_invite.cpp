@@ -23,7 +23,7 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 	}
 	if (itmap == mapChannel.end())
 	{
-		sendToClient(fdClient, "403", " :No such channel", cmd[2]);
+		sendToClient2(fdClient, "403", " :No such channel", cmd[2]);
 		return (-1);
 	}
 	// ERR_NOSUCHNICK (401)
@@ -34,26 +34,26 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 	}
 	if (it == clientVec.end())
 	{
-		sendToClient(fdClient, "401", " :No such nick", cmd[1]);
+		sendToClient2(fdClient, "401", " :No such nick", cmd[1]);
 		return (-1);
 	}
 	// ERR_NOTONCHANNEL (442)
 	if (itmap->second.listClient.find(fdClient) == itmap->second.listClient.end())
 	{
-		sendToClient(fdClient, "442", " :You're not on that channel ", cmd[1]);
+		sendToClient2(fdClient, "442", " :You're not on that channel ", cmd[1]);
 		return (-1);
 	}
 	// ERR_USERONCHANNEL (443)
 	if (itmap->second.listClient.find(getFdClientByNickName(nickName)) != itmap->second.listClient.end())
 	{
-		sendToClient(fdClient, "443", " :is already on channel ", cmd[1] + " " + cmd[2]);
+		sendToClient2(fdClient, "443", " :is already on channel ", cmd[1] + " " + cmd[2]);
 		return (-1);
 	}
 
 	// ERR_CHANOPRIVSNEEDED (482)
 	if (itmap->second.listAdmin.find(fdClient) == itmap->second.listAdmin.end() && itmap->second.inviteOnly == true)
 	{
-		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
+		sendToClient2(fdClient, "482", " :You're not channel operator ", cmd[1]);
 		return (-1);
 	}
 	if (nickName != "Patrick")

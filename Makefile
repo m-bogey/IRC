@@ -24,6 +24,7 @@ SRCS = main.cpp \
 	   commands/server_kick.cpp \
 	   commands/server_invite.cpp \
 	   replies/server_sendToClient.cpp \
+	   replies/server_sendToClient2.cpp \
 	   replies/server_relayClientMessage.cpp \
 	   replies/server_channelSend.cpp \
 	   bot/server_callPatrick.cpp \

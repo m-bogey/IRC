@@ -47,7 +47,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
 			std::string projetdemerde = getClient(fdClient).getNickname()
 			+ " " + this->getMapChannel().find(cmd[1])->first + " " + param;
-		sendToClient(fdClient, "324", projetdemerde, "");
+			sendToClient(fdClient, "324", projetdemerde, "");
 			return (-1);
 		}
 		sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
