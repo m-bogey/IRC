@@ -45,7 +45,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	{
 		if (cmd.size() == 1)
 		{
-			sendToClient(fdClient, "461", " :Not enough parameters ", "");
+			sendToClient(fdClient, "461", " :Not enough parameters ", " ");
 			return (-1);
 		}
 		if (cmd.size() == 2 && cmd[1][0] == '#')
