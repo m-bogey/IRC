@@ -126,8 +126,8 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (cmd.size() < 3)
 			{
-			sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-			return (-1);
+				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+				return (-1);
 			}
 			std::string targetNickname = cmd[3];
 			Client* clientPtr = NULL;

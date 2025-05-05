@@ -113,9 +113,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	if (!nickList.empty() && nickList[nickList.size() - 1] == ' ')
 		nickList.erase(nickList.size() - 1);
 	// Type de chan : = public (par défaut ici)
-	std::string prefix = "=";
 	std::string channelName = cmd[1];
-	std::string rplNamReply = " :" + prefix + " " + channelName + " :" + nickList;
+	std::string rplNamReply = " := " + channelName + " :" + nickList;
 
 	std::cout << "-----------------------------------------> nicklist : " << nickList << std::endl;
 	//TODO:
