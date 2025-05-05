@@ -37,7 +37,12 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 	}
 	if (cmds[0] == "ping")
 	{
-		play(fdClient, channelName);
+		ping(fdClient, channelName);
+	}
+	if (cmds[0] == "play")
+	{
+		if (play(channelName, cmds) == -1)
+			return (-1);
 	}
 	return (0);
 }
@@ -58,7 +63,7 @@ void	Server::ping(int fdClient, const std::string &channelName)
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
 
-void Server::play(const std::string &channelName, std::vector<std::string>& cmds)
+int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
 {
     pid_t pid = fork();
     if (pid == -1)
@@ -77,7 +82,11 @@ void Server::play(const std::string &channelName, std::vector<std::string>& cmds
         std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_6";
         char *args[] = {(char *)path.c_str(), NULL};
         // Exécute ton binaire
-        execv(path.c_str(), args);
+        if (execv(path.c_str(), args) == -1)
+		{
+			std::cerr << "ERRREUR EXE" << std::endl;
+			return (-1);
+		}
         perror("exec fail le sang");
         // Si execvp échoue
         this->~Server();
@@ -118,7 +127,7 @@ int		Server::parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds)
 bool checkCmdBotValid(std::string &command)
 {
 	bool		isValid = false;
-	std::string usableCmd[] = {"help", "ping"};
+	std::string usableCmd[] = {"help", "ping", "play"};
 	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
 
 	for (int i = 0; i < size; ++i)

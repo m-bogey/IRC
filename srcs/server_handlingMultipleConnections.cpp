@@ -46,7 +46,10 @@ int	Server::handlingMultipleConnections()
 		if (i >= 2)
 		{
 			if (_fds[i].revents & POLLIN) //sockets client
-				getDataFromClient(_fds[i].fd, i);
+			{
+				if (getDataFromClient(_fds[i].fd, i) == -1)
+					return (-1);
+			}
 		}
 		++i;
 	}

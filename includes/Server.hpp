@@ -62,8 +62,8 @@ class	Server
 		//readClient
 		//
 		void		validRegistration(int fdClient);
-		void		getDataFromClient(int fdClient, size_t &i);
-		void		storeClientData(int fdClient, char *clientInput);
+		int			getDataFromClient(int fdClient, size_t &i);
+		int			storeClientData(int fdClient, char *clientInput);
 
 		int			sendToClient(int fdClient, const std::string &error, const std::string &message, 
 				const std::string &content);
@@ -100,12 +100,14 @@ class	Server
 		int		parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds);
 		void	draw(int fdClient, const std::string &channelName);
 		void	play(int fdClient, const std::string &channelName);
+		void	ping(int fdClient, const std::string &channelName);
+		int		play(const std::string &channelName, std::vector<std::string>& cmds);
 
 		std::vector<Client>&	getVecClient();
 		std::map<std::string, channel>&	getMapChannel();
 };
 
-void read_client(Server &server, std::string input, int fdClient);
+int read_client(Server &server, std::string input, int fdClient);
 int parseCommand(std::string &input, std::vector<std::string> &cmd);
 //-------- les print -------
 void printChannels(Server& server);

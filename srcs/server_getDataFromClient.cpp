@@ -3,7 +3,7 @@
 std::vector<std::string> splitCommandIfNecessary(std::string &buffer);
 void	printVector(std::vector<std::string> cmd); // A ENLEVERRR
 
-void	Server::getDataFromClient(int fdClient, size_t &i)
+int	Server::getDataFromClient(int fdClient, size_t &i)
 {
 	int		bytesRead;
 	char	clientInput[1024];
@@ -31,12 +31,14 @@ void	Server::getDataFromClient(int fdClient, size_t &i)
 	}
 	else if (bytesRead > 0)
 	{
-		this->storeClientData(fdClient, clientInput);
+		if (this->storeClientData(fdClient, clientInput) == -1)
+			return (-1);
 		memset(clientInput, 0, sizeof(clientInput));
 	}
+	return (0);
 }
 
-void	Server::storeClientData(int fdClient, char *clientInput)
+int	Server::storeClientData(int fdClient, char *clientInput)
 {
 	std::vector<std::string>	cmds;
 	std::string					&buffer = this->getClient(fdClient).getBuffer();
@@ -48,9 +50,14 @@ void	Server::storeClientData(int fdClient, char *clientInput)
 		printVector(cmds);
 		for (size_t i  = 0; i < cmds.size(); ++i)
 		{
-			read_client(*this, cmds[i], fdClient);
+			if (read_client(*this, cmds[i], fdClient) == -1);
+			{
+				cmds.clear();
+				return (-1);
+			}
 		}
 	}
+	return (0);
 }
 
 std::vector<std::string> splitCommandIfNecessary(std::string &buffer)

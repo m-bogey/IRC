@@ -30,6 +30,7 @@ int main(int ac, char **av)
 
 		if (server->handlingMultipleConnections() == -1)
 		{
+			std::cerr << "PLAY ECHOUE" << std::endl;
 			delete server;
 			return (1);
 		}

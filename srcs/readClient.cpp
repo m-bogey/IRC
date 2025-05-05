@@ -4,12 +4,12 @@
 int	onlySpaces(std::string &input);
 int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string input, int fdClient);
 
-void read_client(Server &server, std::string input, int fdClient)
+int read_client(Server &server, std::string input, int fdClient)
 {
 	std::vector<std::string>	cmd;
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
-		return ;
+		return (0);
 	std::cout << "-----------READ CLIENT------------------" << std::endl;
 	printVector(cmd);
 	if (cmd[0] == "PASS")
@@ -33,7 +33,11 @@ void read_client(Server &server, std::string input, int fdClient)
 		}
 		if (cmd[0] == "PRIVMSG")
 		{
-			server.privmsg(cmd, fdClient);
+			if (server.privmsg(cmd, fdClient) == -1)
+			{
+				cmd.clear();
+				return (-1);
+			}
 		}
 		if (cmd[0] == "TOPIC")
 		{
@@ -52,8 +56,9 @@ void read_client(Server &server, std::string input, int fdClient)
 			server.kick(cmd, fdClient);
 		}
 		if (cmd[0] == "WHO")
-			return ;
+			return (0);
 	}
+	return (0);
 }
 
 int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string input, int fdClient)

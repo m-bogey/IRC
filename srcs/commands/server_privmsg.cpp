@@ -39,7 +39,10 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		}
 		if (cmd[2][0] == '!' || (cmd[2][0] == ':' && cmd[2][1] == '!'))
 		{
-			this->callPatrick(fdClient, cmd[2], channelName);
+			if (this->callPatrick(fdClient, cmd[2], channelName) == -1)
+			{
+				return (-1);
+			}
 			return (0);
 		}
 		for (it = chanMap[channelName].listClient.begin(); it != chanMap[channelName].listClient.end(); ++it)
