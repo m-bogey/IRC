@@ -50,9 +50,10 @@ int	Server::storeClientData(int fdClient, char *clientInput)
 		printVector(cmds);
 		for (size_t i  = 0; i < cmds.size(); ++i)
 		{
-			if (read_client(*this, cmds[i], fdClient) == -1);
+			if (read_client(*this, cmds[i], fdClient) == -1)
 			{
 				cmds.clear();
+				std::cout << "ICII " << std::endl;
 				return (-1);
 			}
 		}

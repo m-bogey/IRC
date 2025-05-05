@@ -41,7 +41,7 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (this->callPatrick(fdClient, cmd[2], channelName) == -1)
 			{
-				return (-1);
+				return (-2);
 			}
 			return (0);
 		}

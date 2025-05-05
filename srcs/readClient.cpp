@@ -16,7 +16,7 @@ int read_client(Server &server, std::string input, int fdClient)
 	{
 		server.fillClientPass(cmd, fdClient);
 	}
-	else if (cmd[0] == "NICK" && server.getClient(fdClient).getPass() == true)
+	else if (cmd[0] == "NICK" &&  server.getClient(fdClient).getPass() == true)
 	{
 		server.fillClientNick(cmd, fdClient);
 	}
@@ -33,9 +33,8 @@ int read_client(Server &server, std::string input, int fdClient)
 		}
 		if (cmd[0] == "PRIVMSG")
 		{
-			if (server.privmsg(cmd, fdClient) == -1)
+			if (server.privmsg(cmd, fdClient) == -2)
 			{
-				cmd.clear();
 				return (-1);
 			}
 		}

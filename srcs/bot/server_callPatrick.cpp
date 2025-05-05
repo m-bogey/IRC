@@ -49,6 +49,7 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 
 void	Server::draw(int fdClient, const std::string &channelName)
 {
+	(void)fdClient;
 	channel chan = findChannelByName(channelName);
 
 	std::string content = "=) (: 0_o ;p\n";
@@ -58,6 +59,7 @@ void	Server::draw(int fdClient, const std::string &channelName)
 
 void	Server::ping(int fdClient, const std::string &channelName)
 {
+	(void)fdClient;
 	std::string content = "Pong!\n";
 
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
@@ -65,36 +67,36 @@ void	Server::ping(int fdClient, const std::string &channelName)
 
 int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
 {
+	(void)channelName;
+	(void)cmds;
     pid_t pid = fork();
     if (pid == -1)
     {
-        perror("fork fail");
-        exit(1);
+		std::cout << "Error : fork" << std::endl;
+        return (-1);
     }
     else if (pid == 0)
     {
-        const char *home = getenv("HOME"); // ~/ = $HOME
+        const char *home = getenv("HOME");
         if (!home)
         {
-            std::cerr << "Pas trouvé $HOME" << std::endl;
-            exit(1);
+            std::cerr << "No $HOME" << std::endl;
+            return (-1);
         }
         std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_6";
         char *args[] = {(char *)path.c_str(), NULL};
-        // Exécute ton binaire
         if (execv(path.c_str(), args) == -1)
 		{
-			std::cerr << "ERRREUR EXE" << std::endl;
+			std::cerr << "Error : execv" << std::endl;
 			return (-1);
 		}
         perror("exec fail le sang");
-        // Si execvp échoue
-        this->~Server();
-        cmds.clear();
-        std::exit(1);
-    }
+     }
     else
+	{
         std::cout << "mort du petit : " << std::endl;
+	}
+	return (0);
 }
 
 channel&	Server::findChannelByName(const std::string &channelName)
