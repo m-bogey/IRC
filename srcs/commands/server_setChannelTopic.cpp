@@ -19,18 +19,18 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 
 	if (cmd.size() < 2)
 	{
-		sendToClient2(fdClient, "461", " :Not enough parameters", cmd[0]);
+		sendToClient(fdClient, "461", " :Not enough parameters", cmd[0]);
 		return (-1);
 	}
 	if (this->_mapChannel.find(cmd[1]) == this->_mapChannel.end())
 	{
-		sendToClient2(fdClient, "403", " :No such channel", cmd[1]);
+		sendToClient(fdClient, "403", " :No such channel", cmd[1]);
 		return (-1);
 	}
 	channel &chan = this->_mapChannel.find(cmd[1])->second;
 	if (chan.listClient.find(fdClient) == chan.listClient.end())
 	{
-		sendToClient2(fdClient, "442", " :You're not on that channel", cmd[1]);
+		sendToClient(fdClient, "442", " :You're not on that channel", cmd[1]);
 		return (-1);
 	}
 	if (cmd.size() >= 3 && (isClientOp(fdClient, chan) == true || chan.restrict_topic == false))

@@ -24,7 +24,6 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 	if (this->isBotInChan(channelName) == -1)
 	{
 		channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, "ERROR : You'r Amazing BOT is not in this channel");
-		//sendToClient(fdClient, "ERROR", " :Patrick is not in this channel", "PRIVMSG");
 		return (-1);
 	}
 	std::cout << "Patrick is here" << std::endl;
@@ -52,11 +51,41 @@ void	Server::draw(int fdClient, const std::string &channelName)
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
 
-void	Server::play(int fdClient, const std::string &channelName)
+void	Server::ping(int fdClient, const std::string &channelName)
 {
 	std::string content = "Pong!\n";
 
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
+}
+
+void Server::play(const std::string &channelName, std::vector<std::string>& cmds)
+{
+    pid_t pid = fork();
+    if (pid == -1)
+    {
+        perror("fork fail");
+        exit(1);
+    }
+    else if (pid == 0)
+    {
+        const char *home = getenv("HOME"); // ~/ = $HOME
+        if (!home)
+        {
+            std::cerr << "Pas trouvé $HOME" << std::endl;
+            exit(1);
+        }
+        std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_6";
+        char *args[] = {(char *)path.c_str(), NULL};
+        // Exécute ton binaire
+        execv(path.c_str(), args);
+        perror("exec fail le sang");
+        // Si execvp échoue
+        this->~Server();
+        cmds.clear();
+        std::exit(1);
+    }
+    else
+        std::cout << "mort du petit : " << std::endl;
 }
 
 channel&	Server::findChannelByName(const std::string &channelName)

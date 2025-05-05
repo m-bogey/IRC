@@ -43,8 +43,6 @@ class	Server
 
 		Server();
 		Server(int port, const std::string &password);
-		//Server(const Server &other);
-	//	Server	&operator=(const Server &other);
 		~Server();
 
 		//method

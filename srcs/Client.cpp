@@ -13,29 +13,6 @@ Client::Client(int fdClient, std::string ip) : _fdClient(fdClient), _ipAddress(i
 
 Client::~Client() {}
 
-/*Client::Client(const Client &other)
-{
-    *this = other;
-}
-
-Client& Client::operator=(const Client &other)
-{
-	if (this != &other)
-	{
-		_nbChannels = other._nbChannels;
-		_fdClient = other._fdClient;
-		_username = other._username;
-		_nickname = other._nickname;
-		_isPass = other._isPass;
-		_isNick = other._isNick;
-		_isUser = other._isUser;
-		_isRegistered = other._isRegistered;
-		_buffer = other._buffer;
-		_ipAddress = other._ipAddress;
-	}
-	return *this;
-}*/
-
 int Client::getFdClient()
 {
     return (_fdClient);

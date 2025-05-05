@@ -13,7 +13,6 @@
 class	Client
 {
 	private :
-		//struct sockaddr_in	_addrClient; //voir si besoin
 		int					_fdClient;
 		std::string			_username;
 		std::string			_nickname;
@@ -30,8 +29,6 @@ class	Client
 
 		Client(int fdClient, std::string ip);
 		~Client();
-//		Client(const Client &other);
-//		Client&	operator=(const Client &other);
 
 		int				getFdClient();
 		std::string&	getUsername();
