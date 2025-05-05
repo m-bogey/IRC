@@ -8,7 +8,7 @@ int	Server::sendToClient2(int fdClient, const std::string &error, const std::str
 	if (content == "")
 		response = ":" + _name + " " + error + " " + message + "\r\n";
 	else
-		response = ":" + _name + " " + error + " " +  this->getClient(fdClient).getNickname() + " " +content + message + "\r\n";
+		response = ":" + _name + " " + error + " " + this->getClient(fdClient).getNickname() + " " +content + message + "\r\n";
 	if (fdClient != _fdBot)
 	{
 		if (send(fdClient, response.c_str(), response.size(), 0) == -1)

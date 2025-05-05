@@ -24,7 +24,6 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 	if (this->isBotInChan(channelName) == -1)
 	{
 		channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, "ERROR : You'r Amazing BOT is not in this channel");
-		//sendToClient(fdClient, "ERROR", " :Patrick is not in this channel", "PRIVMSG");
 		return (-1);
 	}
 	std::cout << "Patrick is here" << std::endl;
@@ -38,13 +37,19 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 	}
 	if (cmds[0] == "ping")
 	{
-		play(fdClient, channelName);
+		ping(fdClient, channelName);
+	}
+	if (cmds[0] == "play")
+	{
+		if (play(channelName, cmds) == -1)
+			return (-1);
 	}
 	return (0);
 }
 
 void	Server::draw(int fdClient, const std::string &channelName)
 {
+	(void)fdClient;
 	channel chan = findChannelByName(channelName);
 
 	std::string content = "=) (: 0_o ;p\n";
@@ -52,11 +57,46 @@ void	Server::draw(int fdClient, const std::string &channelName)
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
 
-void	Server::play(int fdClient, const std::string &channelName)
+void	Server::ping(int fdClient, const std::string &channelName)
 {
+	(void)fdClient;
 	std::string content = "Pong!\n";
 
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
+}
+
+int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
+{
+	(void)channelName;
+	(void)cmds;
+    pid_t pid = fork();
+    if (pid == -1)
+    {
+		std::cout << "Error : fork" << std::endl;
+        return (-1);
+    }
+    else if (pid == 0)
+    {
+        const char *home = getenv("HOME");
+        if (!home)
+        {
+            std::cerr << "No $HOME" << std::endl;
+            return (-1);
+        }
+        std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_6";
+        char *args[] = {(char *)path.c_str(), NULL};
+        if (execv(path.c_str(), args) == -1)
+		{
+			std::cerr << "Error : execv" << std::endl;
+			return (-1);
+		}
+        perror("exec fail le sang");
+     }
+    else
+	{
+        std::cout << "mort du petit : " << std::endl;
+	}
+	return (0);
 }
 
 channel&	Server::findChannelByName(const std::string &channelName)
@@ -89,7 +129,7 @@ int		Server::parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds)
 bool checkCmdBotValid(std::string &command)
 {
 	bool		isValid = false;
-	std::string usableCmd[] = {"help", "ping"};
+	std::string usableCmd[] = {"help", "ping", "play"};
 	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
 
 	for (int i = 0; i < size; ++i)
