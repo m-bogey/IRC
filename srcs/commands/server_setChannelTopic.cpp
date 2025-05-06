@@ -45,6 +45,7 @@ int	Server::setChannelTopic(const std::vector<std::string> &cmd, int fdClient)
 			tmp = cmd[2];
 			if (tmp[0] == ':')
 			{
+				tmp.erase(0, 1);
 				for (size_t i = 0; i < tmp.size(); ++i)
 				{
 					if (tmp[i] == '\r')

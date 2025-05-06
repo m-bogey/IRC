@@ -4,12 +4,6 @@ static bool	isNickValid(Server &server, std::string nickName);
 
 int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 {
-	//ERR_TOOMANYTARGETS
-	if (cmd.size() > 3)
-	{
-		sendToClient(fdClient, "407", " :407 recipients", cmd[1]);
-		return (-1);
-	} 
 	//ERR_NOTEXTTOSEND
 	//ERR_NORECIPIENT
 	if (cmd.size() < 3)

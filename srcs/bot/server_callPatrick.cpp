@@ -20,6 +20,7 @@ int		Server::isBotInChan(const std::string channelName)
 int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string &channelName)
 {
 	std::vector<std::string>	cmds;
+
 	if (this->isBotInChan(channelName) == -1)
 	{
 		relayClientMessage(_fdBot, fdClient, "PRIVMSG", this->getClient(fdClient).getNickname() + 
