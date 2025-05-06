@@ -53,6 +53,11 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		}
 		if (cmd.size() == 2 && cmd[1][0] == '#')
 		{
+			if (this->getMapChannel().find(cmd[1]) == this->getMapChannel().end())
+			{
+				sendToClient(fdClient, "403", " :No such channel ", cmd[1]);
+				return (-1);
+			}
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
 			std::string projetdemerde = getClient(fdClient).getNickname()
 			+ " " + this->getMapChannel().find(cmd[1])->first + " " + param;
