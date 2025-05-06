@@ -157,7 +157,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			}
 			else
 			{
-				sendToClient(fdClient, "441", " :They aren't on that channel", cmd[argIndex] + " " + cmd[1]);
+				sendToClient(fdClient, "441", " :They aren't on that channel", cmd[2] + " " + cmd[1]);
 				continue;
 			}
 		}

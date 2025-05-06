@@ -94,6 +94,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		this->getMapChannel().find(cmd[1])->second.restrict_topic = true;
 		this->getMapChannel().find(cmd[1])->second.password = "";
 		client.setNbChannel(client.getNbChannel() + 1);
+		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
 		std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
 			std::string projetdemerde = getClient(fdClient).getNickname()
 			+ " " + this->getMapChannel().find(cmd[1])->first + " " + param;
