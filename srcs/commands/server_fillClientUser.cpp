@@ -6,7 +6,7 @@ int	Server::fillClientUser(const std::vector<std::string> &cmd, int fdClient)
 
 	if (client.getUsername().empty() == false)
 	{
-		sendToClient(fdClient, "462", " :Unauthorized command (already registered)", "");
+		sendToClient(fdClient, "462", " :You may not reregister", "");
 		return (-1);
 	}
 	if (cmd.size() < 2)
