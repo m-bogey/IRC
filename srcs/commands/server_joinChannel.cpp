@@ -100,6 +100,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 			sendToClient(fdClient, "324", projetdemerde, "");
 	}
 
+	this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
+
 	printChannels(*this);
 
 	// RPL_NAMREPLY (353) + RPL_ENDOFNAMES (366)
