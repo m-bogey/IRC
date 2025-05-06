@@ -1,5 +1,7 @@
 #include "Server.hpp"
 
+static bool	isNickValid(Server &server, std::string nickName);
+
 int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 {
 	//ERR_NOTEXTTOSEND
@@ -10,16 +12,15 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			sendToClient(fdClient, "411", " :Not recipient given", "PRIVMSG");
 		else
 			sendToClient(fdClient, "412", " :No text to send", "");
-			
+
 		return (-1);
 	}
-	std::cout << "check la = " << cmd[1][0] << std::endl;
 	if (cmd[1][0] == '#')
 	{
 		std::string channelName = cmd[1];
 		std::map<std::string, channel>& chanMap = getMapChannel();
 		std::set<int>::iterator it;
-		
+
 		if (chanMap.find(channelName) == chanMap.end())
 		{
 			// ERR_CANNOTSENDTOCHAN
@@ -48,18 +49,33 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		}
 		return (0);
 	}
+	if (cmd[1] == "Patrick")
+	{
+		relayClientMessage(_fdBot, fdClient, cmd[0], this->getClient(fdClient).getNickname() + 
+				" : Your Amazing BOT does not reply to private message");
+	}
 	else
 	{
-		if (cmd[1] == "Patrick")
-			sendToClient(fdClient, "ERROR", " :You cannot send private message to Patrick", "");
-		else
+		if (isNickValid(*this, cmd[1]) == true)
 		{
 			std::string	nickName = cmd[1];
-			relayClientMessage(fdClient, this->getFdClientByNickName(nickName), cmd[0], nickName + " " + cmd[2]);
-			return (0);
+			relayClientMessage(fdClient, this->getFdClientByNickName(nickName), cmd[0], cmd[1] + " " + cmd[2]);
+		}
+		else //ERR_NOSUCHNICK
+		{
+			sendToClient2(fdClient, "401", " :No such nick/channel", cmd[1]);
+			return (-1);
 		}
 	}
-	//ERR_NOSUCHNICK
-	sendToClient(fdClient, "401", " :No such nick/channel", cmd[1]);
-	return (-1);
+	return (0);
+}
+
+bool	isNickValid(Server &server, std::string nickName)
+{
+	for (size_t i = 0; i < server.getVecClient().size(); ++i)
+	{
+		if (server.getVecClient()[i].getNickname() == nickName)
+			return (true);
+	}
+	return (false);
 }

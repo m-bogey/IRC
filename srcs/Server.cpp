@@ -68,8 +68,6 @@ Server::~Server()
 	}
 	close(_fdServer);
 	_vecClient.clear();
-
-	//for 
 }
 
 std::vector<Client>& Server::getVecClient()

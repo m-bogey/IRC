@@ -23,7 +23,8 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 
 	if (this->isBotInChan(channelName) == -1)
 	{
-		channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, "ERROR : You'r Amazing BOT is not in this channel");
+		relayClientMessage(_fdBot, fdClient, "PRIVMSG", this->getClient(fdClient).getNickname() + 
+				" : Your Amazing BOT is not in this channel");
 		return (0);
 	}
 	std::cout << "Patrick is here" << std::endl;
