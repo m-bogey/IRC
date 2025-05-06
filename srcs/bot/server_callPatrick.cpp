@@ -83,7 +83,7 @@ int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
             std::cerr << "No $HOME" << std::endl;
             return (-1);
         }
-        std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_6";
+        std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_64";
         char *args[] = {(char *)path.c_str(), NULL};
         if (execv(path.c_str(), args) == -1)
 		{

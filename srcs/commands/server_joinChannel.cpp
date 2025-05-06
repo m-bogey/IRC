@@ -6,13 +6,14 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	channel	newChannel;
 	std::map<std::string, channel>::iterator it;
 
-	it = this->getMapChannel().find(cmd[1]);
+
 	//ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 2)
 	{
 		sendToClient(fdClient, "461", " :Not enough parameters", "JOIN");
 		return (-1);
 	}
+	it = this->getMapChannel().find(cmd[1]);
 	// ERR_BADCHANMASK (476)
 	if (cmd[1][0] != '#')
 	{
@@ -44,7 +45,7 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 			&& (it->second.password != ""
 				&& it->second.password != cmd[2]))
 	{
-		sendToClient(fdClient, "475", " :Channel list is full ", cmd[1]);
+		sendToClient(fdClient, "475", " :Cannot join channel (+k) ", cmd[1]);
 		return (-1);
 	}
 	//ERR_TOOMANYCHANNELS (405)
@@ -86,9 +87,9 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		this->getMapChannel().find(cmd[1])->second.listAdmin.insert(fdClient);
 		this->getMapChannel().find(cmd[1])->second.creator = fdClient;
 		this->getMapChannel().find(cmd[1])->second.inviteOnly = false;
-		this->getMapChannel().find(cmd[1])->second.limitNbClients = -1;
-		this->getMapChannel().find(cmd[1])->second.restrict_topic = true;
-		if (cmd.size() > 2)
+		this->getMapChannel().find(cmd[1])->second.limitNbClients = -1;//10
+		this->getMapChannel().find(cmd[1])->second.restrict_topic = true;//
+		if (cmd.size() > 2)//
 			this->getMapChannel().find(cmd[1])->second.password = cmd[2];
 		client.setNbChannel(client.getNbChannel() + 1);
 		this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
@@ -112,9 +113,8 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	if (!nickList.empty() && nickList[nickList.size() - 1] == ' ')
 		nickList.erase(nickList.size() - 1);
 	// Type de chan : = public (par défaut ici)
-	std::string prefix = "=";
 	std::string channelName = cmd[1];
-	std::string rplNamReply = " :" + prefix + " " + channelName + " :" + nickList;
+	std::string rplNamReply = " := " + channelName + " :" + nickList;
 
 	std::cout << "-----------------------------------------> nicklist : " << nickList << std::endl;
 	//TODO:

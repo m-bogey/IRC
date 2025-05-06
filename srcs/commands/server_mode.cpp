@@ -12,6 +12,8 @@
 
 // 324
 
+//message derreur mode +o
+
 #include <string>
 
 std::string getParam(channel chan)
@@ -41,9 +43,13 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	// ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
 	{
+		if (cmd.size() == 1)
+		{
+			sendToClient(fdClient, "461", " :Not enough parameters ", " ");
+			return (-1);
+		}
 		if (cmd.size() == 2 && cmd[1][0] == '#')
 		{
-			std::cout << "nique ta mere la pute " << std::endl;
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
 			std::string projetdemerde = getClient(fdClient).getNickname()
 			+ " " + this->getMapChannel().find(cmd[1])->first + " " + param;
@@ -101,7 +107,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			else if (cmd[2][0] == '+')
 				channel.restrict_topic = true;
 		}
-		else if (cmd[2][i] == 'k')
+		else if (cmd[2][i] == 'k') // marche pas avec operator
 		{
 			if (cmd[2][0] == '+')
 			{
@@ -116,12 +122,12 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			else if (cmd[2][0] == '-')
 				channel.password = "";
 		}
-		else if (cmd[2][i] == 'o')
+		else if (cmd[2][i] == 'o') // marche pas !
 		{
 			if (cmd.size() < 3)
 			{
-			sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-			return (-1);
+				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+				return (-1);
 			}
 			std::string targetNickname = cmd[3];
 			Client* clientPtr = NULL;
@@ -164,11 +170,6 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			else if (cmd[2][0] == '-')
 				channel.limitNbClients = -1;
 		}
-		// else
-		// {
-		// 	sendToClient(fdClient, "324", " :MODE arguments ", cmd[1]);
-		// 	return (-1);
-		// }
 	}
 	std::string	param;
 	if (cmd.size() > 3)
