@@ -16,6 +16,9 @@
 
 #include <string>
 
+static void	i_mode(std::vector<std::string> &cmd, channel& channel, size_t i);
+static void	t_mode(std::vector<std::string> &cmd, channel& channel, size_t i);
+
 std::string getParam(channel chan)
 {
 	std::string res;
@@ -89,34 +92,29 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			return (-1);
 		}
 	}
+	size_t		argIndex = 3;
 	std::string	channelName = it->first;
 	channel& 	channel = it->second;
 	for (size_t i = 1; i < cmd[2].size(); ++i)
 	{
-		if (cmd[2][i] == 'i')
-		{
-			if (cmd[2][0] == '-')
-				channel.inviteOnly = false;
-			else if (cmd[2][0] == '+')
-				channel.inviteOnly = true;
-		}
-		else if (cmd[2][i] == 't')
-		{
-			if (cmd[2][0] == '-')
-				channel.restrict_topic = false;
-			else if (cmd[2][0] == '+')
-				channel.restrict_topic = true;
-		}
-		else if (cmd[2][i] == 'k') // marche pas avec operator
+		i_mode(cmd, channel, i);
+		t_mode(cmd, channel, i);
+		if (cmd[2][i] == 'k') // marche pas avec operator
 		{
 			if (cmd[2][0] == '+')
 			{
-				if (cmd.size() > 3)
-					channel.password = cmd[3];
+				if (cmd.size() > argIndex && argIndex != 0)
+				{
+					channel.password = cmd[argIndex];
+					if (cmd.size() + 1 > argIndex)
+						argIndex++;
+					else
+						argIndex = 0;
+				}
 				else
 				{
 					sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-					return (-1);
+					continue;
 				}
 			}
 			else if (cmd[2][0] == '-')
@@ -124,13 +122,17 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		}
 		else if (cmd[2][i] == 'o') // marche pas !
 		{
-			if (cmd.size() < 3)
+			if (cmd.size() < argIndex)
 			{
 				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-				return (-1);
+				continue;;
 			}
-			std::string targetNickname = cmd[3];
+			std::string targetNickname = cmd[argIndex];
 			Client* clientPtr = NULL;
+			if (cmd.size() + 1 > argIndex)
+				argIndex++;
+			else
+				argIndex = 0;
 
 			for (std::vector<Client>::iterator it = getVecClient().begin(); it != getVecClient().end(); ++it)
 			{
@@ -151,33 +153,70 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			else
 			{
 				sendToClient(fdClient, "441", " :They aren't on that channel", cmd[3] + " " + cmd[1]);
-				return (-1);
+				continue;
 			}
 		}
 		else if (cmd[2][i] == 'l')
 		{
-			if (cmd[2][0] == '+')
+			if (cmd[2][0] == '+' && argIndex != 0)
 			{
-				std::istringstream iss(cmd[3]);
+				std::istringstream iss(cmd[argIndex]);
 				int limit;
 				if (iss >> limit && limit > 0)
+				{
 					channel.limitNbClients = limit;
+					if (cmd.size() + 1 > argIndex)
+						argIndex++;
+					else
+						argIndex = 0;
+				}
 				else
 				{
-					std::cerr << "Limite invalide : '" << cmd[3] << "'" << std::endl;
+					sendToClient2(fdClient, "461", " :Not enough parameters ", cmd[0]);
+					std::cerr << "Limite invalide : '" << cmd[argIndex] << "'" << std::endl;
+					if (cmd.size() + 1 > argIndex)
+						argIndex++;
+					else
+						argIndex = 0;
+					continue ;
 				}
 			}
 			else if (cmd[2][0] == '-')
 				channel.limitNbClients = -1;
 		}
+		std::string	param;
+		param += cmd[2][0];
+		param += cmd[2][i];
+		if (cmd.size() > 3 && argIndex != 0)
+		{
+			param += " ";
+			param += cmd[argIndex - 1];
+		}
+		channelSend(channel, fdClient, cmd[0], channelName, param);
 	}
-	std::string	param;
-	if (cmd.size() > 3)
-		param = cmd[2] + " " + cmd[3];
-	else
-		param = cmd[2];
-	channelSend(channel, fdClient, cmd[0], channelName, param);
 	return (0);
+}
+
+static void	i_mode(std::vector<std::string> &cmd, channel& channel, size_t i)
+{
+	if (cmd[2][i] == 'i')
+	{
+		if (cmd[2][0] == '-')
+			channel.inviteOnly = false;
+		else if (cmd[2][0] == '+')
+			channel.inviteOnly = true;
+	}
+}
+
+static void	t_mode(std::vector<std::string> &cmd, channel& channel, size_t i)
+{
+	if (cmd[2][i] == 't')
+	{
+		if (cmd[2][0] == '-')
+			channel.restrict_topic = false;
+		else if (cmd[2][0] == '+')
+			channel.restrict_topic = true;
+	}
 }
 
 //gerer channel inviteOnly
