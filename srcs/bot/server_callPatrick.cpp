@@ -20,11 +20,10 @@ int		Server::isBotInChan(const std::string channelName)
 int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string &channelName)
 {
 	std::vector<std::string>	cmds;
-	//parser dans le vecteur
 	if (this->isBotInChan(channelName) == -1)
 	{
 		channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, "ERROR : You'r Amazing BOT is not in this channel");
-		return (-1);
+		return (0);
 	}
 	std::cout << "Patrick is here" << std::endl;
 	if (this->parseCmdBot(cmd, cmds) == -1)
@@ -83,7 +82,7 @@ int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
             std::cerr << "No $HOME" << std::endl;
             return (-1);
         }
-        std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_6";
+        std::string path = std::string(home) + "/Downloads/BUILD_LINUX/Build_linux.x86_64";
         char *args[] = {(char *)path.c_str(), NULL};
         if (execv(path.c_str(), args) == -1)
 		{
