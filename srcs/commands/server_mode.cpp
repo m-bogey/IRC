@@ -118,7 +118,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 				}
 				else
 				{
-					sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+					sendToClient2(fdClient, "461", " :Not enough parameters ", cmd[1]);
 					continue;
 				}
 			}
@@ -127,10 +127,10 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		}
 		else if (cmd[2][i] == 'o') // marche pas !
 		{
-			if (cmd.size() < argIndex)
+			if (cmd.size() <= argIndex)
 			{
-				sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
-				continue;;
+				sendToClient2(fdClient, "461", " :Not enough parameters ", cmd[1]);
+				continue;
 			}
 			std::string targetNickname = cmd[argIndex];
 			Client* clientPtr = NULL;
@@ -157,7 +157,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			}
 			else
 			{
-				sendToClient(fdClient, "441", " :They aren't on that channel", cmd[3] + " " + cmd[1]);
+				sendToClient(fdClient, "441", " :They aren't on that channel", cmd[argIndex] + " " + cmd[1]);
 				continue;
 			}
 		}
