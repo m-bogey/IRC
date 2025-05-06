@@ -82,6 +82,7 @@ class	Server
 		int			fillClientUser(const std::vector<std::string> &cmd, int fdClient);
 		int			setChannelTopic(const std::vector<std::string> &cmd, int fdClient);
 		int			joinChannel(std::vector<std::string> &cmd, int clientSpeak);
+		std::string getParam(channel chan);
 		int			mode(std::vector<std::string> &cmd, int clientSpeak);
 		int			privmsg(std::vector<std::string> &cmd, int fdClient);
 		int			invite(std::vector<std::string> &cmd, int fdClient);

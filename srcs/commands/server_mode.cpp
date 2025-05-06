@@ -19,7 +19,7 @@
 static void	i_mode(std::vector<std::string> &cmd, channel& channel, size_t i);
 static void	t_mode(std::vector<std::string> &cmd, channel& channel, size_t i);
 
-std::string getParam(channel chan)
+std::string Server::getParam(channel chan)
 {
 	std::string res;
 
