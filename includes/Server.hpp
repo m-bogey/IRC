@@ -31,16 +31,16 @@ class	Server
 		std::string				_name;
 		struct sockaddr_in		_addrServer;
 		int						_fdServer;
-		std::vector<pollfd>		_fds;
 		int						_port;
 		std::string				_password;
-		int						_fdBot;
 		std::vector<Client>		_vecClient;
 		std::map<std::string, channel>	_mapChannel;
 
 
 	public :
 
+		std::vector<pollfd>		_fds;
+		int						_fdBot;
 		Server();
 		Server(int port, const std::string &password);
 		~Server();

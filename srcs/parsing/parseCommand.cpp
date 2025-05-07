@@ -22,7 +22,6 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 		if (input[i] != ' ' || word[0] == ':')
 			word += input[i];
 	}
-	printStr(word);
 	if (word.empty() == false && word != "\n")
 	{
 		if (word[0] != ':')

@@ -73,7 +73,7 @@ int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
     pid_t pid = fork();
     if (pid == -1)
     {
-		std::cout << "Error : fork" << std::endl;
+		std::cerr << "Error : fork" << std::endl;
         return (-1);
     }
     else if (pid == 0)
@@ -91,12 +91,7 @@ int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
 			std::cerr << "Error : execv" << std::endl;
 			return (-1);
 		}
-        perror("exec fail le sang");
      }
-    else
-	{
-        std::cout << "mort du petit : " << std::endl;
-	}
 	return (0);
 }
 
@@ -130,7 +125,7 @@ int		Server::parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds)
 bool checkCmdBotValid(std::string &command)
 {
 	bool		isValid = false;
-	std::string usableCmd[] = {"help", "ping", "play"};
+	std::string usableCmd[] = {"ping", "play", "draw"};
 	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
 
 	for (int i = 0; i < size; ++i)

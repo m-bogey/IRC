@@ -12,7 +12,6 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 			sendToClient(fdClient, "411", " :Not recipient given", "PRIVMSG");
 		else
 			sendToClient(fdClient, "412", " :No text to send", "");
-
 		return (-1);
 	}
 	if (cmd[1][0] == '#')
@@ -29,7 +28,7 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		}
 		if (chanMap.find(channelName)->second.listClient.find(fdClient) == chanMap.find(channelName)->second.listClient.end())
 		{
-			sendToClient(fdClient, "441", " :They aren't on that channel", cmd[1]);
+			sendToClient2(fdClient, "441", " :They aren't on that channel", cmd[1]);
 			return (-1);
 		}
 		if (cmd[2][0] == '!' || (cmd[2][0] == ':' && cmd[2][1] == '!'))
@@ -44,7 +43,17 @@ int	Server::privmsg(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (*it != fdClient)
 			{
-				relayClientMessage(fdClient, *it, cmd[0], channelName + " " + cmd[2]);
+				std::string tmp = cmd[2];
+				if (tmp[0] == ':')
+				{
+					for (size_t i = 0; i < tmp.size(); ++i)
+					{
+						if (tmp[i] == '\r')
+							tmp.resize(tmp.size() - 1);
+					}
+					tmp.resize(tmp.size() - 1);
+				}
+				relayClientMessage(fdClient, *it, cmd[0], channelName + " " + tmp);
 			}
 		}
 		return (0);

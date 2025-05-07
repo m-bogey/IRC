@@ -11,7 +11,8 @@ int read_client(Server &server, std::string input, int fdClient)
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return (0);
 	std::cout << "-----------READ CLIENT------------------" << std::endl;
-	printVector(cmd);
+	std::cout << "Input = _" << input << "_" << std::endl;
+//	printVector(cmd);
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
@@ -71,7 +72,7 @@ int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string i
 	value = parseCommand(input, cmd);
 	if (value == -1)
 	{
-		server.sendToClient(fdClient, "Error", " :Invalid syntax", "");
+		server.sendToClient(fdClient, "421", " :Error Invalid syntax", "");
 		return (-1);
 	}
 	if (value == -2)

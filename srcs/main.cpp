@@ -10,6 +10,7 @@ void signalHandler(int signum)
 {
     if (server)
     {
+		server->_fds.clear();
         delete server;
         server = NULL;
     }

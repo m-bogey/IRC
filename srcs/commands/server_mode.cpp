@@ -55,7 +55,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (this->getMapChannel().find(cmd[1]) == this->getMapChannel().end())
 			{
-				sendToClient(fdClient, "403", " :No such channel ", cmd[1]);
+				sendToClient2(fdClient, "403", " :No such channel ", cmd[1]);
 				return (-1);
 			}
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
@@ -80,7 +80,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	// ERR_CHANOPRIVSNEEDED (482)
 	if (it->second.listAdmin.find(fdClient) == it->second.listAdmin.end())
 	{
-		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
+		sendToClient2(fdClient, "482", " :You're not channel operator ", cmd[1]);
 		return (-1);
 	}
 	//RPL_CHANNELMDEIS

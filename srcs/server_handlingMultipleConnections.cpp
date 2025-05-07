@@ -8,7 +8,6 @@ void	printStr(std::string str);
 int	Server::handlingMultipleConnections()
 {
 	std::string			input;
-	//std::vector<pollfd>	_fds;
 	size_t				i;
 
 	//Ajouter entree standard pour EXIT
@@ -31,7 +30,14 @@ int	Server::handlingMultipleConnections()
 	{
 		if (i >= _fds.size())
 			i = 0;
-		poll(_fds.data(), _fds.size(), -1); // a protéger ?
+		if (poll(_fds.data(), _fds.size(), -1) < 0)
+		{
+			if (errno == ENOMEN)
+			{
+				perror("Error");
+				return (-1);
+			}	
+		}
 		if (_fds[0].revents & POLLIN) 
 		{
 			std::getline(std::cin, input);
