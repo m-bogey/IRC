@@ -42,7 +42,6 @@ std::string Server::getParam(channel chan)
 
 int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
-	std::cout << "cmd size = " << cmd.size() << std::endl;
 	// ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
 	{
