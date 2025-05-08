@@ -64,7 +64,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			sendToClient(fdClient, "324", projetdemerde, "");
 			return (-1);
 		}
-		sendToClient(fdClient, "461", " :Not enough parameters ", cmd[1]);
+		sendToClient(fdClient, "403", " :No such channel ", cmd[1]);
 		return (-1);
 	}
 

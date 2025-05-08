@@ -21,6 +21,7 @@ int	Server::getDataFromClient(int fdClient, size_t &i)
 		std::cout << "FdClient = " << fdClient << std::endl;
 		std::cout << "Client disconnected" << std::endl;
 		this->erasePollFd(fdClient);
+		
 		this->deleteClient(fdClient);
 		--i; //ajuster l'index apres suppression, pourquoi ? A REVOIR
 	}
