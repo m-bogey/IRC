@@ -10,8 +10,6 @@ int read_client(Server &server, std::string input, int fdClient)
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return (0);
-	std::cout << "-----------READ CLIENT------------------" << std::endl;
-	printVector(cmd);
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
@@ -25,7 +23,7 @@ int read_client(Server &server, std::string input, int fdClient)
 		server.fillClientUser(cmd, fdClient);
 	}
 	server.validRegistration(fdClient);
-	if (server.getClient(fdClient).isRegistered() == true) //mettre else if
+	if (server.getClient(fdClient).isRegistered() == true)
 	{
 		if (cmd[0] == "JOIN")
 		{
@@ -66,12 +64,12 @@ int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string i
 
 	if (input == "CAP LS 302\r\n")
 		return (-1);
-	if (input.empty() == true || onlySpaces(input) == true) // erreur si que espace ?
+	if (input.empty() == true || onlySpaces(input) == true)
 		return (-1);
 	value = parseCommand(input, cmd);
 	if (value == -1)
 	{
-		server.sendToClient(fdClient, "Error", " :Invalid syntax", "");
+		server.sendToClient(fdClient, "421", " :Error Invalid syntax", "");
 		return (-1);
 	}
 	if (value == -2)

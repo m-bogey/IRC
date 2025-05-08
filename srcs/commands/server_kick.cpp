@@ -2,10 +2,6 @@
 
 int	Server::kick(std::vector<std::string> &cmd, int fdClient)
 {
-	// la personne qui kick doit etre admin
-	// le channel doit exister
-	// le nickname doit exister
-
 	//ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
 	{
@@ -62,7 +58,6 @@ int	Server::kick(std::vector<std::string> &cmd, int fdClient)
 	// ERR_USERNOTINCHANNEL (441)
 	if (itmap->second.listClient.find(getFdClientByNickName(nickName)) == itmap->second.listClient.end())
 	{
-		std::cout << getFdClientByNickName(nickName) << std::endl;
 		sendToClient(fdClient, "441", " :They aren't on that channel ", cmd[2] + " " + cmd[1]);
 		return (-1);
 	}
@@ -70,7 +65,6 @@ int	Server::kick(std::vector<std::string> &cmd, int fdClient)
 	itmap->second.listClient.erase(getFdClientByNickName(nickName));
 	if (itmap->second.listAdmin.find(getFdClientByNickName(nickName)) != itmap->second.listAdmin.end())
 		itmap->second.listAdmin.erase(getFdClientByNickName(nickName));
-	//this->relayClientMessage(fdClient, getFdClientByNickName(nickName), cmd[0], cmd[1]);
 
 	return (0);
 }

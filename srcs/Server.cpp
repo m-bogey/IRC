@@ -122,6 +122,15 @@ void	Server::deleteClient(int fdClient)
 
 		}
 	}
+for (size_t i = 0; i < _vecClient.size(); ++i)
+	{
+		if (_vecClient[i].getFdClient() == fdClient)
+		{
+			close(_vecClient[i].getFdClient());
+			_vecClient.erase(_vecClient.begin() + i);
+		}
+	}
+
 	for (size_t i = 0; i < _vecClient.size(); ++i)
 	{
 		if (_vecClient[i].getFdClient() == fdClient)

@@ -75,7 +75,6 @@ bool	Client::isUserValid()
 
 void	Client::userIsValid()
 {
-	std::cout << "Username validated" << std::endl;
 	_isUser = true;
 }
 

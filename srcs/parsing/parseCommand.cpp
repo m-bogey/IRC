@@ -8,11 +8,11 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 
 	if (input[0] == ' ')
 		return (-1); 
-	for (size_t i = 0; i < input.size(); ++i)
+	for (size_t i = 0; i < (input.size() - 1); ++i)
 	{
-		if (input[i] != ' ' && input[i] != '\n'  && input[i] != '\r' && isspace(input[i]) && word[0] != ':') //\n et word empty
+		if (input[i] != ' ' && input[i] != '\n'  && input[i] != '\r' && isspace(input[i]) && word[0] != ':')
 			return (-1);
-		if (input[i] == ' ' && input[i + 1] == ' ' && word[0] != ':') // sort de la memoire avec i + 1 ?
+		if (input[i] == ' ' && input[i + 1] == ' ' && word[0] != ':')
 			return (-1);
 		if ((input[i] == ' ' && (input[i + 1] != '\r' && input[i + 1] != '\n')) && word.empty() == false && word[0] != ':')
 		{
@@ -22,7 +22,6 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 		if (input[i] != ' ' || word[0] == ':')
 			word += input[i];
 	}
-	printStr(word);
 	if (word.empty() == false && word != "\n")
 	{
 		if (word[0] != ':')
@@ -30,9 +29,13 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 			for (size_t i = 0; i < word.size(); ++i)
 			{
 				if (word[i] == '\r')
-					word.resize(word.size() - 1); //enleve le /n si pas : dans le dernier parametre
+					word.resize(word.size() - 1);
 			}
-			word.resize(word.size() - 1); //enleve le /n si pas : dans le dernier parametre
+		// '\n' deja enlever
+		}
+		else
+		{
+			word += "\n";
 		}
 		cmd.push_back(word);
 		word.clear();
@@ -45,7 +48,7 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 bool checkCmdValid(std::string &command)
 {
 	bool		isValid = false;
-	std::string usableCmd[] = {"PASS", "NICK", "USER", "JOIN", "KICK", "INVITE", "TOPIC", "MODE", "PRIVMSG", "WHO", "BOT"}; // d'autres ?
+	std::string usableCmd[] = {"PASS", "NICK", "USER", "JOIN", "KICK", "INVITE", "TOPIC", "MODE", "PRIVMSG", "WHO", "BOT"};
 	int			size = sizeof(usableCmd) / sizeof (usableCmd[0]);
 
 	for (int i = 0; i < size; ++i)

@@ -8,12 +8,6 @@
 	-l : definir/supprimer limite d'utilisateurs pour le canal
 */
 
-// [MODE] [nom channel] [-x]
-
-// 324
-
-//message derreur mode +o
-
 #include <string>
 
 static void	i_mode(std::vector<std::string> &cmd, channel& channel, size_t i);
@@ -42,7 +36,6 @@ std::string Server::getParam(channel chan)
 
 int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 {
-	std::cout << "cmd size = " << cmd.size() << std::endl;
 	// ERR_NEEDMOREPARAMS (461)
 	if (cmd.size() < 3)
 	{
@@ -55,7 +48,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 		{
 			if (this->getMapChannel().find(cmd[1]) == this->getMapChannel().end())
 			{
-				sendToClient(fdClient, "403", " :No such channel ", cmd[1]);
+				sendToClient2(fdClient, "403", " :No such channel ", cmd[1]);
 				return (-1);
 			}
 			std::string param = getParam(this->getMapChannel().find(cmd[1])->second);
@@ -80,7 +73,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	// ERR_CHANOPRIVSNEEDED (482)
 	if (it->second.listAdmin.find(fdClient) == it->second.listAdmin.end())
 	{
-		sendToClient(fdClient, "482", " :You're not channel operator ", cmd[1]);
+		sendToClient2(fdClient, "482", " :You're not channel operator ", cmd[1]);
 		return (-1);
 	}
 	//RPL_CHANNELMDEIS
@@ -88,12 +81,12 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	{
 		if (i == 0 && (cmd[2][i] != '+' && cmd[2][i] != '-'))
 		{
-			sendToClient(fdClient, "472", " :is unknown mode char to me " + std::string(1, cmd[2][i]), "");
+			sendToClient2(fdClient, "472", " :is unknown mode char to me for " + cmd[1], std::string(1, cmd[2][i]));
 			return (-1);
 		}
 		if (i > 0 && (cmd[2][i] != 'i' && cmd[2][i] != 't' && cmd[2][i] != 'k' && cmd[2][i] != 'o' && cmd[2][i] != 'l'))
 		{
-			sendToClient(fdClient, "472", " :is unknown mode char to me " + std::string(1, cmd[2][i]), "");
+			sendToClient2(fdClient, "472", " :is unknown mode char to me for " + cmd[1], std::string(1, cmd[2][i]));
 			return (-1);
 		}
 	}
@@ -104,7 +97,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	{
 		i_mode(cmd, channel, i);
 		t_mode(cmd, channel, i);
-		if (cmd[2][i] == 'k') // marche pas avec operator
+		if (cmd[2][i] == 'k')
 		{
 			if (cmd[2][0] == '+')
 			{
@@ -125,7 +118,7 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 			else if (cmd[2][0] == '-')
 				channel.password = "";
 		}
-		else if (cmd[2][i] == 'o') // marche pas !
+		else if (cmd[2][i] == 'o')
 		{
 			if (cmd.size() <= argIndex)
 			{
@@ -178,7 +171,6 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 				else
 				{
 					sendToClient2(fdClient, "461", " :Not enough parameters ", cmd[0]);
-					std::cerr << "Limite invalide : '" << cmd[argIndex] << "'" << std::endl;
 					if (cmd.size() + 1 > argIndex)
 						argIndex++;
 					else
@@ -223,16 +215,3 @@ static void	t_mode(std::vector<std::string> &cmd, channel& channel, size_t i)
 			channel.restrict_topic = true;
 	}
 }
-
-//gerer channel inviteOnly
-
-//gerer chennal limit client
-
-/*
-       353    RPL_NAMREPLY
-              "( "=" / "*" / "@" ) <channel>
-               :[ "@" / "+" ] <nick> *( " " [ "@" / "+" ] <nick> )
-         - "@" is used for secret channels, "*" for private
-           channels, and "=" for others (public channels).
-
-*/
