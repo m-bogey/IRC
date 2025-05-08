@@ -31,6 +31,11 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 				if (word[i] == '\r')
 					word.resize(word.size() - 1);
 			}
+		// '\n' deja enlever
+		}
+		else
+		{
+			word += "\n";
 		}
 		cmd.push_back(word);
 		word.clear();
