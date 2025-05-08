@@ -8,7 +8,6 @@ SRCS = main.cpp \
 	   Server.cpp \
 	   Client.cpp \
 	   server_handlingMultipleConnections.cpp \
-	   tousLesPrint.cpp \
 	   readClient.cpp \
 	   server_addNewClient.cpp \
 	   server_getDataFromClient.cpp \

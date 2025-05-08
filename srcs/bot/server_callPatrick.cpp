@@ -27,49 +27,42 @@ int	Server::callPatrick(int fdClient, const std::string &cmd, const std::string 
 				" : Your Amazing BOT is not in this channel");
 		return (0);
 	}
-	std::cout << "Patrick is here" << std::endl;
 	if (this->parseCmdBot(cmd, cmds) == -1)
 	{
 		channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, "I don't recognize this command");
 	}
-	if (cmds[0] == "draw") //else if 
+	if (cmds[0] == "draw")
 	{
-		draw(fdClient, channelName);
+		draw(channelName);
 	}
 	if (cmds[0] == "ping")
 	{
-		ping(fdClient, channelName);
+		ping(channelName);
 	}
 	if (cmds[0] == "play")
 	{
-		if (play(channelName, cmds) == -1)
+		if (play() == -1)
 			return (-1);
 	}
 	return (0);
 }
 
-void	Server::draw(int fdClient, const std::string &channelName)
+void	Server::draw(const std::string &channelName)
 {
-	(void)fdClient;
-	channel chan = findChannelByName(channelName);
-
 	std::string content = "=) (: 0_o ;p\n";
 
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
 
-void	Server::ping(int fdClient, const std::string &channelName)
+void	Server::ping(const std::string &channelName)
 {
-	(void)fdClient;
 	std::string content = "Pong!\n";
 
 	channelSend(findChannelByName(channelName), _fdBot, "PRIVMSG", channelName, content);
 }
 
-int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
+int Server::play()
 {
-	(void)channelName;
-	(void)cmds;
     pid_t pid = fork();
     if (pid == -1)
     {
@@ -91,7 +84,7 @@ int Server::play(const std::string &channelName, std::vector<std::string>& cmds)
 			std::cerr << "Error : execv" << std::endl;
 			return (-1);
 		}
-     }
+    }
 	return (0);
 }
 
@@ -114,7 +107,6 @@ int		Server::parseCmdBot(const std::string &cmd, std::vector<std::string> &cmds)
 	std::istringstream	stream(tmp);
 	while (stream >> word)
 	{
-		std::cout << "WORD = " << word << std::endl;
 		cmds.push_back(word);
 	}
 	if (checkCmdBotValid(cmds[0]) == false)

@@ -10,7 +10,6 @@ int read_client(Server &server, std::string input, int fdClient)
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return (0);
-	printVector(cmd);
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
@@ -89,27 +88,4 @@ int	onlySpaces(std::string &input)
 			return (false);
 	}
 	return (true);
-}
-
-void	printStr(std::string str) //a enlever
-{
-	for (size_t i = 0; i < str.size(); ++i)
-	{
-		if (str[i] == '\r')
-			std::cout << "\\" << "r";
-		else if (str[i] == '\n')
-			std::cout << "\\" << "n";
-		else if (str[i] != '\r')
-			std::cout << str[i];
-	}
-	std::cout << std::endl;
-}
-
-void	printVector(std::vector<std::string> cmd) // A ENLEVERRR
-{
-	for (size_t i = 0; i < cmd.size(); ++i)
-	{
-		std::cout << "_Vector = ";
-		printStr(cmd[i]);
-	}
 }

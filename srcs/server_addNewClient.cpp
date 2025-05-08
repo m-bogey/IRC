@@ -4,7 +4,7 @@ int Server::addNewClient()
 {
 	int		fdClient;
 	pollfd	clientPoll;
-	struct sockaddr_in	addrClient; // va permettre d'avoir l'adresse ip pas besoin de stocker a long terme
+	struct sockaddr_in	addrClient;
 
 	fdClient = this->connectClientToServer(addrClient);
 	if (fdClient == -1)
@@ -14,7 +14,7 @@ int Server::addNewClient()
 	clientPoll.fd = fdClient;
 	clientPoll.events = POLLIN;
 	clientPoll.revents = 0;
-	_fds.push_back(clientPoll); //ajout du fd client a poll
+	_fds.push_back(clientPoll);
 	std::cout << "New client connected" << std::endl;
 	return (0);
 }
@@ -36,7 +36,7 @@ int	Server::connectClientToServer(struct sockaddr_in client)
 		else
 			return (-2);
     } 
-	inet_ntop(AF_INET, &(client.sin_addr), ip, sizeof(ip)); //pas besoin de proteger erreur humaine
+	inet_ntop(AF_INET, &(client.sin_addr), ip, sizeof(ip)); //erreur humaine
 	Client newClient(fdClient, ip);
 	_vecClient.push_back(newClient);
 	return (fdClient);

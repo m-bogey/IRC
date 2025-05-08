@@ -33,7 +33,7 @@ int	Server::handlingMultipleConnections()
 				return (-1);
 			}	
 		}
-		if (_fds[0].revents & POLLIN) 
+		if (_fds[0].revents & POLLIN) //socket serveur
 		{
 			std::getline(std::cin, input);
 			if (input == "EXIT")

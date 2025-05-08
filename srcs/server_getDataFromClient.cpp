@@ -17,11 +17,10 @@ int	Server::getDataFromClient(int fdClient, size_t &i)
 	}
 	else if (bytesRead == 0)
 	{
-		std::cout << "FdClient = " << fdClient << std::endl;
 		std::cout << "Client disconnected" << std::endl;
 		this->erasePollFd(fdClient);
 		this->deleteClient(fdClient);
-		--i; //ajuster l'index apres suppression
+		--i;
 	}
 	else if (bytesRead > 512 || this->getClient(fdClient).getBuffer().size() > 512)
 	{

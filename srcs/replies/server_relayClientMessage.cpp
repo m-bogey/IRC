@@ -10,7 +10,6 @@ int	Server::relayClientMessage(int fdClient, int target, const std::string &cmd,
 	response = prefix + " " + cmd + " " + content + "\r\n";
 	if (target != _fdBot)
 	{
-		std::cout << "target = " << target << std::endl;
 		if (send(target, response.c_str(), response.size(), 0) == -1)
 		{
 			std::cerr << "Error : send, client has been disconnected" << std::endl;

@@ -55,19 +55,13 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 		return (-1);
 	}
 	//si existe rejoindre channel
-	if (it != this->getMapChannel().end()) // getter a enlever
+	if (it != this->getMapChannel().end())
 	{
-		for (std::set<int>::iterator itClient = it->second.listClient.begin(); 
-    	itClient != it->second.listClient.end(); ++itClient)
-		{
-    		std::cout << "nick = " << *itClient << " name chan = " << it->first << std::endl;
-		}
 		it->second.listClient.insert(fdClient);
 		client.setNbChannel(client.getNbChannel() + 1);
 		channelSend(it->second, fdClient, "JOIN", it->first, "");
 		if (it->second.listInvite.find(fdClient) != it->second.listInvite.end())
 			it->second.listInvite.erase(fdClient);
-		// TODO: ve ligne du dessus
 		if (it->second.topic.empty() == false)
 		{
 			sendToClient2(fdClient, "332", " :" + it->second.topic, cmd[1]);
@@ -101,8 +95,6 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 
 	this->relayClientMessage(fdClient, fdClient, cmd[0], cmd[1]);
 
-	printChannels(*this);
-
 	// RPL_NAMREPLY (353) + RPL_ENDOFNAMES (366)
 	channel &chan = this->getMapChannel().find(cmd[1])->second;
 
@@ -122,8 +114,6 @@ int Server::joinChannel(std::vector<std::string> &cmd, int fdClient)
 	std::string channelName = cmd[1];
 	std::string rplNamReply = " := " + channelName + " :" + nickList;
 
-	std::cout << "-----------------------------------------> nicklist : " << nickList << std::endl;
-	//TODO:
 	sendToClient(fdClient, "353", rplNamReply, this->getClient(fdClient).getNickname());
 	sendToClient(fdClient, "366", " " + channelName + " :End of /NAMES list", this->getClient(fdClient).getNickname());
 

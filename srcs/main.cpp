@@ -25,13 +25,10 @@ int main(int ac, char **av)
 			return (1);
 		// Setup signal handler pour SIGINT (Ctrl+C)
     	signal(SIGINT, signalHandler);
-		signal(SIGCHLD, SIG_IGN); //evite deco client play
-		
+		signal(SIGCHLD, SIG_IGN);	
 		server = new Server(atol(av[1]), av[2]);
-
 		if (server->handlingMultipleConnections() == -1)
 		{
-			std::cerr << "PLAY ECHOUE" << std::endl;
 			delete server;
 			return (1);
 		}
