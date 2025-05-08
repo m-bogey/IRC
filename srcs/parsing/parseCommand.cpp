@@ -22,7 +22,7 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 		if (input[i] != ' ' || word[0] == ':')
 			word += input[i];
 	}
-	printStr(word);
+//	printStr(word);
 	if (word.empty() == false && word != "\n")
 	{
 		if (word[0] != ':')
@@ -32,7 +32,11 @@ int parseCommand(std::string &input, std::vector<std::string> &cmd)
 				if (word[i] == '\r')
 					word.resize(word.size() - 1);
 			}
-			//	word.resize(word.size() - 1); // '\n'
+			// '\n' deja enlever
+		}
+		else
+		{
+			word += "\n";
 		}
 		cmd.push_back(word);
 		word.clear();
