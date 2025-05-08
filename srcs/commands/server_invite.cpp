@@ -64,6 +64,7 @@ int	Server::invite(std::vector<std::string> &cmd, int fdClient)
 	relayClientMessage(fdClient, fdClient, cmd[0], nickName + " " + channelName);
 	if (nickName == "Patrick")
 	{
+		itmap->second.listInvite.insert(_fdBot);
 		itmap->second.listClient.insert(_fdBot);
 		this->sendInfoToChannels(itmap->second, _fdBot, "JOIN", channelName);
 	}	
