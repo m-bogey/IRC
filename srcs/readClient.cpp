@@ -10,9 +10,7 @@ int read_client(Server &server, std::string input, int fdClient)
 
 	if (checkInputValid(server, cmd, input, fdClient) == -1)
 		return (0);
-	std::cout << "-----------READ CLIENT------------------" << std::endl;
-	std::cout << "Input = _" << input << "_" << std::endl;
-//	printVector(cmd);
+	printVector(cmd);
 	if (cmd[0] == "PASS")
 	{
 		server.fillClientPass(cmd, fdClient);
@@ -26,7 +24,7 @@ int read_client(Server &server, std::string input, int fdClient)
 		server.fillClientUser(cmd, fdClient);
 	}
 	server.validRegistration(fdClient);
-	if (server.getClient(fdClient).isRegistered() == true) //mettre else if
+	if (server.getClient(fdClient).isRegistered() == true)
 	{
 		if (cmd[0] == "JOIN")
 		{
@@ -67,7 +65,7 @@ int	checkInputValid(Server &server, std::vector<std::string> &cmd, std::string i
 
 	if (input == "CAP LS 302\r\n")
 		return (-1);
-	if (input.empty() == true || onlySpaces(input) == true) // erreur si que espace ?
+	if (input.empty() == true || onlySpaces(input) == true)
 		return (-1);
 	value = parseCommand(input, cmd);
 	if (value == -1)
@@ -91,4 +89,27 @@ int	onlySpaces(std::string &input)
 			return (false);
 	}
 	return (true);
+}
+
+void	printStr(std::string str) //a enlever
+{
+	for (size_t i = 0; i < str.size(); ++i)
+	{
+		if (str[i] == '\r')
+			std::cout << "\\" << "r";
+		else if (str[i] == '\n')
+			std::cout << "\\" << "n";
+		else if (str[i] != '\r')
+			std::cout << str[i];
+	}
+	std::cout << std::endl;
+}
+
+void	printVector(std::vector<std::string> cmd) // A ENLEVERRR
+{
+	for (size_t i = 0; i < cmd.size(); ++i)
+	{
+		std::cout << "_Vector = ";
+		printStr(cmd[i]);
+	}
 }

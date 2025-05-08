@@ -88,12 +88,12 @@ int	Server::mode(std::vector<std::string> &cmd, int fdClient)
 	{
 		if (i == 0 && (cmd[2][i] != '+' && cmd[2][i] != '-'))
 		{
-			sendToClient(fdClient, "472", " :is unknown mode char to me " + std::string(1, cmd[2][i]), "");
+			sendToClient2(fdClient, "472", " :is unknown mode char to me for " + cmd[1], std::string(1, cmd[2][i]));
 			return (-1);
 		}
 		if (i > 0 && (cmd[2][i] != 'i' && cmd[2][i] != 't' && cmd[2][i] != 'k' && cmd[2][i] != 'o' && cmd[2][i] != 'l'))
 		{
-			sendToClient(fdClient, "472", " :is unknown mode char to me " + std::string(1, cmd[2][i]), "");
+			sendToClient2(fdClient, "472", " :is unknown mode char to me for " + cmd[1], std::string(1, cmd[2][i]));
 			return (-1);
 		}
 	}

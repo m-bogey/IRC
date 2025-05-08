@@ -1,7 +1,6 @@
 #include "Server.hpp"
 
 std::vector<std::string> splitCommandIfNecessary(std::string &buffer);
-void	printVector(std::vector<std::string> cmd); // A ENLEVERRR
 
 int	Server::getDataFromClient(int fdClient, size_t &i)
 {
@@ -22,11 +21,11 @@ int	Server::getDataFromClient(int fdClient, size_t &i)
 		std::cout << "Client disconnected" << std::endl;
 		this->erasePollFd(fdClient);
 		this->deleteClient(fdClient);
-		--i; //ajuster l'index apres suppression, pourquoi ? A REVOIR
+		--i; //ajuster l'index apres suppression
 	}
 	else if (bytesRead > 512 || this->getClient(fdClient).getBuffer().size() > 512)
 	{
-		sendToClient(fdClient, "ERROR", " :Too much characters", "");
+		sendToClient(fdClient, "421", " :Error Too much characters", "");
 		if (this->getClient(fdClient).getBuffer().empty() == false)
 			this->getClient(fdClient).getBuffer().clear();
 	}
@@ -48,13 +47,11 @@ int	Server::storeClientData(int fdClient, char *clientInput)
 	if (buffer.find('\n', 0) != std::string::npos)
 	{
 		cmds = splitCommandIfNecessary(buffer);
-		printVector(cmds);
 		for (size_t i  = 0; i < cmds.size(); ++i)
 		{
 			if (read_client(*this, cmds[i], fdClient) == -1)
 			{
 				cmds.clear();
-				std::cout << "ICII " << std::endl;
 				return (-1);
 			}
 		}
@@ -70,7 +67,6 @@ std::vector<std::string> splitCommandIfNecessary(std::string &buffer)
 	{
 		if (buffer[i] == '\n')
 		{
-			//			printStr(clientInput);
 			cmds.push_back(buffer.substr(0, i + 1));
 			buffer.erase(buffer.begin(), buffer.begin() + i + 1);
 			i = 0;
@@ -79,25 +75,4 @@ std::vector<std::string> splitCommandIfNecessary(std::string &buffer)
 	return (cmds);
 }
 
-void	printStr(std::string str) //a enlever
-{
-	for (size_t i = 0; i < str.size(); ++i)
-	{
-		if (str[i] == '\r')
-			std::cout << "\\" << "r";
-		else if (str[i] == '\n')
-			std::cout << "\\" << "n";
-		else if (str[i] != '\r')
-			std::cout << str[i];
-	}
-	std::cout << std::endl;
-}
 
-void	printVector(std::vector<std::string> cmd) // A ENLEVERRR
-{
-	for (size_t i = 0; i < cmd.size(); ++i)
-	{
-		std::cout << "_Vector = ";
-		printStr(cmd[i]);
-	}
-}

@@ -15,7 +15,7 @@ int Server::addNewClient()
 	clientPoll.events = POLLIN;
 	clientPoll.revents = 0;
 	_fds.push_back(clientPoll); //ajout du fd client a poll
-	std::cout << "New client connected" << std::endl; // a enlever 
+	std::cout << "New client connected" << std::endl;
 	return (0);
 }
 

@@ -1,10 +1,5 @@
 #include "Server.hpp"
 
-std::vector<std::string> splitCommandIfNecessary(std::string clientInput);
-
-//ENLEVER
-void	printStr(std::string str);
-
 int	Server::handlingMultipleConnections()
 {
 	std::string			input;
@@ -32,7 +27,7 @@ int	Server::handlingMultipleConnections()
 			i = 0;
 		if (poll(_fds.data(), _fds.size(), -1) < 0)
 		{
-			if (errno == ENOMEN)
+			if (errno == ENOMEM)
 			{
 				perror("Error");
 				return (-1);
