@@ -1,0 +1,1 @@
+ft_IRC is a 42 school team project where you need to recreate from scratch an IRC server, according to the . Coding in C++98, this server should follow the standard protocols such as RFC 2812 and RFC 1459. 
